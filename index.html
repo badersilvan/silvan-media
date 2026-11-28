@@ -25,7 +25,13 @@
             <nav>
                 <ul class="nav-menu" id="navMenu">
                     <li><a href="index.html" class="nav-link active">Home</a></li>
-                    <li><a href="projekte.html" class="nav-link">Projekte</a></li>
+                    <li class="nav-dropdown">
+                        <a href="projekte.html" class="nav-link">Projekte</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="moon.html" class="dropdown-link">Moon</a></li>
+                            <li><a href="sunset.html" class="dropdown-link">Sunset</a></li>
+                        </ul>
+                    </li>
                     <li class="nav-contact-item">
                         <a href="#kontakt" class="nav-link">Kontakt</a>
                         <div class="nav-contact-subwrap">
@@ -83,6 +89,52 @@
                     <a href="https://www.instagram.com/silvanmedias/" target="_blank" rel="noopener"
                         class="btn btn-primary offer-btn">Anfragen</a>
                 </div>
+            </div>
+        </section>
+
+        <!-- PROJEKTE -->
+        <section class="section" id="projekte">
+            <div class="section-head">
+                <h2 class="heading-lg">Projekte</h2>
+            </div>
+
+            <div class="projects-grid">
+                <article class="project">
+                    <div class="slideshow" data-interval="4500">
+                        <a href="moon.html" class="slides" aria-label="Moon ansehen">
+                            <img class="slide active" src="Images/post_moon_1.webp"
+                                alt="Ausschnitt des Vollmonds vor schwarzem Himmel">
+                            <img class="slide" src="Images/post_moon_2.webp" alt="Mond mit Lichtschleier"
+                                loading="lazy">
+                            <img class="slide" src="Images/post_moon_3.webp" alt="Vollmond mit sichtbaren Kratern"
+                                loading="lazy">
+                        </a>
+                        <div class="dots">
+                            <button type="button" class="dot active" aria-label="Bild 1 anzeigen"></button>
+                            <button type="button" class="dot" aria-label="Bild 2 anzeigen"></button>
+                            <button type="button" class="dot" aria-label="Bild 3 anzeigen"></button>
+                        </div>
+                    </div>
+                    <h3 class="project-name"><a href="moon.html">Moon</a></h3>
+                </article>
+                <article class="project">
+                    <div class="slideshow" data-interval="5000">
+                        <a href="sunset.html" class="slides" aria-label="Sunset ansehen">
+                            <img class="slide active" src="Images/untergang1.webp"
+                                alt="Abendhimmel mit Baumsilhouetten">
+                            <img class="slide" src="Images/untergang2.webp" alt="Gewitterwolken im Abendlicht"
+                                loading="lazy">
+                            <img class="slide" src="Images/untergang3.webp" alt="Beleuchtete Wolke in der Dämmerung"
+                                loading="lazy">
+                        </a>
+                        <div class="dots">
+                            <button type="button" class="dot active" aria-label="Bild 1 anzeigen"></button>
+                            <button type="button" class="dot" aria-label="Bild 2 anzeigen"></button>
+                            <button type="button" class="dot" aria-label="Bild 3 anzeigen"></button>
+                        </div>
+                    </div>
+                    <h3 class="project-name"><a href="sunset.html">Sunset</a></h3>
+                </article>
             </div>
         </section>
 
