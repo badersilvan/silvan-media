@@ -55,6 +55,14 @@ body {
                 url('Images/B-Cup-30.jpg') no-repeat center 12% / cover;
 }
 
+/* DESKTOP: Bild weiter oben im Ausschnitt -> mehr von der Person sichtbar */
+@media (min-width: 901px) {
+    .hero-bg-container {
+        /* Reihenfolge: Verlauf 1, Verlauf 2, Foto */
+        background-position: center, center, center 40%;
+    }
+}
+
 /* ==========================================================================
    3. NAVIGATION & LOGO
    ========================================================================== */
