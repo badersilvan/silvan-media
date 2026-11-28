@@ -18,6 +18,11 @@
 
     --hero-image: url('Images/B-Cup-30.webp');
     --container-width: 1350px;
+    --content-indent: 0px; /* gemeinsame linke Einrückung (nur Desktop, siehe unten) */
+}
+
+@media (min-width: 901px) {
+    :root { --content-indent: 140px; } /* gemeinsame linke Kante von Logo, Titeln und Inhalten */
 }
 
 * {
@@ -116,6 +121,7 @@ main {
     align-items: center;
     gap: 14px;
     white-space: nowrap;
+    margin-left: var(--content-indent);
 }
 
 .logo-word {
@@ -302,10 +308,10 @@ main {
     border: 1.5px solid #000000;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 12px;
     width: 100%;
-    padding: 10px 24px;
+    padding: 10px 28px;
     border-radius: var(--radius-btn);
     font-size: 0.95rem;
     font-weight: 600;
@@ -346,13 +352,17 @@ main {
 
 .footer {
     border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 2.5rem 2rem;
+    padding: 2.5rem 0;
     margin-top: 6rem;
     background: var(--bg-dark-gray);
-    text-align: center;
+    text-align: left;
 }
 
+/* gleiche linke Kante wie Titel und Inhalte */
 .footer .subtext {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 2rem 0 calc(2rem + var(--content-indent));
     font-size: 0.95rem;
 }
 
@@ -375,6 +385,7 @@ main {
 
 .hero-content {
     max-width: 700px;
+    margin-left: var(--content-indent);
     text-align: left;
 }
 
@@ -383,17 +394,54 @@ main {
 }
 
 .section-head {
-    text-align: center;
-    margin-bottom: 3rem;
+    text-align: left;
+    margin: 0 0 3rem var(--content-indent);
+}
+
+/* kleine Beschriftung über Titeln: • 01 Angebote */
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ffffff;
+    flex-shrink: 0;
+}
+
+/* Anfangsbuchstabe in Schreibschrift wie das S/M im Logo */
+.script-initial {
+    font-family: var(--font-script-logo);
+    font-weight: 400;
+    font-size: 1.4em;
+    line-height: 0;
+    margin-right: 0.02em;
+    display: inline-block;
+    transform: translateY(0.05em);
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.45));
+}
+
+/* Platz über Titeln mit Schreibschrift-Buchstabe, damit die Beschriftung darüber frei bleibt */
+.heading-script {
+    margin-top: 0.35em;
 }
 
 .offer-wrap {
     max-width: 650px;
-    margin: 0 auto;
+    margin: 0 0 0 var(--content-indent);
 }
 
 .offer-card {
-    text-align: center;
+    text-align: left;
 }
 
 .offer-card .heading-md {
@@ -419,7 +467,8 @@ main {
 
 .contact-wrap {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
+    margin-left: var(--content-indent);
 }
 
 .contact-card {
@@ -434,33 +483,20 @@ main {
 /* ==========================================================================
    6. UNTERSEITEN (Projekte, Detailseite)
    ========================================================================== */
-.center-main {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 2rem;
-}
-
-.coming-title {
-    font-size: clamp(3rem, 8vw, 6rem);
-    margin: 1rem 0 2rem 0;
-}
-
 .detail-main {
     margin-top: 40px;
     margin-bottom: 4rem;
 }
 
 .detail-head {
-    text-align: center;
-    margin-bottom: 3rem;
+    text-align: left;
+    margin: 0 0 3rem var(--content-indent);
 }
 
 .detail-image {
     max-width: 1000px;
     min-height: 450px;
-    margin: 0 auto;
+    margin: 0 0 0 var(--content-indent);
     border-radius: 24px;
     border: 2px solid #000000;
     overflow: hidden;
@@ -468,8 +504,8 @@ main {
 }
 
 .detail-actions {
-    text-align: center;
-    margin-top: 4rem;
+    text-align: left;
+    margin: 4rem 0 0 var(--content-indent);
 }
 
 /* Projektkarte (Hochformat, für spätere Verwendung) */
@@ -513,7 +549,7 @@ main {
     grid-template-columns: repeat(2, 1fr);
     gap: 2.5rem;
     max-width: 1100px;
-    margin: 0 auto;
+    margin: 0 0 0 var(--content-indent);
     align-items: start;
 }
 
@@ -557,14 +593,12 @@ main {
     display: block;
 }
 
-/* scale blendet den weissen Rand der Originalbilder aus */
 .slide {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transform: scale(1.07);
     opacity: 0;
     transition: opacity 0.9s ease;
 }
@@ -619,7 +653,7 @@ main {
 }
 
 .project-name {
-    text-align: center;
+    text-align: left;
     font-size: 1.5rem;
     font-weight: 600;
 }
@@ -688,6 +722,47 @@ main {
 }
 
 /* ==========================================================================
+   6d. PROJEKTSEITEN (Moon, Sunset): Galerie in Reihen, Bilder ungeschnitten
+   ========================================================================== */
+.gallery-page {
+    padding-top: 2rem;
+}
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-left: var(--content-indent);
+}
+
+/* --r = Seitenverhältnis (Breite/Höhe): so haben alle Bilder einer Reihe dieselbe Höhe */
+.gallery-item {
+    flex: calc(var(--r) * 100) 1 calc(var(--r) * 240px);
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #000000;
+}
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media (max-width: 1000px) {
+    .gallery {
+        flex-direction: column;
+    }
+
+    .gallery-item {
+        flex: none;
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
    7. TABLET & HANDY (<= 900px)
    ========================================================================== */
 @media (max-width: 900px) {
@@ -742,6 +817,10 @@ main {
     }
 
     main {
+        padding: 0 1.2rem;
+    }
+
+    .footer .subtext {
         padding: 0 1.2rem;
     }
 
