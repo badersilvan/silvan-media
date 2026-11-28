@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Silvan Medias - Home</title>
+    <title>Silvan Media - Home</title>
+    <link rel="preload" as="image" href="Images/B-Cup-30.webp">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -42,8 +43,7 @@
                 </ul>
             </nav>
 
-            <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen"
-                onclick="document.getElementById('navMenu').classList.toggle('mobile-active')">
+            <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen" aria-expanded="false">
                 <svg viewBox="0 0 24 24">
                     <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
                 </svg>
@@ -52,56 +52,53 @@
     </header>
 
     <!-- HAUPTINHALT HOME -->
-    <!-- width: 100% + gleiche max-width/padding wie .nav-container = bündig mit dem Logo -->
-    <main style="width: 100%; max-width: 1350px; margin: 0 auto; padding: 0 2rem;">
+    <main class="home-main">
 
-        <!-- HERO SECTION -->
-        <section
-            style="min-height: calc(120vh - 90px); display: flex; align-items: flex-end; justify-content: flex-start; padding-bottom: 7rem; padding-left: 0;">
-            <div style="max-width: 700px; margin: 0; text-align: left;">
-                <h1 class="heading-lg">Video- & Fotografie</h1>
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="heading-lg">Video- &amp; Fotografie</h1>
                 <p class="subtext">Professionelle Sportaufnahmen, Visuals, Editing und Webdesign.</p>
 
-                <div class="btn-group" style="justify-content: flex-start;">
+                <div class="btn-group">
                     <a href="projekte.html" class="btn btn-primary">Projekte entdecken</a>
                     <a href="#kontakt" class="btn btn-primary">Kontakt aufnehmen</a>
                 </div>
             </div>
         </section>
 
-        <!-- ANGEBOTE BEREICH -->
-        <section style="margin-top: 6rem;">
-            <div style="text-align: center; margin-bottom: 3rem;">
+        <!-- ANGEBOTE -->
+        <section class="section">
+            <div class="section-head">
                 <h2 class="heading-lg">Angebote</h2>
             </div>
 
-            <div style="max-width: 650px; margin: 0 auto;">
-                <div class="card" style="text-align: center;">
-                    <h3 class="heading-md" style="font-size: 1.8rem; margin-bottom: 1rem;">Sport- und Videografie</h3>
-                    <p class="subtext" style="margin-bottom: 2rem; font-size: 1rem; line-height: 1.6;">
+            <div class="offer-wrap">
+                <div class="card offer-card">
+                    <h3 class="heading-md">Sport- und Videografie</h3>
+                    <p class="subtext offer-text">
                         Du möchtest, dass ich dein nächstes Match oder der deines Teams fotografiere, ist dies genau das
                         richtige für dich.
                     </p>
                     <a href="https://www.instagram.com/silvanmedias/" target="_blank" rel="noopener"
-                        class="btn btn-primary" style="width: 100%; max-width: 300px;">Anfragen</a>
+                        class="btn btn-primary offer-btn">Anfragen</a>
                 </div>
             </div>
         </section>
 
-        <!-- KONTAKT-BEREICH -->
-        <section id="kontakt" style="margin-top: 8rem; padding-top: 4rem; scroll-margin-top: 90px;">
-            <div style="text-align: center; margin-bottom: 3rem;">
+        <!-- KONTAKT -->
+        <section id="kontakt">
+            <div class="section-head">
                 <h2 class="heading-lg">Kontakt</h2>
             </div>
 
-            <!-- ZENTRIERTES KONTAKT-FELD -->
-            <div style="display: flex; justify-content: center;">
-                <div class="card" style="width: 100%; max-width: 380px; padding: 1.8rem;">
+            <div class="contact-wrap">
+                <div class="card contact-card">
 
                     <a href="https://www.instagram.com/silvanmedias/" target="_blank" rel="noopener"
-                        class="btn-secondary-centered" style="margin-bottom: 1rem;">
-                        <svg class="contact-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        class="btn-secondary-centered">
+                        <svg class="contact-icon-svg" viewBox="0 0 24 24" stroke-linecap="round"
+                            stroke-linejoin="round">
                             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
@@ -110,8 +107,8 @@
                     </a>
 
                     <a href="mailto:mediasilvan@gmail.com" class="btn-secondary-centered">
-                        <svg class="contact-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg class="contact-icon-svg" viewBox="0 0 24 24" stroke-linecap="round"
+                            stroke-linejoin="round">
                             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
                             </path>
                             <polyline points="22,6 12,13 2,6"></polyline>
@@ -126,9 +123,10 @@
 
     <!-- FOOTER -->
     <footer class="footer">
-        <div class="subtext" style="font-size: 0.95rem;">&copy; 2026 Silvan Media. Alle Rechte vorbehalten.</div>
+        <div class="subtext">&copy; 2026 Silvan Media. Alle Rechte vorbehalten.</div>
     </footer>
 
+    <script src="script.js" defer></script>
 </body>
 
 </html>

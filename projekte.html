@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projekte | Silvan Media</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body style="display: flex; flex-direction: column; min-height: 100vh;">
+
+<body>
 
     <!-- HEADER -->
     <header class="header">
@@ -23,8 +25,10 @@
                     <li class="nav-contact-item">
                         <a href="index.html#kontakt" class="nav-link">Kontakt</a>
                         <div class="nav-contact-subwrap">
-                            <a href="https://www.instagram.com/silvanmedias/" target="_blank" rel="noopener" class="nav-instagram-icon" aria-label="Instagram">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <a href="https://www.instagram.com/silvanmedias/" target="_blank" rel="noopener"
+                                class="nav-instagram-icon" aria-label="Instagram">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                                     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                                     <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
@@ -35,27 +39,29 @@
                 </ul>
             </nav>
 
-            <button class="menu-toggle" id="menuToggle" aria-label="Menü" onclick="document.getElementById('navMenu').classList.toggle('mobile-active')">
-                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen" aria-expanded="false">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+                </svg>
             </button>
         </div>
     </header>
 
-    <!-- PROJEKTE INHALT (Coming Soon) -->
-    <main style="flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 2rem;">
+    <!-- PROJEKTE (Coming Soon) -->
+    <main class="center-main">
         <div>
             <div class="badge-custom">Projekte</div>
-            <h1 class="heading-lg" style="font-size: clamp(3rem, 8vw, 6rem); color: #ffffff; margin: 1rem 0 2rem 0;">
-                Coming Soon...
-            </h1>
+            <h1 class="heading-lg coming-title">Coming Soon...</h1>
             <a href="index.html" class="btn btn-primary">Zurück zur Startseite</a>
         </div>
     </main>
 
     <!-- FOOTER -->
     <footer class="footer">
-        <div class="subtext" style="font-size: 0.95rem;">&copy; 2026 Silvan Media. Alle Rechte vorbehalten.</div>
+        <div class="subtext">&copy; 2026 Silvan Media. Alle Rechte vorbehalten.</div>
     </footer>
 
+    <script src="script.js" defer></script>
 </body>
+
 </html>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   1. SCHRIFTARTEN (Montserrat Sans-Serif + Great Vibes für S/M)
+   1. SCHRIFTARTEN & VARIABLEN
    ========================================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Great+Vibes&display=swap');
 
@@ -7,14 +7,17 @@
     --bg-dark-gray: #0e0e12;
     --bg-card: rgba(22, 22, 28, 0.75);
     --bg-card-hover: rgba(30, 30, 38, 0.9);
-    
+
     --text-white: #ffffff;
     --font-montserrat: 'Montserrat', sans-serif;
     --font-script-logo: 'Great Vibes', cursive;
-    
+
     --transition-fast: all 0.2s ease;
     --transition-smooth: all 0.35s ease;
     --radius-btn: 50px;
+
+    --hero-image: url('Images/B-Cup-30.webp');
+    --container-width: 1350px;
 }
 
 * {
@@ -25,6 +28,11 @@
 
 html {
     scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
 }
 
 body {
@@ -39,26 +47,37 @@ body {
     flex-direction: column;
 }
 
+main {
+    flex: 1;
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 90px auto 0 auto;
+    padding: 0 2rem;
+}
+
 /* ==========================================================================
-   2. HINTERGRUNDBILDSCHIRM
+   2. HINTERGRUNDBILD (Startseite)
    ========================================================================== */
 .hero-bg-container {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
-    height: 135vh;
+    height: 120vh;
     z-index: -2;
     overflow: hidden;
-    background: linear-gradient(to bottom, rgba(14, 14, 18, 0.02) 0%, rgba(14, 14, 18, 0.1) 65%, rgba(14, 14, 18, 0.9) 88%, #0e0e12 100%), 
-                linear-gradient(to right, rgba(14, 14, 18, 0.75) 0%, rgba(14, 14, 18, 0.02) 45%, rgba(14, 14, 18, 0.75) 100%), 
-                url('Images/B-Cup-30.jpg') no-repeat center 12% / cover;
+    background-image:
+        linear-gradient(to bottom, rgba(14, 14, 18, 0.02) 0%, rgba(14, 14, 18, 0.1) 60%, rgba(14, 14, 18, 0.9) 85%, #0e0e12 100%),
+        linear-gradient(to right, rgba(14, 14, 18, 0.75) 0%, rgba(14, 14, 18, 0.02) 45%, rgba(14, 14, 18, 0.75) 100%),
+        var(--hero-image);
+    background-repeat: no-repeat;
+    background-size: 100% 100%, 100% 100%, cover;
+    background-position: center, center, center 12%;
 }
 
-/* DESKTOP: Bild weiter oben im Ausschnitt -> mehr von der Person sichtbar */
+/* DESKTOP: Bildausschnitt weiter oben -> mehr von der Person sichtbar */
 @media (min-width: 901px) {
     .hero-bg-container {
-        /* Reihenfolge: Verlauf 1, Verlauf 2, Foto */
         background-position: center, center, center 40%;
     }
 }
@@ -72,12 +91,17 @@ body {
     left: 0;
     width: 100%;
     z-index: 1000;
-    background: transparent;
-    padding: 1.5rem 0;
+    padding: 1.5rem 0 3rem 0;
+    /* leicht schwarz transparent, nach unten fliessend ausblendend */
+    background: linear-gradient(to bottom,
+        rgba(0, 0, 0, 0.65) 0%,
+        rgba(0, 0, 0, 0.4) 45%,
+        rgba(0, 0, 0, 0.15) 75%,
+        rgba(0, 0, 0, 0) 100%);
 }
 
 .nav-container {
-    max-width: 1350px;
+    max-width: var(--container-width);
     margin: 0 auto;
     padding: 0 2rem;
     display: flex;
@@ -92,7 +116,6 @@ body {
     align-items: center;
     gap: 14px;
     white-space: nowrap;
-    background: transparent;
 }
 
 .logo-word {
@@ -100,7 +123,6 @@ body {
     font-size: 1.35rem;
     font-weight: 600;
     letter-spacing: 1.5px;
-    text-transform: none;
     display: inline-flex;
     align-items: baseline;
 }
@@ -128,18 +150,32 @@ body {
     list-style: none;
 }
 
+/* Hover/Aktiv per Unterstrich statt Schriftdicke -> Menü springt nicht mehr */
 .nav-link {
+    position: relative;
     text-decoration: none;
     color: var(--text-white);
     font-size: 1rem;
-    font-weight: 400;
-    transition: var(--transition-fast);
+    font-weight: 500;
+    padding: 4px 0;
 }
 
-.nav-link:hover,
-.nav-link.active {
-    font-weight: 700;
-    text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    background: #ffffff;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    transform: scaleX(1);
 }
 
 .nav-contact-item {
@@ -166,9 +202,6 @@ body {
 .nav-instagram-icon svg {
     width: 100%;
     height: 100%;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
 }
 
 .nav-instagram-icon:hover {
@@ -188,18 +221,14 @@ body {
 .menu-toggle svg {
     width: 32px;
     height: 32px;
+    fill: none;
     stroke: currentColor;
     stroke-width: 2;
 }
 
 /* ==========================================================================
-   4. ELEMENTE & BUTTONS
+   4. TEXT, BUTTONS, KARTEN
    ========================================================================== */
-main {
-    flex: 1;
-    margin-top: 90px;
-}
-
 .badge-custom {
     display: inline-flex;
     align-items: center;
@@ -236,6 +265,7 @@ main {
 
 .btn-group {
     display: flex;
+    justify-content: flex-start;
     gap: 1.2rem;
     flex-wrap: wrap;
     margin-top: 2rem;
@@ -305,7 +335,144 @@ main {
     border-color: rgba(255, 255, 255, 0.25);
 }
 
-/* HOCHFORMAT PROJEKTCARD */
+.contact-icon-svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+}
+
+.footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 2.5rem 2rem;
+    margin-top: 6rem;
+    background: var(--bg-dark-gray);
+    text-align: center;
+}
+
+.footer .subtext {
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   5. STARTSEITE
+   ========================================================================== */
+.home-main {
+    margin-top: 0;
+}
+
+.hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding-top: 120px;
+    padding-bottom: 5rem;
+}
+
+.hero-content {
+    max-width: 700px;
+    text-align: left;
+}
+
+.section {
+    margin-top: 6rem;
+}
+
+.section-head {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.offer-wrap {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.offer-card {
+    text-align: center;
+}
+
+.offer-card .heading-md {
+    font-size: 1.8rem;
+}
+
+.offer-text {
+    margin-bottom: 2rem;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.offer-btn {
+    width: 100%;
+    max-width: 300px;
+}
+
+#kontakt {
+    margin-top: 8rem;
+    padding-top: 4rem;
+    scroll-margin-top: 90px;
+}
+
+.contact-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+.contact-card {
+    width: 100%;
+    max-width: 380px;
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* ==========================================================================
+   6. UNTERSEITEN (Projekte, Detailseite)
+   ========================================================================== */
+.center-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+.coming-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    margin: 1rem 0 2rem 0;
+}
+
+.detail-main {
+    margin-top: 40px;
+    margin-bottom: 4rem;
+}
+
+.detail-head {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.detail-image {
+    max-width: 1000px;
+    min-height: 450px;
+    margin: 0 auto;
+    border-radius: 24px;
+    border: 2px solid #000000;
+    overflow: hidden;
+    background: var(--hero-image) no-repeat center center / cover;
+}
+
+.detail-actions {
+    text-align: center;
+    margin-top: 4rem;
+}
+
+/* Projektkarte (Hochformat, für spätere Verwendung) */
 .project-card-custom {
     text-decoration: none;
     display: flex;
@@ -321,7 +488,7 @@ main {
     aspect-ratio: 3 / 4;
     margin: 0 auto;
     background: linear-gradient(to bottom, rgba(14, 14, 18, 0.1) 0%, rgba(14, 14, 18, 0.85) 100%),
-                url('Images/B-Cup-30.jpg') no-repeat center top / cover;
+                var(--hero-image) no-repeat center top / cover;
     background-color: #0e0e12;
     box-shadow: inset 0 0 25px #0e0e12;
     transition: var(--transition-smooth);
@@ -331,56 +498,32 @@ main {
 .project-card-custom:hover {
     transform: translateY(-5px);
     border-color: rgba(255, 255, 255, 0.35);
-    box-shadow: inset 0 0 15px #0e0e12, 0 10px 25px rgba(0,0,0,0.6);
-}
-
-.contact-icon-svg {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-}
-
-.footer {
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 2.5rem 2rem;
-    margin-top: 6rem;
-    background: var(--bg-dark-gray);
-    text-align: center;
+    box-shadow: inset 0 0 15px #0e0e12, 0 10px 25px rgba(0, 0, 0, 0.6);
 }
 
 /* ==========================================================================
-   5. TABLET & HANDY OPTIMIERUNG (<= 900px)
+   7. TABLET & HANDY (<= 900px)
    ========================================================================== */
 @media (max-width: 900px) {
     .header {
-        background: transparent !important;
-        padding: 0.8rem 0;
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
+        padding: 0.8rem 0 2rem 0;
     }
 
     .nav-container {
         padding: 0 1.2rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
         position: relative;
     }
 
     .logo-box {
+        position: relative;
+        z-index: 1002;
         transform: scale(0.75);
         transform-origin: left center;
-        background: transparent !important;
     }
 
     .menu-toggle {
         display: block;
-        background: transparent !important; /* Komplett transparent ohne Hintergrundfläche */
-        border: none !important;
-        box-shadow: none !important;
-        padding: 0 !important;
+        position: relative;
         z-index: 1002;
     }
 
@@ -404,12 +547,19 @@ main {
     }
 
     .nav-contact-item {
-        display: flex;
         flex-direction: column;
         gap: 0;
     }
 
     .nav-contact-subwrap {
-        display: none !important;
+        display: none;
+    }
+
+    main {
+        padding: 0 1.2rem;
+    }
+
+    .hero {
+        padding-bottom: 3.5rem;
     }
 }
