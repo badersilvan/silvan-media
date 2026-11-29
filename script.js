@@ -80,3 +80,62 @@
     window.addEventListener('scroll', update, { passive: true });
     update();
 })();
+
+// Galerie: Klick auf ein Bild öffnet die Grossansicht (Pfeile, Pfeiltasten, Esc, Klick daneben)
+(function () {
+    var box = document.getElementById('lightbox');
+    var links = Array.prototype.slice.call(document.querySelectorAll('.gallery-link'));
+    if (!box || !links.length) return;
+
+    var img = box.querySelector('.lightbox-img');
+    var closeBtn = box.querySelector('.lightbox-close');
+    var prevBtn = box.querySelector('.lightbox-prev');
+    var nextBtn = box.querySelector('.lightbox-next');
+    var current = 0;
+    var lastFocus = null;
+
+    function show(i) {
+        current = (i + links.length) % links.length;
+        var thumb = links[current].querySelector('img');
+        img.src = links[current].getAttribute('href');
+        img.alt = thumb ? thumb.alt : '';
+    }
+
+    function open(i) {
+        lastFocus = document.activeElement;
+        show(i);
+        box.hidden = false;
+        document.body.classList.add('lightbox-open');
+        closeBtn.focus();
+    }
+
+    function close() {
+        box.hidden = true;
+        img.src = '';
+        document.body.classList.remove('lightbox-open');
+        if (lastFocus) lastFocus.focus();
+    }
+
+    links.forEach(function (link, i) {
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+            open(i);
+        });
+    });
+
+    closeBtn.addEventListener('click', close);
+    prevBtn.addEventListener('click', function () { show(current - 1); });
+    nextBtn.addEventListener('click', function () { show(current + 1); });
+
+    // Klick auf den dunklen Hintergrund schliesst
+    box.addEventListener('click', function (e) {
+        if (e.target === box) close();
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (box.hidden) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowLeft') show(current - 1);
+        else if (e.key === 'ArrowRight') show(current + 1);
+    });
+})();

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie | Silvan Media</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo-box">
+                <span class="logo-word"><span class="logo-script">S</span>ilvan</span>
+                <span class="logo-word"><span class="logo-script">M</span>edias</span>
+            </a>
+
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-dropdown">
+                        <a href="projekte.html" class="nav-link">Projekte</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="moon.html" class="dropdown-link">Moon</a></li>
+                            <li><a href="sunset.html" class="dropdown-link">Sunset</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-contact-item">
+                        <a href="index.html#kontakt" class="nav-link">Kontakt</a>
+                        <div class="nav-contact-subwrap">
+                            <a href="https://www.instagram.com/silvanmedias/" target="_blank" rel="noopener"
+                                class="nav-instagram-icon" aria-label="Instagram">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen" aria-expanded="false">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- GALERIE -->
+    <main class="gallery-main">
+        <h1 class="sr-only">Galerie</h1>
+
+        <div class="gallery-rows">
+            <div class="gallery-row">
+                <a href="Images/untergang1.webp" class="gallery-link" style="--r: 1.000"
+                    aria-label="Bild gross anzeigen: Abendhimmel mit Baumsilhouetten">
+                    <img src="Images/untergang1.webp" alt="Abendhimmel mit Baumsilhouetten" width="2576" height="2576">
+                </a>
+                <a href="Images/B-Cup-30.webp" class="gallery-link" style="--r: 0.667"
+                    aria-label="Bild gross anzeigen: Spieler in gelbem Trikot bei Abenddämmerung">
+                    <img src="Images/B-Cup-30.webp" alt="Spieler in gelbem Trikot bei Abenddämmerung" width="1600"
+                        height="2400">
+                </a>
+                <a href="Images/post_moon_2.webp" class="gallery-link" style="--r: 1.000"
+                    aria-label="Bild gross anzeigen: Mond mit Lichtschleier">
+                    <img src="Images/post_moon_2.webp" alt="Mond mit Lichtschleier" width="2576" height="2576">
+                </a>
+            </div>
+            <div class="gallery-row">
+                <a href="Images/Original_Post1.webp" class="gallery-link" style="--r: 1.000"
+                    aria-label="Bild gross anzeigen: Trikot mit der Nummer 10 von hinten">
+                    <img src="Images/Original_Post1.webp" alt="Trikot mit der Nummer 10 von hinten" width="900"
+                        height="900" loading="lazy">
+                </a>
+                <a href="Images/post_moon_1.webp" class="gallery-link" style="--r: 1.000"
+                    aria-label="Bild gross anzeigen: Ausschnitt des Vollmonds vor schwarzem Himmel">
+                    <img src="Images/post_moon_1.webp" alt="Ausschnitt des Vollmonds vor schwarzem Himmel" width="2576"
+                        height="2576" loading="lazy">
+                </a>
+                <a href="Images/untergang3.webp" class="gallery-link" style="--r: 1.000"
+                    aria-label="Bild gross anzeigen: Beleuchtete Wolke in der Dämmerung">
+                    <img src="Images/untergang3.webp" alt="Beleuchtete Wolke in der Dämmerung" width="2576"
+                        height="2576" loading="lazy">
+                </a>
+                <a href="Images/post_moon_3.webp" class="gallery-link" style="--r: 1.000"
+                    aria-label="Bild gross anzeigen: Vollmond mit sichtbaren Kratern">
+                    <img src="Images/post_moon_3.webp" alt="Vollmond mit sichtbaren Kratern" width="2576" height="2576"
+                        loading="lazy">
+                </a>
+                <a href="Images/untergang2.webp" class="gallery-link" style="--r: 1.000"
+                    aria-label="Bild gross anzeigen: Gewitterwolken im Abendlicht">
+                    <img src="Images/untergang2.webp" alt="Gewitterwolken im Abendlicht" width="2576" height="2576"
+                        loading="lazy">
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- BILD GROSS -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bildansicht" hidden>
+        <button type="button" class="lightbox-close" aria-label="Schliessen">&times;</button>
+        <button type="button" class="lightbox-nav lightbox-prev" aria-label="Vorheriges Bild">&#8249;</button>
+        <img class="lightbox-img" src="" alt="">
+        <button type="button" class="lightbox-nav lightbox-next" aria-label="Nächstes Bild">&#8250;</button>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-cols">
+                <nav class="footer-col" aria-label="Angebote">
+                    <h4 class="footer-title">Angebote</h4>
+                    <ul>
+                        <li><a href="index.html#angebote">Sport- und Videografie</a></li>
+                        <li><a href="index.html#angebote">Editing</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-col" aria-label="Mehr">
+                    <h4 class="footer-title">Mehr</h4>
+                    <ul>
+                        <li><a href="galerie.html">Galerie</a></li>
+                        <li><a href="uebermich.html">Über Mich</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-col" aria-label="Kontakt">
+                    <h4 class="footer-title">Kontakt</h4>
+                    <ul>
+                        <li><a href="https://www.instagram.com/silvanmedias/" target="_blank"
+                                rel="noopener">Instagram</a></li>
+                        <li><a href="mailto:mediasilvan@gmail.com">E-Mail</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-bottom-inner">
+                <span class="footer-copy">&copy; 2026 Silvan Media. Alle Rechte vorbehalten.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+
+</html>
