@@ -66,3 +66,17 @@
         start();
     });
 })();
+
+// Header: ab dem ersten Scrollen dunkel
+(function () {
+    var header = document.querySelector('.header');
+    if (!header) return;
+
+    function update() {
+        var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+        header.classList.toggle('is-scrolled', y > 20);
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+})();

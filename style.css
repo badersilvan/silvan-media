@@ -56,7 +56,7 @@ main {
     flex: 1;
     width: 100%;
     max-width: var(--container-width);
-    margin: 90px auto 0 auto;
+    margin: 100px auto 0 auto;
     padding: 0 2rem;
 }
 
@@ -96,13 +96,51 @@ main {
     left: 0;
     width: 100%;
     z-index: 1000;
-    padding: 1.5rem 0 3rem 0;
-    /* leicht schwarz transparent, nach unten fliessend ausblendend */
+    padding: 2.2rem 0 3rem 0;
+    background-color: rgba(14, 14, 18, 0);
+    border-bottom: 1px solid transparent;
+    transition: padding 0.3s ease, background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.header::before,
+.header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+/* ganz oben: leicht schwarz transparent, nach unten fliessend ausblendend */
+.header::before {
     background: linear-gradient(to bottom,
         rgba(0, 0, 0, 0.65) 0%,
         rgba(0, 0, 0, 0.4) 45%,
         rgba(0, 0, 0, 0.15) 75%,
         rgba(0, 0, 0, 0) 100%);
+}
+
+.header::after {
+    opacity: 0;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+/* ab dem ersten Scrollen: dunkel (Farbe des Seitenhintergrunds, sehr leichte Transparenz).
+   Nur der Abstand nach unten ändert sich, das Logo bleibt an derselben Stelle. */
+.header.is-scrolled {
+    padding-bottom: 1.2rem;
+    background-color: rgba(14, 14, 18, 0.92);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.header.is-scrolled::before {
+    opacity: 0;
+}
+
+.header.is-scrolled::after {
+    opacity: 1;
 }
 
 .nav-container {
@@ -119,14 +157,14 @@ main {
     color: #ffffff;
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     white-space: nowrap;
     margin-left: var(--content-indent);
 }
 
 .logo-word {
     font-family: var(--font-montserrat);
-    font-size: 1.35rem;
+    font-size: 1.15rem;
     font-weight: 600;
     letter-spacing: 1.5px;
     display: inline-flex;
@@ -135,18 +173,23 @@ main {
 
 .logo-script {
     font-family: var(--font-script-logo);
-    font-size: 3.2rem;
+    font-size: 2.7rem;
     font-weight: 400;
     color: #ffffff;
     line-height: 0;
     margin-right: 2px;
     display: inline-block;
-    transform: translateY(4px);
+    transform: translateY(3px);
     filter: drop-shadow(0px 0px 8px rgba(255, 255, 255, 0.45));
 }
 
 .logo-box:hover .logo-word {
     text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+}
+
+.header nav {
+    display: flex;
+    align-items: center;
 }
 
 .nav-menu {
@@ -351,19 +394,86 @@ main {
 }
 
 .footer {
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 2.5rem 0;
     margin-top: 6rem;
     background: var(--bg-dark-gray);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+.footer-inner,
+.footer-bottom-inner {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.footer-inner {
+    padding-top: 3.5rem;
+    padding-bottom: 3rem;
+}
+
+.footer-cols {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3rem 6rem;
+}
+
+.footer-title {
+    margin-bottom: 1.1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.55;
+}
+
+.footer-col {
     text-align: left;
 }
 
-/* gleiche linke Kante wie Titel und Inhalte */
-.footer .subtext {
-    max-width: var(--container-width);
-    margin: 0 auto;
-    padding: 0 2rem 0 calc(2rem + var(--content-indent));
+.footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+}
+
+.footer-col a {
+    color: var(--text-white);
+    text-decoration: none;
+    opacity: 0.85;
+    transition: var(--transition-fast);
+}
+
+.footer-col a:hover {
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-bottom-inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem 2.5rem;
+    padding-top: 1.6rem;
+    padding-bottom: 1.6rem;
     font-size: 0.95rem;
+}
+
+.footer-copy {
+    opacity: 0.7;
+}
+
+#angebote {
+    scroll-margin-top: 110px;
 }
 
 /* ==========================================================================
@@ -435,12 +545,17 @@ main {
     margin-top: 0.35em;
 }
 
-.offer-wrap {
-    max-width: 650px;
+.offers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+    max-width: 1100px;
     margin: 0 0 0 var(--content-indent);
 }
 
 .offer-card {
+    display: flex;
+    flex-direction: column;
     text-align: left;
 }
 
@@ -449,6 +564,7 @@ main {
 }
 
 .offer-text {
+    flex: 1;
     margin-bottom: 2rem;
     font-size: 1rem;
     line-height: 1.6;
@@ -465,10 +581,31 @@ main {
     scroll-margin-top: 90px;
 }
 
-.contact-wrap {
-    display: flex;
-    justify-content: flex-start;
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(42%, 490px);
+    gap: 3rem;
+    align-items: center;
     margin-left: var(--content-indent);
+}
+
+.contact-text .section-head {
+    margin: 0 0 2rem 0;
+}
+
+/* quadratisches Bild rechts, in der Höhe mittig zum Text */
+.contact-image {
+    aspect-ratio: 1 / 1;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #000000;
+}
+
+.contact-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .contact-card {
@@ -653,6 +790,7 @@ main {
 }
 
 .project-name {
+    line-height: 1.3;
     text-align: left;
     font-size: 1.5rem;
     font-weight: 600;
@@ -767,7 +905,7 @@ main {
    ========================================================================== */
 @media (max-width: 900px) {
     .header {
-        padding: 0.8rem 0 2rem 0;
+        padding: 1.3rem 0 2rem 0;
     }
 
     .nav-container {
@@ -778,7 +916,7 @@ main {
     .logo-box {
         position: relative;
         z-index: 1002;
-        transform: scale(0.75);
+        transform: scale(0.9);
         transform-origin: left center;
     }
 
@@ -820,8 +958,24 @@ main {
         padding: 0 1.2rem;
     }
 
-    .footer .subtext {
-        padding: 0 1.2rem;
+    .footer-inner,
+    .footer-bottom-inner {
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
+    }
+
+    .footer-cols {
+        gap: 2.5rem 3rem;
+    }
+
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .contact-image {
+        width: 100%;
+        max-width: 480px;
     }
 
     .hero {
@@ -863,6 +1017,7 @@ main {
 }
 
 @media (max-width: 700px) {
+    .offers-grid,
     .projects-grid {
         grid-template-columns: 1fr;
         gap: 2rem;
