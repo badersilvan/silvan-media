@@ -7,9 +7,44 @@
     <title>Silvan Media - Home</title>
     <link rel="preload" as="image" href="Images/B-Cup-30.webp">
     <link rel="stylesheet" href="style.css">
+    <!-- Ladebildschirm: nur einmal pro Sitzung (mit ?intro in der Adresse immer) -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            try {
+                var force = /[?&]intro\b/.test(location.search);
+                var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (!force && (reduce || sessionStorage.getItem('introSeen'))) root.classList.add('intro-skip');
+                else root.classList.add('intro-active');
+            } catch (e) { root.classList.add('intro-skip'); }
+        })();
+    </script>
+    <noscript>
+        <style>
+            .intro {
+                display: none;
+            }
+        </style>
+    </noscript>
 </head>
 
 <body>
+
+    <!-- LADEBILDSCHIRM -->
+    <div class="intro" id="intro" aria-label="Willkommen bei Silvan Media">
+        <div class="intro-stack">
+            <img class="intro-img intro-img-a" src="Images/B-Cup-30.webp" alt="">
+            <img class="intro-img intro-img-b" src="Images/Original_Post1.webp" alt="">
+        </div>
+
+        <div class="intro-logo">
+            <span class="logo-word"><span class="logo-script">S</span>ilvan</span>
+            <span class="logo-word"><span class="logo-script">M</span>edias</span>
+        </div>
+
+        <button type="button" class="intro-skip">Überspringen</button>
+    </div>
+
 
     <!-- BILD HINTERGRUND -->
     <div class="hero-bg-container"></div>
@@ -28,13 +63,10 @@
                     <li class="nav-dropdown">
                         <a href="projekte.html" class="nav-link">Projekte</a>
                         <ul class="dropdown-menu">
-                            <li><a href="moon.html" class="dropdown-link"><span class="script-initial">M</span>oon</a>
-                            </li>
-                            <li><a href="sunset.html" class="dropdown-link"><span
-                                        class="script-initial">S</span>unset</a></li>
+                            <li><a href="moon.html" class="dropdown-link">Moon</a></li>
+                            <li><a href="sunset.html" class="dropdown-link">Sunset</a></li>
                             <li><a href="fcallmendingen.html" class="dropdown-link" aria-label="FC Allmendingen"
-                                    title="FC Allmendingen"><span class="script-initial">F</span>C<span
-                                        class="script-initial">A</span></a></li>
+                                    title="FC Allmendingen">FCA</a></li>
                         </ul>
                     </li>
                     <li><a href="galerie.html" class="nav-link">Galerie</a></li>
@@ -69,7 +101,8 @@
         <!-- HERO -->
         <section class="hero">
             <div class="hero-content">
-                <h1 class="heading-lg">Video- &amp; Fotografie</h1>
+                <h1 class="heading-lg title-wrap"><span class="nowrap"><span class="script-initial">V</span>ideo-</span>
+                    &amp; <span class="nowrap"><span class="script-initial">F</span>otografie</span></h1>
                 <p class="subtext">Professionelle Sportaufnahmen, Visuals, Editing und Webdesign.</p>
 
                 <div class="btn-group">
@@ -83,7 +116,8 @@
         <section class="section" id="angebote">
             <div class="section-head">
                 <p class="eyebrow">01 Angebote</p>
-                <h2 class="heading-lg">Angebote</h2>
+                <h2 class="heading-lg heading-script"><span class="nowrap"><span
+                            class="script-initial">A</span>ngebote</span></h2>
             </div>
 
             <div class="offers-grid">
@@ -113,12 +147,14 @@
         <section class="section" id="projekte">
             <div class="section-head">
                 <p class="eyebrow">02 Projekte</p>
-                <h2 class="heading-lg">Projekte</h2>
+                <h2 class="heading-lg heading-script"><span class="nowrap"><span
+                            class="script-initial">P</span>rojekte</span></h2>
             </div>
 
             <div class="projects-grid">
                 <article class="project">
-                    <h3 class="project-name"><a href="moon.html"><span class="script-initial">M</span>oon</a></h3>
+                    <h3 class="project-name"><a href="moon.html"><span class="nowrap"><span
+                                    class="script-initial">M</span>oon</span></a></h3>
                     <div class="slideshow" data-interval="4500">
                         <a href="moon.html" class="slides" aria-label="Moon ansehen">
                             <img class="slide active" src="Images/post_moon_1.webp"
@@ -136,7 +172,8 @@
                     </div>
                 </article>
                 <article class="project">
-                    <h3 class="project-name"><a href="sunset.html"><span class="script-initial">S</span>unset</a></h3>
+                    <h3 class="project-name"><a href="sunset.html"><span class="nowrap"><span
+                                    class="script-initial">S</span>unset</span></a></h3>
                     <div class="slideshow" data-interval="5000">
                         <a href="sunset.html" class="slides" aria-label="Sunset ansehen">
                             <img class="slide active" src="Images/untergang1.webp"
@@ -154,8 +191,9 @@
                     </div>
                 </article>
                 <article class="project">
-                    <h3 class="project-name"><a href="fcallmendingen.html"><span class="script-initial">F</span>C <span
-                                class="script-initial">A</span>llmendingen</a></h3>
+                    <h3 class="project-name"><a href="fcallmendingen.html"><span class="nowrap"><span
+                                    class="script-initial">F</span>C</span> <span class="nowrap"><span
+                                    class="script-initial">A</span>llmendingen</span></a></h3>
                     <div class="slideshow" data-interval="5500">
                         <a href="fcallmendingen.html" class="slides" aria-label="FC Allmendingen ansehen">
                             <img class="slide active" src="Images/B-Cup-30.webp"
@@ -178,7 +216,8 @@
                 <div class="contact-text">
                     <div class="section-head">
                         <p class="eyebrow">03 Kontakt</p>
-                        <h2 class="heading-lg">Kontakt</h2>
+                        <h2 class="heading-lg heading-script"><span class="nowrap"><span
+                                    class="script-initial">K</span>ontakt</span></h2>
                     </div>
 
                     <div class="card contact-card">

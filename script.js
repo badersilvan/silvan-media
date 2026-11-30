@@ -139,3 +139,51 @@
         else if (e.key === 'ArrowRight') show(current + 1);
     });
 })();
+
+// Ladebildschirm (Startseite): Bilder -> Logo -> Seite. Klick, Esc, Enter oder Leertaste überspringt.
+(function () {
+    var intro = document.getElementById('intro');
+    if (!intro) return;
+    var root = document.documentElement;
+
+    if (root.classList.contains('intro-skip')) {
+        intro.parentNode.removeChild(intro);
+        return;
+    }
+
+    function finish() {
+        if (intro.classList.contains('is-done')) return;
+        intro.classList.add('is-done');
+        root.classList.remove('intro-active');
+        try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+        setTimeout(function () {
+            if (intro.parentNode) intro.parentNode.removeChild(intro);
+        }, 900);
+    }
+
+    // erst starten, wenn Bilder und Schrift geladen sind (höchstens 2,5 s warten)
+    var waits = Array.prototype.map.call(intro.querySelectorAll('img'), function (img) {
+        if (img.decode) return img.decode().catch(function () {});
+        return new Promise(function (resolve) {
+            if (img.complete) resolve();
+            else { img.onload = resolve; img.onerror = resolve; }
+        });
+    });
+    if (document.fonts && document.fonts.ready) waits.push(document.fonts.ready);
+
+    Promise.race([
+        Promise.all(waits),
+        new Promise(function (resolve) { setTimeout(resolve, 2500); })
+    ]).then(function () {
+        intro.classList.add('is-playing');
+    });
+
+    // Ende: sobald das Logo wieder ausgeblendet ist
+    intro.querySelector('.intro-logo').addEventListener('animationend', finish);
+    setTimeout(finish, 10000); // Sicherheitsnetz
+
+    intro.addEventListener('click', finish);
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finish();
+    });
+})();

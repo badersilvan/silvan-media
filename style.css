@@ -535,14 +535,26 @@ main {
     font-weight: 400;
     font-size: 1.4em;
     line-height: 0;
-    margin: 0 0.05em 0 0.06em;
+    margin: 0 0.12em 0 0.1em;
     display: inline-block;
     transform: translateY(0.05em);
-    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.45));
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
+}
+
+/* Titel, die in zwei Zeilen umbrechen können: mehr Zeilenabstand, damit sich die Schwünge
+   der Schreibschrift-Buchstaben (z. B. V über F) nicht überschneiden */
+.title-wrap {
+    line-height: 1.4;
+}
+
+/* Wort mit Schreibschrift-Buchstabe nie auseinanderreissen (z. B. "F / otografie") */
+.nowrap {
+    white-space: nowrap;
 }
 
 /* erster Buchstabe bündig mit dem Text darüber */
-.script-initial:first-child {
+.heading-lg > .nowrap:first-child > .script-initial:first-child,
+.project-name a > .nowrap:first-child > .script-initial:first-child {
     margin-left: 0;
 }
 
@@ -1022,6 +1034,146 @@ main {
 
 body.lightbox-open {
     overflow: hidden;
+}
+
+/* ==========================================================================
+   6f. LADEBILDSCHIRM (nur Startseite): FCA-Bilder gestapelt -> Logo -> Seite
+   ========================================================================== */
+html.intro-active,
+html.intro-active body {
+    overflow: hidden;
+}
+
+html.intro-skip .intro {
+    display: none;
+}
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-dark-gray);
+    cursor: pointer;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.intro.is-done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Bildstapel: eckig, mit hellem Rahmen */
+.intro-stack {
+    --h: min(54vh, 80vw, 500px);
+    position: relative;
+    width: calc(var(--h) * 0.97);
+    height: var(--h);
+}
+
+.intro-img {
+    position: absolute;
+    display: block;
+    object-fit: cover;
+    border: 10px solid #f4f4f2;
+    border-radius: 0;
+    background: #f4f4f2;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    opacity: 0;
+}
+
+.intro-img-a {
+    left: 0;
+    top: 0;
+    width: calc(var(--h) * 0.667);
+    height: var(--h);
+    transform: rotate(-3deg);
+}
+
+.intro-img-b {
+    right: 0;
+    bottom: calc(var(--h) * -0.06);
+    width: calc(var(--h) * 0.6);
+    height: calc(var(--h) * 0.6);
+    transform: rotate(4deg);
+}
+
+/* Logo-Text wie im Header, nur grösser */
+.intro-logo {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.intro-logo .logo-word {
+    font-size: clamp(1.6rem, 4.6vw, 3rem);
+}
+
+.intro-logo .logo-script {
+    font-size: 2.35em;
+    transform: translateY(0.08em);
+}
+
+.intro-skip {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.4rem 0.8rem;
+    border: none;
+    background: none;
+    color: var(--text-white);
+    font-family: var(--font-montserrat);
+    font-size: 0.9rem;
+    opacity: 0.5;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.intro-skip:hover {
+    opacity: 1;
+}
+
+/* Ablauf (Sekunden): Bild 1 ab 0,15 - Bild 2 ab 0,7 - Bilder raus ab 2,0 - Logo 2,6 bis 4,4 */
+.intro.is-playing .intro-img-a {
+    animation: introA 2.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.intro.is-playing .intro-img-b {
+    animation: introB 2.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.intro.is-playing .intro-logo {
+    animation: introLogo 1.8s 2.6s ease both;
+}
+
+@keyframes introA {
+    0%, 6%  { opacity: 0; transform: translateY(26px) scale(1.06) rotate(-3deg); }
+    30%     { opacity: 1; transform: translateY(0) scale(1) rotate(-3deg); }
+    80%     { opacity: 1; transform: translateY(0) scale(1) rotate(-3deg); }
+    100%    { opacity: 0; transform: translateY(-14px) scale(0.97) rotate(-3deg); }
+}
+
+@keyframes introB {
+    0%, 28% { opacity: 0; transform: translate(40px, -60px) scale(1.08) rotate(10deg); }
+    52%     { opacity: 1; transform: translate(0, 0) scale(1) rotate(4deg); }
+    80%     { opacity: 1; transform: translate(0, 0) scale(1) rotate(4deg); }
+    100%    { opacity: 0; transform: translate(0, -14px) scale(0.97) rotate(4deg); }
+}
+
+@keyframes introLogo {
+    0%   { opacity: 0; transform: translateY(12px); letter-spacing: 0.08em; }
+    33%  { opacity: 1; transform: translateY(0); letter-spacing: 0; }
+    72%  { opacity: 1; transform: translateY(0); letter-spacing: 0; }
+    100% { opacity: 0; transform: translateY(-8px); letter-spacing: 0; }
 }
 
 /* ==========================================================================
