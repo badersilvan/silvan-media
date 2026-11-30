@@ -18,6 +18,7 @@
 
     --hero-image: url('Images/B-Cup-30.webp');
     --container-width: 1350px;
+    --page-pad: 2rem; /* seitlicher Rand der Seite */
     --content-indent: 0px; /* gemeinsame linke Einrückung (nur Desktop, siehe unten) */
 }
 
@@ -534,10 +535,15 @@ main {
     font-weight: 400;
     font-size: 1.4em;
     line-height: 0;
-    margin-right: 0.02em;
+    margin: 0 0.05em 0 0.06em;
     display: inline-block;
     transform: translateY(0.05em);
     filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.45));
+}
+
+/* erster Buchstabe bündig mit dem Text darüber */
+.script-initial:first-child {
+    margin-left: 0;
 }
 
 /* Platz über Titeln mit Schreibschrift-Buchstabe, damit die Beschriftung darüber frei bleibt */
@@ -620,26 +626,6 @@ main {
 /* ==========================================================================
    6. UNTERSEITEN (Projekte, Detailseite)
    ========================================================================== */
-.detail-main {
-    margin-top: 40px;
-    margin-bottom: 4rem;
-}
-
-.detail-head {
-    text-align: left;
-    margin: 0 0 3rem var(--content-indent);
-}
-
-.detail-image {
-    max-width: 1000px;
-    min-height: 450px;
-    margin: 0 0 0 var(--content-indent);
-    border-radius: 24px;
-    border: 2px solid #000000;
-    overflow: hidden;
-    background: var(--hero-image) no-repeat center center / cover;
-}
-
 .detail-actions {
     text-align: left;
     margin: 4rem 0 0 var(--content-indent);
@@ -682,18 +668,31 @@ main {
 }
 
 .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2.5rem;
-    max-width: 1100px;
-    margin: 0 0 0 var(--content-indent);
-    align-items: start;
+    --proj-gap: 2.5rem;
+    /* so viel Platz hatte das 2-spaltige Raster: Karten behalten genau diese Grösse */
+    --proj-avail: calc(min(100vw, var(--container-width)) - 2 * var(--page-pad) - var(--content-indent));
+    --proj-w: calc((min(1100px, var(--proj-avail)) - var(--proj-gap)) / 2);
+    /* Scrollbereich reicht bis zum rechten Fensterrand, damit die nächste Karte angeschnitten sichtbar ist */
+    --proj-bleed: calc(max(0px, (100vw - var(--container-width)) / 2) + var(--page-pad));
+
+    display: flex;
+    align-items: flex-start;
+    gap: var(--proj-gap);
+    margin: 0 calc(-1 * var(--proj-bleed)) 0 var(--content-indent);
+    padding: 0.5rem var(--proj-bleed) 2rem 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
 }
 
 .project {
     display: flex;
     flex-direction: column;
+    flex: 0 0 var(--proj-w);
+    min-width: 0;
     gap: 1.2rem;
+    scroll-snap-align: start;
 }
 
 .slideshow {
@@ -1029,6 +1028,10 @@ body.lightbox-open {
    7. TABLET & HANDY (<= 900px)
    ========================================================================== */
 @media (max-width: 900px) {
+    :root {
+        --page-pad: 1.2rem;
+    }
+
     .header {
         padding: 1.3rem 0 2rem 0;
     }
@@ -1160,9 +1163,13 @@ body.lightbox-open {
         transform: none;
     }
 
-    .offers-grid,
-    .projects-grid {
+    .offers-grid {
         grid-template-columns: 1fr;
         gap: 2rem;
+    }
+
+    .projects-grid {
+        --proj-gap: 1.2rem;
+        --proj-w: calc(100vw - 6rem);
     }
 }
