@@ -151,10 +151,19 @@
         return;
     }
 
+    // Beim Start immer oben beginnen (kein Wiederherstellen einer alten Scroll-Position)
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+
     function finish() {
         if (intro.classList.contains('is-done')) return;
         intro.classList.add('is-done');
         root.classList.remove('intro-active');
+        // nach dem Ladebildschirm oben auf der Startseite landen
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+        root.style.scrollBehavior = '';
+        if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
         try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
         setTimeout(function () {
             if (intro.parentNode) intro.parentNode.removeChild(intro);

@@ -7,14 +7,15 @@
     <title>Silvan Media - Home</title>
     <link rel="preload" as="image" href="Images/B-Cup-30.webp">
     <link rel="stylesheet" href="style.css">
-    <!-- Ladebildschirm: nur einmal pro Sitzung (mit ?intro in der Adresse immer) -->
+    <!-- Ladebildschirm: nur einmal pro Sitzung, nicht bei Anker-Links (mit ?intro in der Adresse immer) -->
     <script>
         (function () {
             var root = document.documentElement;
             try {
                 var force = /[?&]intro\b/.test(location.search);
                 var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                if (!force && (reduce || sessionStorage.getItem('introSeen'))) root.classList.add('intro-skip');
+                // Aufruf mit Anker (z. B. index.html#kontakt aus Menü/Footer): kein Ladebildschirm
+                if (!force && (location.hash || reduce || sessionStorage.getItem('introSeen'))) root.classList.add('intro-skip');
                 else root.classList.add('intro-active');
             } catch (e) { root.classList.add('intro-skip'); }
         })();
