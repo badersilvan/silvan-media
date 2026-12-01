@@ -1325,3 +1325,160 @@ html.intro-skipped .intro {
         --proj-w: calc(100vw - 6rem);
     }
 }
+
+/* ==========================================================================
+   PROJEKTE-SEITE: alle Projekte nebeneinander, ohne seitliches Scrollen
+   (die Startseite behält die scrollbare Reihe)
+   ========================================================================== */
+.projects-page .projects-grid {
+    --proj-gap: 2rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--proj-gap);
+    align-items: start;
+    margin: 0 0 0 var(--content-indent);
+    padding: 0.5rem 0 2rem 0;
+    overflow: visible;
+    scroll-snap-type: none;
+}
+
+.projects-page .project {
+    flex: none;
+    min-width: 0;
+}
+
+.projects-page .project-name {
+    font-size: 1.3rem;
+}
+
+/* Tablet: etwas weniger Abstand */
+@media (max-width: 900px) {
+    .projects-page .projects-grid {
+        --proj-gap: 1.2rem;
+        margin-left: 0;
+    }
+}
+
+/* Handy: Projekte untereinander statt seitlich scrollen */
+@media (max-width: 700px) {
+    .projects-page .projects-grid {
+        grid-template-columns: 1fr;
+        --proj-gap: 2rem;
+    }
+}
+
+/* ==========================================================================
+   BILDER DER PROJEKTE: eckiger Rahmen, Bild füllt das Quadrat
+   ========================================================================== */
+.slideshow {
+    border-radius: 0;
+}
+
+.slide {
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Hochformat-Bild: Ausschnitt so, dass Gesicht und Trikot sichtbar bleiben */
+.slide[src*="B-Cup-30"] {
+    object-position: center 55%;
+}
+
+.gallery-item {
+    border-radius: 0;
+}
+
+/* ==========================================================================
+   ÜBER MICH
+   ========================================================================== */
+/* Kopfbereich wie die Startseite: Bild mit Verlauf nach unten, Titel darüber */
+.about-hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.about-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(to bottom, rgba(14, 14, 18, 0.02) 0%, rgba(14, 14, 18, 0.1) 55%, rgba(14, 14, 18, 0.9) 88%, #0e0e12 100%),
+        linear-gradient(to right, rgba(14, 14, 18, 0.7) 0%, rgba(14, 14, 18, 0.05) 55%, rgba(14, 14, 18, 0.4) 100%),
+        url('Images/ueber-mich-hero.webp');
+    background-repeat: no-repeat;
+    background-size: 100% 100%, 100% 100%, cover;
+    background-position: center, center, center 46%;
+}
+
+.about-hero-inner {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 120px 2rem 4rem;
+}
+
+.about-hero-content {
+    max-width: 700px;
+    margin-left: var(--content-indent);
+}
+
+.about-page {
+    margin-top: 1rem;
+    padding-top: 0;
+}
+
+.about-layout {
+    align-items: start;
+}
+
+.about-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+    max-width: 640px;
+}
+
+.about-image {
+    aspect-ratio: 4 / 5;
+}
+
+.about-image img {
+    object-position: center 35%;
+}
+
+.about-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+    max-width: 1100px;
+    margin: 5rem 0 0 var(--content-indent);
+}
+
+.about-facts .heading-md {
+    font-size: 1.5rem;
+}
+
+.about-facts .subtext {
+    font-size: 1rem;
+}
+
+@media (max-width: 900px) {
+    .about-hero-inner {
+        padding-bottom: 3rem;
+    }
+
+    .about-facts {
+        margin-left: 0;
+        gap: 1.2rem;
+    }
+}
+
+@media (max-width: 700px) {
+    .about-facts {
+        grid-template-columns: 1fr;
+    }
+}
