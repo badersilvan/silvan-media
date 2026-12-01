@@ -5,6 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FC Allmendingen | Silvan Media</title>
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#0e0e12">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -67,12 +73,18 @@
 
         <div class="gallery">
             <figure class="gallery-item" style="--r: 0.667">
-                <img src="Images/B-Cup-30.webp" alt="Spieler in gelbem Trikot bei Abenddämmerung" width="1600"
-                    height="2400">
+                <a href="Images/B-Cup-30.webp" class="gallery-link"
+                    aria-label="Bild gross anzeigen: Spieler in gelbem Trikot bei Abenddämmerung">
+                    <img src="Images/B-Cup-30.webp" alt="Spieler in gelbem Trikot bei Abenddämmerung" width="1600"
+                        height="2400">
+                </a>
             </figure>
             <figure class="gallery-item" style="--r: 1.000">
-                <img src="Images/Original_Post1.webp" alt="Trikot mit der Nummer 10 von hinten" width="900" height="900"
-                    loading="lazy">
+                <a href="Images/Original_Post1.webp" class="gallery-link"
+                    aria-label="Bild gross anzeigen: Trikot mit der Nummer 10 von hinten">
+                    <img src="Images/Original_Post1.webp" alt="Trikot mit der Nummer 10 von hinten" width="900"
+                        height="900" loading="lazy">
+                </a>
             </figure>
         </div>
 
@@ -80,6 +92,14 @@
             <a href="projekte.html" class="btn btn-primary">Zurück zu den Projekten</a>
         </div>
     </main>
+
+    <!-- BILD GROSS -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bildansicht" hidden>
+        <button type="button" class="lightbox-close" aria-label="Schliessen">&times;</button>
+        <button type="button" class="lightbox-nav lightbox-prev" aria-label="Vorheriges Bild">&#8249;</button>
+        <img class="lightbox-img" src="" alt="">
+        <button type="button" class="lightbox-nav lightbox-next" aria-label="Nächstes Bild">&#8250;</button>
+    </div>
 
     <!-- FOOTER -->
     <footer class="footer">

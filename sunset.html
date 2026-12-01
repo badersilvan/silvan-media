@@ -5,6 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sunset | Silvan Media</title>
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#0e0e12">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -66,15 +72,24 @@
 
         <div class="gallery">
             <figure class="gallery-item" style="--r: 1.000">
-                <img src="Images/untergang1.webp" alt="Abendhimmel mit Baumsilhouetten" width="2576" height="2576">
+                <a href="Images/untergang1.webp" class="gallery-link"
+                    aria-label="Bild gross anzeigen: Abendhimmel mit Baumsilhouetten">
+                    <img src="Images/untergang1.webp" alt="Abendhimmel mit Baumsilhouetten" width="2576" height="2576">
+                </a>
             </figure>
             <figure class="gallery-item" style="--r: 1.000">
-                <img src="Images/untergang2.webp" alt="Gewitterwolken im Abendlicht" width="2576" height="2576"
-                    loading="lazy">
+                <a href="Images/untergang2.webp" class="gallery-link"
+                    aria-label="Bild gross anzeigen: Gewitterwolken im Abendlicht">
+                    <img src="Images/untergang2.webp" alt="Gewitterwolken im Abendlicht" width="2576" height="2576"
+                        loading="lazy">
+                </a>
             </figure>
             <figure class="gallery-item" style="--r: 1.000">
-                <img src="Images/untergang3.webp" alt="Beleuchtete Wolke in der Dämmerung" width="2576" height="2576"
-                    loading="lazy">
+                <a href="Images/untergang3.webp" class="gallery-link"
+                    aria-label="Bild gross anzeigen: Beleuchtete Wolke in der Dämmerung">
+                    <img src="Images/untergang3.webp" alt="Beleuchtete Wolke in der Dämmerung" width="2576"
+                        height="2576" loading="lazy">
+                </a>
             </figure>
         </div>
 
@@ -82,6 +97,14 @@
             <a href="projekte.html" class="btn btn-primary">Zurück zu den Projekten</a>
         </div>
     </main>
+
+    <!-- BILD GROSS -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bildansicht" hidden>
+        <button type="button" class="lightbox-close" aria-label="Schliessen">&times;</button>
+        <button type="button" class="lightbox-nav lightbox-prev" aria-label="Vorheriges Bild">&#8249;</button>
+        <img class="lightbox-img" src="" alt="">
+        <button type="button" class="lightbox-nav lightbox-next" aria-label="Nächstes Bild">&#8250;</button>
+    </div>
 
     <!-- FOOTER -->
     <footer class="footer">
