@@ -217,38 +217,25 @@
             </div>
         </section>
 
-        <!-- KONTAKT -->
-        <section id="kontakt">
-            <div class="contact-layout">
-                <div class="contact-text">
+        <!-- ÜBER MICH (Kurzfassung) -->
+        <section class="section" id="ueber-mich">
+            <div class="contact-layout home-about-layout">
+                <div class="contact-text home-about-text">
                     <div class="section-head">
-                        <p class="eyebrow">03 Kontakt</p>
+                        <p class="eyebrow">03 Über mich</p>
                         <h2 class="heading-lg heading-script"><span class="nowrap"><span
-                                    class="script-initial">K</span>ontakt</span></h2>
+                                    class="script-initial">Ü</span>ber</span> <span class="nowrap"><span
+                                    class="script-initial">M</span>ich</span></h2>
                     </div>
 
-                    <div class="card contact-card">
+                    <p class="subtext">
+                        Ich bin Silvan Bader, 17 Jahre alt und wohne in Thun. Als lernender Mediamatiker im
+                        1. Lehrjahr fotografiere und filme ich Fussballspiele und andere Sportarten und halte
+                        Stimmungen sowie Details im Editing zuverlässig fest.
+                    </p>
 
-                        <a href="https://www.instagram.com/silvanmedias/" target="_blank" rel="noopener"
-                            class="btn-secondary-centered">
-                            <svg class="contact-icon-svg" viewBox="0 0 24 24" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                            </svg>
-                            <span>Instagram</span>
-                        </a>
-
-                        <a href="mailto:silvanmedias@gmail.com" class="btn-secondary-centered">
-                            <svg class="contact-icon-svg" viewBox="0 0 24 24" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
-                                </path>
-                                <polyline points="22,6 12,13 2,6"></polyline>
-                            </svg>
-                            <span>E-Mail</span>
-                        </a>
+                    <div class="btn-group">
+                        <a href="uebermich.html" class="btn btn-primary">Mehr über mich</a>
                     </div>
                 </div>
 
@@ -262,7 +249,7 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="footer">
+    <footer class="footer" id="kontakt">
         <div class="footer-inner">
             <div class="footer-cols">
                 <nav class="footer-col" aria-label="Angebote">
@@ -303,3 +290,30 @@
 </body>
 
 </html>
+```[cite: 2, 6]
+
+---
+
+### Ergänzung für `style.css`
+
+Füge diesen Block ans Ende deiner `style.css` an (die bestehende `.contact-layout` und `.contact-image` bleiben dabei
+erhalten und das Bild rechts auf der Startseite funktioniert genauso wie bisher)[cite: 10]:
+
+```css
+/* ==========================================================================
+STARTSEITE: Über-mich-Kurzfassung links, Bild rechts
+========================================================================== */
+#ueber-mich {
+scroll-margin-top: 110px;
+}
+
+.home-about-text {
+max-width: 640px;
+}
+
+.home-about-text .subtext {
+line-height: 1.7;
+}
+```[cite: 10]
+
+Passt das so für dich, oder möchtest du den Text oder den Button-Text noch anpassen?
