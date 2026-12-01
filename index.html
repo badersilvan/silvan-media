@@ -15,9 +15,9 @@
                 var force = /[?&]intro\b/.test(location.search);
                 var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 // Aufruf mit Anker (z. B. index.html#kontakt aus Menü/Footer): kein Ladebildschirm
-                if (!force && (location.hash || reduce || sessionStorage.getItem('introSeen'))) root.classList.add('intro-skip');
+                if (!force && (location.hash || reduce || sessionStorage.getItem('introSeen'))) root.classList.add('intro-skipped');
                 else root.classList.add('intro-active');
-            } catch (e) { root.classList.add('intro-skip'); }
+            } catch (e) { root.classList.add('intro-skipped'); }
         })();
     </script>
     <noscript>

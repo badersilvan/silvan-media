@@ -146,7 +146,7 @@
     if (!intro) return;
     var root = document.documentElement;
 
-    if (root.classList.contains('intro-skip')) {
+    if (root.classList.contains('intro-skipped')) {
         intro.parentNode.removeChild(intro);
         return;
     }

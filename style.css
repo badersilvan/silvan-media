@@ -1044,7 +1044,7 @@ html.intro-active body {
     overflow: hidden;
 }
 
-html.intro-skip .intro {
+html.intro-skipped .intro {
     display: none;
 }
 
