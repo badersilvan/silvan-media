@@ -1418,7 +1418,7 @@ html.intro-skipped .intro {
     width: 100%;
     max-width: var(--container-width);
     margin: 0 auto;
-    padding: 120px 2rem 4rem;
+    padding: 120px 2rem 5rem; /* wie .hero auf der Startseite */
 }
 
 .about-hero-content {
@@ -1432,22 +1432,62 @@ html.intro-skipped .intro {
 }
 
 .about-layout {
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) min(38%, 460px);
+    gap: 4rem;
+    align-items: center; /* Bild steht in der Höhe mittig zum Text */
 }
 
 .about-text {
     display: flex;
     flex-direction: column;
-    gap: 1.8rem;
+    gap: 1.4rem;
     max-width: 640px;
 }
 
+.about-lead {
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+/* Kurzfakten und Equipment: Kästchen in einer Zeile unter Text und Bild */
+.about-boxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1rem;
+    margin: 3rem 0 0 var(--content-indent);
+}
+
+.about-box {
+    padding: 1.2rem 1.3rem;
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+}
+
+.about-box dt {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 0.35rem;
+}
+
+.about-box dd {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* Bild: quadratisch, in der Höhe mittig zum Text */
 .about-image {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1 / 1;
+    border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .about-image img {
-    object-position: center 35%;
+    object-position: center 70%;
 }
 
 .about-facts {
@@ -1467,10 +1507,16 @@ html.intro-skipped .intro {
 }
 
 @media (max-width: 900px) {
-    .about-hero-inner {
-        padding-bottom: 3rem;
+    .about-layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
     }
 
+    .about-hero-inner {
+        padding-bottom: 3.5rem;
+    }
+
+    .about-boxes,
     .about-facts {
         margin-left: 0;
         gap: 1.2rem;
