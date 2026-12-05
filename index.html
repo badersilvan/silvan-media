@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Silvan Medias - Home</title>
-    <link rel="preload" as="image" href="Images/B-Cup-30.webp">
+    <link rel="preload" as="image" href="Images/ueber-mich-hero.webp">
     <link rel="icon" href="favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
@@ -13,45 +13,9 @@
     <link rel="manifest" href="site.webmanifest">
     <meta name="theme-color" content="#0e0e12">
     <link rel="stylesheet" href="style.css">
-    <!-- Ladebildschirm: nur einmal pro Sitzung, nicht bei Anker-Links (mit ?intro in der Adresse immer) -->
-    <script>
-        (function () {
-            var root = document.documentElement;
-            try {
-                var force = /[?&]intro\b/.test(location.search);
-                var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                // Aufruf mit Anker (z. B. index.html#kontakt aus Menü/Footer): kein Ladebildschirm
-                if (!force && (location.hash || reduce || sessionStorage.getItem('introSeen'))) root.classList.add('intro-skipped');
-                else root.classList.add('intro-active');
-            } catch (e) { root.classList.add('intro-skipped'); }
-        })();
-    </script>
-    <noscript>
-        <style>
-            .intro {
-                display: none;
-            }
-        </style>
-    </noscript>
 </head>
 
 <body>
-
-    <!-- LADEBILDSCHIRM -->
-    <div class="intro" id="intro" aria-label="Willkommen bei Silvan Media">
-        <div class="intro-stack">
-            <img class="intro-img intro-img-a" src="Images/B-Cup-30.webp" alt="">
-            <img class="intro-img intro-img-b" src="Images/Original_Post1.webp" alt="">
-        </div>
-
-        <div class="intro-logo">
-            <span class="logo-word"><span class="logo-script">S</span>ilvan</span>
-            <span class="logo-word"><span class="logo-script">M</span>edias</span>
-        </div>
-
-        <button type="button" class="intro-skip">Überspringen</button>
-    </div>
-
 
     <!-- BILD HINTERGRUND -->
     <div class="hero-bg-container"></div>
@@ -77,6 +41,7 @@
                         </ul>
                     </li>
                     <li><a href="galerie.html" class="nav-link">Galerie</a></li>
+                    <li><a href="myself.html" class="nav-link">Myself</a></li>
                     <li class="nav-contact-item">
                         <a href="#kontakt" class="nav-link">Kontakt</a>
                         <div class="nav-contact-subwrap">
@@ -108,9 +73,10 @@
         <!-- HERO -->
         <section class="hero">
             <div class="hero-content">
-                <h1 class="heading-lg title-wrap"><span class="nowrap"><span class="script-initial">V</span>ideo-</span>
-                    &amp; <span class="nowrap"><span class="script-initial">F</span>otografie</span></h1>
-                <p class="subtext">Professionelle Sportaufnahmen, Visuals, Editing und Webdesign.</p>
+                <p class="hero-kicker"><span>Sport- &amp; Videografie</span><span>Editing</span><span>Webdesign</span>
+                </p>
+                <h1 class="heading-lg">Silvan Medias</h1>
+                <p class="subtext hero-subtext">Professionelle Sportaufnahmen, Visuals, Editing und Webdesign.</p>
 
                 <div class="btn-group">
                     <a href="projekte.html" class="btn btn-primary">Projekte entdecken</a>
@@ -122,14 +88,13 @@
         <!-- ANGEBOTE -->
         <section class="section" id="angebote">
             <div class="section-head">
-                <p class="eyebrow">01 Angebote</p>
                 <h2 class="heading-lg heading-script"><span class="nowrap"><span
                             class="script-initial">A</span>ngebote</span></h2>
             </div>
 
             <div class="offers-grid">
                 <div class="card offer-card">
-                    <h3 class="heading-md">Sport- und Videografie</h3>
+                    <h3 class="heading-md">Sport- &amp; Videografie</h3>
                     <p class="subtext offer-text">
                         Du möchtest, dass ich dein nächstes Match oder der deines Teams fotografiere, ist dies genau das
                         richtige für dich.
@@ -147,13 +112,22 @@
                     <a href="https://www.instagram.com/silvanmedias/" target="_blank" rel="noopener"
                         class="btn btn-primary offer-btn">Anfragen</a>
                 </div>
+
+                <div class="card offer-card">
+                    <h3 class="heading-md">Webdesign</h3>
+                    <p class="subtext offer-text">
+                        Du brauchst eine eigene Website für dich, dein Team oder dein Projekt? Ich gestalte und
+                        baue sie dir gerne.
+                    </p>
+                    <a href="https://www.instagram.com/silvanmedias/" target="_blank" rel="noopener"
+                        class="btn btn-primary offer-btn">Anfragen</a>
+                </div>
             </div>
         </section>
 
         <!-- PROJEKTE -->
         <section class="section" id="projekte">
             <div class="section-head">
-                <p class="eyebrow">02 Projekte</p>
                 <h2 class="heading-lg heading-script"><span class="nowrap"><span
                             class="script-initial">P</span>rojekte</span></h2>
             </div>
@@ -222,10 +196,8 @@
             <div class="contact-layout home-about-layout">
                 <div class="contact-text home-about-text">
                     <div class="section-head">
-                        <p class="eyebrow">03 Über mich</p>
                         <h2 class="heading-lg heading-script"><span class="nowrap"><span
-                                    class="script-initial">Ü</span>ber</span> <span class="nowrap"><span
-                                    class="script-initial">M</span>ich</span></h2>
+                                    class="script-initial">M</span>yself</span></h2>
                     </div>
 
                     <p class="subtext">
@@ -235,7 +207,7 @@
                     </p>
 
                     <div class="btn-group">
-                        <a href="uebermich.html" class="btn btn-primary">Mehr über mich</a>
+                        <a href="myself.html" class="btn btn-primary">Mehr über mich</a>
                     </div>
                 </div>
 
@@ -251,37 +223,36 @@
     <!-- FOOTER -->
     <footer class="footer" id="kontakt">
         <div class="footer-inner">
-            <div class="footer-cols">
-                <nav class="footer-col" aria-label="Angebote">
-                    <h4 class="footer-title">Angebote</h4>
-                    <ul>
-                        <li><a href="#angebote">Sport- und Videografie</a></li>
-                        <li><a href="#angebote">Editing</a></li>
-                    </ul>
-                </nav>
+            <nav class="footer-col" aria-label="Angebote">
+                <h4 class="footer-title">Angebote</h4>
+                <ul>
+                    <li><a href="#angebote">Sport- &amp; Videografie</a></li>
+                    <li><a href="#angebote">Editing</a></li>
+                    <li><a href="#angebote">Webdesign</a></li>
+                </ul>
+            </nav>
 
-                <nav class="footer-col" aria-label="Mehr">
-                    <h4 class="footer-title">Mehr</h4>
-                    <ul>
-                        <li><a href="galerie.html">Galerie</a></li>
-                        <li><a href="uebermich.html">Über Mich</a></li>
-                    </ul>
-                </nav>
+            <nav class="footer-col" aria-label="Mehr">
+                <h4 class="footer-title">Mehr</h4>
+                <ul>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="myself.html">Myself</a></li>
+                </ul>
+            </nav>
 
-                <nav class="footer-col" aria-label="Kontakt">
-                    <h4 class="footer-title">Kontakt</h4>
-                    <ul>
-                        <li><a href="https://www.instagram.com/silvanmedias/" target="_blank"
-                                rel="noopener">Instagram</a></li>
-                        <li><a href="mailto:silvanmedias@gmail.com">E-Mail</a></li>
-                    </ul>
-                </nav>
-            </div>
+            <nav class="footer-col" aria-label="Kontakt">
+                <h4 class="footer-title">Kontakt</h4>
+                <ul>
+                    <li><a href="https://www.instagram.com/silvanmedias/" target="_blank" rel="noopener">Instagram</a>
+                    </li>
+                    <li><a href="mailto:silvanmedias@gmail.com">E-Mail</a></li>
+                </ul>
+            </nav>
         </div>
 
         <div class="footer-bottom">
             <div class="footer-bottom-inner">
-                <span class="footer-copy">&copy; 2026 Silvan Media. Alle Rechte vorbehalten.</span>
+                <span class="footer-copy">&copy; 2026 Silvan Medias. Alle Rechte vorbehalten.</span>
             </div>
         </div>
     </footer>

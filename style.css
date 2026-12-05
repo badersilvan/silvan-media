@@ -1,7 +1,7 @@
 /* ==========================================================================
    1. SCHRIFTARTEN & VARIABLEN
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Great+Vibes&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Great+Vibes&display=swap');
 
 :root {
     --bg-dark-gray: #0e0e12;
@@ -16,7 +16,7 @@
     --transition-smooth: all 0.35s ease;
     --radius-btn: 50px;
 
-    --hero-image: url('Images/B-Cup-30.webp');
+    --hero-image: url('Images/ueber-mich-hero.webp');
     --container-width: 1350px;
     --page-pad: 2rem; /* seitlicher Rand der Seite */
     --content-indent: 0px; /* gemeinsame linke Einrückung (nur Desktop, siehe unten) */
@@ -74,17 +74,18 @@ main {
     overflow: hidden;
     background-image:
         linear-gradient(to bottom, rgba(14, 14, 18, 0.02) 0%, rgba(14, 14, 18, 0.1) 60%, rgba(14, 14, 18, 0.9) 85%, #0e0e12 100%),
-        linear-gradient(to right, rgba(14, 14, 18, 0.75) 0%, rgba(14, 14, 18, 0.02) 45%, rgba(14, 14, 18, 0.75) 100%),
+        linear-gradient(rgba(14, 14, 18, 0.55), rgba(14, 14, 18, 0.55)),
+        linear-gradient(to right, rgba(14, 14, 18, 0.5) 0%, rgba(14, 14, 18, 0) 45%, rgba(14, 14, 18, 0.5) 100%),
         var(--hero-image);
     background-repeat: no-repeat;
-    background-size: 100% 100%, 100% 100%, cover;
-    background-position: center, center, center 12%;
+    background-size: 100% 100%, 100% 100%, 100% 100%, cover;
+    background-position: center, center, center, center 46%;
 }
 
 /* DESKTOP: Bildausschnitt weiter oben -> mehr von der Person sichtbar */
 @media (min-width: 901px) {
     .hero-bg-container {
-        background-position: center, center, center 40%;
+        background-position: center, center, center, center 46%;
     }
 }
 
@@ -97,7 +98,7 @@ main {
     left: 0;
     width: 100%;
     z-index: 1000;
-    padding: 2.2rem 0 3rem 0;
+    padding: 1.2rem 0;
     background-color: rgba(14, 14, 18, 0);
     border-bottom: 1px solid transparent;
     transition: padding 0.3s ease, background-color 0.35s ease, border-color 0.35s ease;
@@ -115,6 +116,7 @@ main {
 
 /* ganz oben: leicht schwarz transparent, nach unten fliessend ausblendend */
 .header::before {
+    bottom: -1.8rem; /* Verlauf läuft unter die Leiste aus, damit der Inhalt mittig bleibt */
     background: linear-gradient(to bottom,
         rgba(0, 0, 0, 0.65) 0%,
         rgba(0, 0, 0, 0.4) 45%,
@@ -128,20 +130,20 @@ main {
     backdrop-filter: blur(14px);
 }
 
-/* ab dem ersten Scrollen: dunkel (Farbe des Seitenhintergrunds, sehr leichte Transparenz).
-   Nur der Abstand nach unten ändert sich, das Logo bleibt an derselben Stelle. */
-.header.is-scrolled {
-    padding-bottom: 1.2rem;
-    background-color: rgba(14, 14, 18, 0.92);
-    border-bottom-color: rgba(255, 255, 255, 0.08);
-}
-
+/* ab dem ersten Scrollen: nur noch Unschärfe (Bild bleibt sichtbar) */
 .header.is-scrolled::before {
     opacity: 0;
 }
 
 .header.is-scrolled::after {
     opacity: 1;
+}
+
+/* wenn das Bild vorbei ist (bzw. auf Seiten ohne grosses Bild ab dem ersten Scrollen): dunkel.
+   Nur der Abstand nach unten ändert sich, das Logo bleibt an derselben Stelle. */
+.header.is-dark {
+    background-color: rgba(14, 14, 18, 0.92);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
 .nav-container {
@@ -165,7 +167,7 @@ main {
 
 .logo-word {
     font-family: var(--font-montserrat);
-    font-size: 1.15rem;
+    font-size: 1rem;
     font-weight: 600;
     letter-spacing: 1.5px;
     display: inline-flex;
@@ -174,13 +176,13 @@ main {
 
 .logo-script {
     font-family: var(--font-script-logo);
-    font-size: 2.7rem;
+    font-size: 2.3rem;
     font-weight: 400;
     color: #ffffff;
     line-height: 0;
     margin-right: 2px;
     display: inline-block;
-    transform: translateY(3px);
+    transform: translateY(2px);
     filter: drop-shadow(0px 0px 8px rgba(255, 255, 255, 0.45));
 }
 
@@ -196,7 +198,7 @@ main {
 .nav-menu {
     display: flex;
     align-items: center;
-    gap: 2.5rem;
+    gap: 2.2rem;
     list-style: none;
 }
 
@@ -205,7 +207,7 @@ main {
     position: relative;
     text-decoration: none;
     color: var(--text-white);
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: 500;
     padding: 4px 0;
 }
@@ -398,39 +400,34 @@ main {
     margin-top: 6rem;
     background: var(--bg-dark-gray);
     border-top: 1px solid rgba(255, 255, 255, 0.1);
-    text-align: center;
 }
 
 .footer-inner,
 .footer-bottom-inner {
     max-width: var(--container-width);
     margin: 0 auto;
-    padding: 0 2rem;
+    padding-left: calc(2rem + var(--content-indent)); /* gleiche linke Kante wie die Inhalte */
+    padding-right: 2rem;
 }
 
+/* Drei Spalten ohne Kästchen: Titel in Grossbuchstaben, darunter die Links */
 .footer-inner {
-    padding-top: 3.5rem;
-    padding-bottom: 3rem;
-}
-
-.footer-cols {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 3rem 6rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 2rem;
+    align-items: start;
+    padding-top: 2.6rem;
+    padding-bottom: 2.4rem;
 }
 
 .footer-title {
-    margin-bottom: 1.1rem;
-    font-size: 0.8rem;
+    margin-bottom: 1rem;
+    font-size: 0.72rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    line-height: 1.2;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     opacity: 0.55;
-}
-
-.footer-col {
-    text-align: left;
 }
 
 .footer-col ul {
@@ -438,12 +435,15 @@ main {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.9rem;
+    gap: 0.7rem;
 }
 
 .footer-col a {
     color: var(--text-white);
     text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.3;
     opacity: 0.85;
     transition: var(--transition-fast);
 }
@@ -459,18 +459,13 @@ main {
 }
 
 .footer-bottom-inner {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.6rem 2.5rem;
-    padding-top: 1.6rem;
-    padding-bottom: 1.6rem;
-    font-size: 0.95rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    font-size: 0.85rem;
 }
 
 .footer-copy {
-    opacity: 0.7;
+    opacity: 0.6;
 }
 
 #angebote {
@@ -488,16 +483,43 @@ main {
     min-height: 100vh;
     min-height: 100svh;
     display: flex;
-    align-items: flex-end;
-    justify-content: flex-start;
-    padding-top: 120px;
-    padding-bottom: 5rem;
+    align-items: center;
+    justify-content: center;
+    padding-top: 100px;
+    padding-bottom: 4rem;
 }
 
 .hero-content {
-    max-width: 700px;
-    margin-left: var(--content-indent);
-    text-align: left;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Zeile über dem Titel: gleiche Schrift und Grösse wie der Text darunter, etwas dünner, ohne Punkte */
+.hero-kicker {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.8rem;
+    font-size: 1.1rem;
+    font-weight: 300;
+    opacity: 0.95;
+}
+
+.hero-subtext {
+    max-width: 560px;
+    margin: 0 auto;
+    opacity: 0.8;
+}
+
+.hero-content .heading-lg {
+    font-size: clamp(3.6rem, 11vw, 8.5rem);
+    letter-spacing: -0.01em;
+    margin-bottom: 1.2rem;
+}
+
+.hero-content .btn-group {
+    justify-content: center;
 }
 
 .section {
@@ -565,8 +587,8 @@ main {
 
 .offers-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2.5rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
     max-width: 1100px;
     margin: 0 0 0 var(--content-indent);
 }
@@ -578,7 +600,7 @@ main {
 }
 
 .offer-card .heading-md {
-    font-size: 1.8rem;
+    font-size: 1.6rem;
 }
 
 .offer-text {
@@ -1037,146 +1059,6 @@ body.lightbox-open {
 }
 
 /* ==========================================================================
-   6f. LADEBILDSCHIRM (nur Startseite): FCA-Bilder gestapelt -> Logo -> Seite
-   ========================================================================== */
-html.intro-active,
-html.intro-active body {
-    overflow: hidden;
-}
-
-html.intro-skipped .intro {
-    display: none;
-}
-
-.intro {
-    position: fixed;
-    inset: 0;
-    z-index: 3000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--bg-dark-gray);
-    cursor: pointer;
-    transition: opacity 0.6s ease, visibility 0.6s ease;
-}
-
-.intro.is-done {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-/* Bildstapel: eckig, mit hellem Rahmen */
-.intro-stack {
-    --h: min(54vh, 80vw, 500px);
-    position: relative;
-    width: calc(var(--h) * 0.97);
-    height: var(--h);
-}
-
-.intro-img {
-    position: absolute;
-    display: block;
-    object-fit: cover;
-    border: 10px solid #f4f4f2;
-    border-radius: 0;
-    background: #f4f4f2;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    opacity: 0;
-}
-
-.intro-img-a {
-    left: 0;
-    top: 0;
-    width: calc(var(--h) * 0.667);
-    height: var(--h);
-    transform: rotate(-3deg);
-}
-
-.intro-img-b {
-    right: 0;
-    bottom: calc(var(--h) * -0.06);
-    width: calc(var(--h) * 0.6);
-    height: calc(var(--h) * 0.6);
-    transform: rotate(4deg);
-}
-
-/* Logo-Text wie im Header, nur grösser */
-.intro-logo {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5em;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.intro-logo .logo-word {
-    font-size: clamp(1.6rem, 4.6vw, 3rem);
-}
-
-.intro-logo .logo-script {
-    font-size: 2.35em;
-    transform: translateY(0.08em);
-}
-
-.intro-skip {
-    position: absolute;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 0.4rem 0.8rem;
-    border: none;
-    background: none;
-    color: var(--text-white);
-    font-family: var(--font-montserrat);
-    font-size: 0.9rem;
-    opacity: 0.5;
-    cursor: pointer;
-    transition: var(--transition-fast);
-}
-
-.intro-skip:hover {
-    opacity: 1;
-}
-
-/* Ablauf (Sekunden): Bild 1 ab 0,15 - Bild 2 ab 0,7 - Bilder raus ab 2,0 - Logo 2,6 bis 4,4 */
-.intro.is-playing .intro-img-a {
-    animation: introA 2.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-}
-
-.intro.is-playing .intro-img-b {
-    animation: introB 2.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-}
-
-.intro.is-playing .intro-logo {
-    animation: introLogo 1.8s 2.6s ease both;
-}
-
-@keyframes introA {
-    0%, 6%  { opacity: 0; transform: translateY(26px) scale(1.06) rotate(-3deg); }
-    30%     { opacity: 1; transform: translateY(0) scale(1) rotate(-3deg); }
-    80%     { opacity: 1; transform: translateY(0) scale(1) rotate(-3deg); }
-    100%    { opacity: 0; transform: translateY(-14px) scale(0.97) rotate(-3deg); }
-}
-
-@keyframes introB {
-    0%, 28% { opacity: 0; transform: translate(40px, -60px) scale(1.08) rotate(10deg); }
-    52%     { opacity: 1; transform: translate(0, 0) scale(1) rotate(4deg); }
-    80%     { opacity: 1; transform: translate(0, 0) scale(1) rotate(4deg); }
-    100%    { opacity: 0; transform: translate(0, -14px) scale(0.97) rotate(4deg); }
-}
-
-@keyframes introLogo {
-    0%   { opacity: 0; transform: translateY(12px); letter-spacing: 0.08em; }
-    33%  { opacity: 1; transform: translateY(0); letter-spacing: 0; }
-    72%  { opacity: 1; transform: translateY(0); letter-spacing: 0; }
-    100% { opacity: 0; transform: translateY(-8px); letter-spacing: 0; }
-}
-
-/* ==========================================================================
    7. TABLET & HANDY (<= 900px)
    ========================================================================== */
 @media (max-width: 900px) {
@@ -1185,7 +1067,7 @@ html.intro-skipped .intro {
     }
 
     .header {
-        padding: 1.3rem 0 2rem 0;
+        padding: 0.9rem 0;
     }
 
     .nav-container {
@@ -1244,8 +1126,10 @@ html.intro-skipped .intro {
         padding-right: 1.2rem;
     }
 
-    .footer-cols {
-        gap: 2.5rem 3rem;
+    .footer-inner {
+        row-gap: 1.6rem;
+        padding-top: 2.4rem;
+        padding-bottom: 2rem;
     }
 
     .contact-layout {
@@ -1297,6 +1181,10 @@ html.intro-skipped .intro {
 }
 
 @media (max-width: 700px) {
+    .footer-inner {
+        grid-template-columns: 1fr;
+    }
+
     .gallery-row {
         flex-direction: column;
     }
@@ -1492,8 +1380,8 @@ html.intro-skipped .intro {
 
 .about-facts {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
     max-width: 1100px;
     margin: 5rem 0 0 var(--content-indent);
 }
@@ -1523,8 +1411,23 @@ html.intro-skipped .intro {
     }
 }
 
+@media (max-width: 1100px) {
+    .about-facts {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+    }
+}
+
 @media (max-width: 700px) {
     .about-facts {
         grid-template-columns: 1fr;
+    }
+}
+
+/* Angebote: bei schmaleren Fenstern untereinander */
+@media (max-width: 1100px) {
+    .offers-grid {
+        grid-template-columns: 1fr;
+        max-width: 560px;
     }
 }

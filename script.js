@@ -67,17 +67,27 @@
     });
 })();
 
-// Header: ab dem ersten Scrollen dunkel
+// Header: ab dem ersten Scrollen nur unscharf, nach dem grossen Bild (Startseite, Myself) dunkel.
+// Seiten ohne grosses Bild: ab dem ersten Scrollen dunkel.
 (function () {
     var header = document.querySelector('.header');
     if (!header) return;
+    var hero = document.querySelector('.hero, .about-hero');
 
     function update() {
         var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-        header.classList.toggle('is-scrolled', y > 20);
+        var scrolled = y > 20;
+        var dark = scrolled;
+        if (hero) {
+            var heroEnd = hero.offsetTop + hero.offsetHeight;
+            dark = y + header.offsetHeight > heroEnd;
+        }
+        header.classList.toggle('is-scrolled', scrolled);
+        header.classList.toggle('is-dark', dark);
     }
 
     window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
     update();
 })();
 
@@ -137,62 +147,5 @@
         if (e.key === 'Escape') close();
         else if (e.key === 'ArrowLeft') show(current - 1);
         else if (e.key === 'ArrowRight') show(current + 1);
-    });
-})();
-
-// Ladebildschirm (Startseite): Bilder -> Logo -> Seite. Klick, Esc, Enter oder Leertaste überspringt.
-(function () {
-    var intro = document.getElementById('intro');
-    if (!intro) return;
-    var root = document.documentElement;
-
-    if (root.classList.contains('intro-skipped')) {
-        intro.parentNode.removeChild(intro);
-        return;
-    }
-
-    // Beim Start immer oben beginnen (kein Wiederherstellen einer alten Scroll-Position)
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.scrollTo(0, 0);
-
-    function finish() {
-        if (intro.classList.contains('is-done')) return;
-        intro.classList.add('is-done');
-        root.classList.remove('intro-active');
-        // nach dem Ladebildschirm oben auf der Startseite landen
-        root.style.scrollBehavior = 'auto';
-        window.scrollTo(0, 0);
-        root.style.scrollBehavior = '';
-        if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
-        try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
-        setTimeout(function () {
-            if (intro.parentNode) intro.parentNode.removeChild(intro);
-        }, 900);
-    }
-
-    // erst starten, wenn Bilder und Schrift geladen sind (höchstens 2,5 s warten)
-    var waits = Array.prototype.map.call(intro.querySelectorAll('img'), function (img) {
-        if (img.decode) return img.decode().catch(function () {});
-        return new Promise(function (resolve) {
-            if (img.complete) resolve();
-            else { img.onload = resolve; img.onerror = resolve; }
-        });
-    });
-    if (document.fonts && document.fonts.ready) waits.push(document.fonts.ready);
-
-    Promise.race([
-        Promise.all(waits),
-        new Promise(function (resolve) { setTimeout(resolve, 2500); })
-    ]).then(function () {
-        intro.classList.add('is-playing');
-    });
-
-    // Ende: sobald das Logo wieder ausgeblendet ist
-    intro.querySelector('.intro-logo').addEventListener('animationend', finish);
-    setTimeout(finish, 10000); // Sicherheitsnetz
-
-    intro.addEventListener('click', finish);
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finish();
     });
 })();
