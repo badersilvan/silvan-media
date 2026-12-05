@@ -67,6 +67,52 @@
     });
 })();
 
+// Projektreihe (Startseite): Pfeile springen ein Projekt weiter, Wischen funktioniert auf allen Geräten
+(function () {
+    var slider = document.querySelector('.projects-slider');
+    if (!slider) return;
+    var grid = slider.querySelector('.projects-grid');
+    var prev = slider.querySelector('.slider-prev');
+    var next = slider.querySelector('.slider-next');
+    var projects = grid.querySelectorAll('.project');
+    if (!prev || !next || projects.length < 2) return;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function step() {
+        return projects[1].offsetLeft - projects[0].offsetLeft;
+    }
+
+    function go(dir) {
+        grid.scrollBy({ left: dir * step(), behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+
+    function place() {
+        var s = slider.getBoundingClientRect();
+        var shot = projects[0].querySelector('.slideshow').getBoundingClientRect();
+        var top = shot.top - s.top + shot.height / 2 - prev.offsetHeight / 2;
+        var vw = document.documentElement.clientWidth;
+        prev.style.top = next.style.top = top + 'px';
+        prev.style.left = (grid.getBoundingClientRect().left - s.left + 14) + 'px';
+        next.style.left = (vw - s.left - next.offsetWidth - 14) + 'px';
+    }
+
+    function state() {
+        var max = grid.scrollWidth - grid.clientWidth;
+        prev.disabled = grid.scrollLeft <= 2;
+        next.disabled = grid.scrollLeft >= max - 2;
+    }
+
+    prev.hidden = false;
+    next.hidden = false;
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    grid.addEventListener('scroll', state, { passive: true });
+    window.addEventListener('resize', function () { place(); state(); });
+    window.addEventListener('load', function () { place(); state(); });
+    place();
+    state();
+})();
+
 // Header: ab dem ersten Scrollen nur unscharf, nach dem grossen Bild (Startseite, Myself) dunkel.
 // Seiten ohne grosses Bild: ab dem ersten Scrollen dunkel.
 (function () {

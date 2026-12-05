@@ -716,8 +716,70 @@ main {
     padding: 0.5rem var(--proj-bleed) 2rem 0;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* kein Scrollbalken, gewechselt wird mit Pfeilen oder Wischen */
+}
+
+.projects-grid::-webkit-scrollbar {
+    display: none;
+}
+
+/* Pfeile links/rechts (Startseite): ein Klick springt ein Projekt weiter.
+   Position (Mitte der Bilder) setzt script.js. Auf dem Handy ausgeblendet, dort wird gewischt. */
+.projects-slider {
+    position: relative;
+}
+
+.slider-arrow {
+    position: absolute;
+    z-index: 5;
+    top: 0;
+    left: 0;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    background: rgba(14, 14, 18, 0.6);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: var(--text-white);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.slider-arrow[hidden] {
+    display: none;
+}
+
+.slider-arrow svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.slider-arrow:hover {
+    background: rgba(14, 14, 18, 0.85);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.slider-arrow:disabled {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (max-width: 700px) {
+    .slider-arrow {
+        display: none !important;
+    }
 }
 
 .project {
