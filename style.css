@@ -17,7 +17,8 @@
     --radius-btn: 50px;
 
     --hero-image: url('Images/ueber-mich-hero.webp');
-    --hero-h: clamp(600px, 82svh, 900px); /* Höhe des Startbilds: kleiner = mehr Seite sichtbar */
+    --hero-h: max(600px, 100vh); /* Startbild füllt den ganzen Bildschirm, «Angebote» erscheint erst beim Scrollen */
+    --hero-h: max(600px, 100svh);
     --container-width: 1350px;
     --page-pad: 2rem; /* seitlicher Rand der Seite */
     --content-indent: 0px; /* gemeinsame linke Einrückung (nur Desktop, siehe unten) */
