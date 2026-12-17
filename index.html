@@ -23,9 +23,10 @@
     <!-- HEADER / NAVIGATION -->
     <header class="header">
         <div class="nav-container">
-            <a href="index.html" class="logo-box">
-                <span class="logo-word"><span class="logo-script">S</span>ilvan</span>
-                <span class="logo-word"><span class="logo-script">M</span>edias</span>
+            <a href="index.html" class="logo-box logo-mark" aria-label="Silvan Medias - Startseite"
+                title="Silvan Medias">
+                <span class="logo-script" aria-hidden="true">S</span>
+                <span class="logo-script" aria-hidden="true">M</span>
             </a>
 
             <nav>
@@ -34,16 +35,38 @@
                     <li class="nav-dropdown">
                         <a href="projekte.html" class="nav-link">Projekte</a>
                         <ul class="dropdown-menu">
-                            <li><a href="moon.html" class="dropdown-link">Moon</a></li>
-                            <li><a href="sunset.html" class="dropdown-link">Sunset</a></li>
-                            <li><a href="fcallmendingen.html" class="dropdown-link" aria-label="FC Allmendingen"
-                                    title="FC Allmendingen">FCA</a></li>
+                            <li class="dd-head">
+                                <span class="dd-label">Projekte</span>
+                                <span class="dd-text">Ausgewählte Arbeiten</span>
+                                <a href="projekte.html" class="dd-all">Alle Projekte <svg viewBox="0 0 24 24"
+                                        aria-hidden="true">
+                                        <path d="M5 12h14M13 6l6 6-6 6" />
+                                    </svg></a>
+                            </li>
+                            <li><a href="moon.html" class="dropdown-link">
+                                    <span class="dd-thumb"><img class="dd-zoom" src="Images/post_moon_3.webp" alt=""
+                                            width="320" height="200" loading="lazy"></span>
+                                    <span class="dd-meta"><span class="dd-name">Moon</span><span
+                                            class="dd-sub">Mond</span></span>
+                                </a></li>
+                            <li><a href="sunset.html" class="dropdown-link">
+                                    <span class="dd-thumb"><img class="dd-zoom" src="Images/untergang2.webp" alt=""
+                                            width="320" height="200" loading="lazy"></span>
+                                    <span class="dd-meta"><span class="dd-name">Sunset</span><span
+                                            class="dd-sub">Abendhimmel</span></span>
+                                </a></li>
+                            <li><a href="fcallmendingen.html" class="dropdown-link">
+                                    <span class="dd-thumb"><img src="Images/B-Cup-30.webp" alt="" width="320"
+                                            height="200" loading="lazy"></span>
+                                    <span class="dd-meta"><span class="dd-name">FC Allmendingen</span><span
+                                            class="dd-sub">Fussball</span></span>
+                                </a></li>
                         </ul>
                     </li>
                     <li><a href="galerie.html" class="nav-link">Galerie</a></li>
                     <li><a href="myself.html" class="nav-link">Myself</a></li>
                     <li class="nav-contact-item">
-                        <a href="#kontakt" class="nav-link">Kontakt</a>
+                        <a href="#anfrage" class="nav-link">Kontakt</a>
                         <div class="nav-contact-subwrap">
                             <a href="https://www.instagram.com/silvanmedias/" target="_blank" rel="noopener"
                                 class="nav-instagram-icon" aria-label="Instagram">
@@ -65,6 +88,7 @@
                 </svg>
             </button>
         </div>
+        <span class="header-progress" aria-hidden="true"></span>
     </header>
 
     <!-- HAUPTINHALT HOME -->
@@ -72,160 +96,225 @@
 
         <!-- HERO -->
         <section class="hero">
+            <!-- Kamera-Sucher im Stil einer Systemkamera: reine Dekoration -->
+            <div class="viewfinder" aria-hidden="true">
+                <span class="vf-corner vf-tl"></span>
+                <span class="vf-corner vf-tr"></span>
+                <span class="vf-corner vf-bl"></span>
+                <span class="vf-corner vf-br"></span>
+
+            </div>
+
             <div class="hero-content">
-                <p class="hero-kicker"><span>Sport- &amp; Videografie</span><span>Editing</span><span>Webdesign</span>
-                </p>
-                <h1 class="heading-lg">Silvan Medias</h1>
+                <!-- Laufband: der Text steht einmal für Screenreader, die Wiederholungen sind nur Optik -->
+                <div class="hero-marquee" role="img" aria-label="Sport- &amp; Videografie, Editing, Webdesign, Visuals">
+                    <div class="marquee-track" aria-hidden="true">
+                        <span class="mq-group"><span>Sport- &amp;
+                                Videografie</span><i></i><span>Editing</span><i></i><span>Webdesign</span><i></i><span>Visuals</span><i></i></span><span
+                            class="mq-group"><span>Sport- &amp;
+                                Videografie</span><i></i><span>Editing</span><i></i><span>Webdesign</span><i></i><span>Visuals</span><i></i></span><span
+                            class="mq-group"><span>Sport- &amp;
+                                Videografie</span><i></i><span>Editing</span><i></i><span>Webdesign</span><i></i><span>Visuals</span><i></i></span><span
+                            class="mq-group"><span>Sport- &amp;
+                                Videografie</span><i></i><span>Editing</span><i></i><span>Webdesign</span><i></i><span>Visuals</span><i></i></span><span
+                            class="mq-group"><span>Sport- &amp;
+                                Videografie</span><i></i><span>Editing</span><i></i><span>Webdesign</span><i></i><span>Visuals</span><i></i></span><span
+                            class="mq-group"><span>Sport- &amp;
+                                Videografie</span><i></i><span>Editing</span><i></i><span>Webdesign</span><i></i><span>Visuals</span><i></i></span><span
+                            class="mq-group"><span>Sport- &amp;
+                                Videografie</span><i></i><span>Editing</span><i></i><span>Webdesign</span><i></i><span>Visuals</span><i></i></span><span
+                            class="mq-group"><span>Sport- &amp;
+                                Videografie</span><i></i><span>Editing</span><i></i><span>Webdesign</span><i></i><span>Visuals</span><i></i></span>
+                    </div>
+                </div>
+
+                <h1 class="heading-lg hero-title" aria-label="Silvan Medias"><span class="nowrap"
+                        aria-hidden="true"><span class="script-initial">S</span><span class="t-rest">ilvan</span></span>
+                    <span class="nowrap" aria-hidden="true"><span class="script-initial">M</span><span
+                            class="t-rest">edias</span></span></h1>
                 <p class="subtext hero-subtext">Professionelle Sportaufnahmen, Visuals, Editing und Webdesign.</p>
 
                 <div class="btn-group">
                     <a href="projekte.html" class="btn btn-primary">Projekte entdecken</a>
-                    <a href="#kontakt" class="btn btn-primary">Kontakt aufnehmen</a>
+                    <a href="#anfrage" class="btn btn-primary">Kontakt aufnehmen</a>
                 </div>
             </div>
+
+            <a href="#angebote" class="scroll-hint" aria-label="Nach unten zu den Angeboten">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6" />
+                </svg>
+            </a>
         </section>
 
         <!-- ANGEBOTE -->
-        <section class="section" id="angebote">
-            <div class="section-head">
-                <h2 class="heading-lg heading-script"><span class="nowrap"><span
-                            class="script-initial">A</span>ngebote</span></h2>
-            </div>
-
-            <div class="offers-grid">
-                <div class="card offer-card">
-                    <h3 class="heading-md">Sport- &amp; Videografie</h3>
-                    <p class="subtext offer-text">
-                        Du möchtest, dass ich dein nächstes Match oder der deines Teams fotografiere, ist dies genau das
-                        richtige für dich.
-                    </p>
-                    <a href="https://www.instagram.com/silvanmedias/" target="_blank" rel="noopener"
-                        class="btn btn-primary offer-btn">Anfragen</a>
+        <section class="band band-offers" id="angebote">
+            <div class="band-inner">
+                <div class="section-head">
+                    <h2 class="heading-lg heading-script"><span class="nowrap"><span
+                                class="script-initial">A</span>ngebote</span></h2>
                 </div>
 
-                <div class="card offer-card">
-                    <h3 class="heading-md">Editing</h3>
-                    <p class="subtext offer-text">
-                        Du hast eigene Fotos oder Videos, die noch den letzten Schliff brauchen? Ich editiere deine
-                        Bilder auch gerne für dich.
-                    </p>
-                    <a href="https://www.instagram.com/silvanmedias/" target="_blank" rel="noopener"
-                        class="btn btn-primary offer-btn">Anfragen</a>
-                </div>
+                <div class="offers-grid">
+                    <div class="card offer-card">
+                        <span class="offer-num" aria-hidden="true">01</span>
+                        <h3 class="heading-md">Sport- &amp; Videografie</h3>
+                        <p class="subtext offer-text">
+                            Du möchtest, dass ich dein nächstes Match oder der deines Teams fotografiere, ist dies genau
+                            das
+                            richtige für dich.
+                        </p>
+                        <a href="https://www.instagram.com/silvanmedias/" target="_blank" rel="noopener"
+                            class="btn btn-primary offer-btn">Anfragen</a>
+                    </div>
 
-                <div class="card offer-card">
-                    <h3 class="heading-md">Webdesign</h3>
-                    <p class="subtext offer-text">
-                        Du brauchst eine eigene Website für dich, dein Team oder dein Projekt? Ich gestalte und
-                        baue sie dir gerne.
-                    </p>
-                    <a href="https://www.instagram.com/silvanmedias/" target="_blank" rel="noopener"
-                        class="btn btn-primary offer-btn">Anfragen</a>
+                    <div class="card offer-card">
+                        <span class="offer-num" aria-hidden="true">02</span>
+                        <h3 class="heading-md">Editing</h3>
+                        <p class="subtext offer-text">
+                            Du hast eigene Fotos oder Videos, die noch den letzten Schliff brauchen? Ich editiere deine
+                            Bilder auch gerne für dich.
+                        </p>
+                        <a href="https://www.instagram.com/silvanmedias/" target="_blank" rel="noopener"
+                            class="btn btn-primary offer-btn">Anfragen</a>
+                    </div>
+
+                    <div class="card offer-card">
+                        <span class="offer-num" aria-hidden="true">03</span>
+                        <h3 class="heading-md">Webdesign</h3>
+                        <p class="subtext offer-text">
+                            Du brauchst eine eigene Website für dich, dein Team oder dein Projekt? Ich gestalte und
+                            baue sie dir gerne.
+                        </p>
+                        <a href="https://www.instagram.com/silvanmedias/" target="_blank" rel="noopener"
+                            class="btn btn-primary offer-btn">Anfragen</a>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- PROJEKTE -->
-        <section class="section" id="projekte">
-            <div class="section-head">
-                <h2 class="heading-lg heading-script"><span class="nowrap"><span
-                            class="script-initial">P</span>rojekte</span></h2>
-            </div>
-
-            <div class="projects-slider">
-                <div class="projects-grid">
-                    <article class="project">
-                        <h3 class="project-name"><a href="moon.html"><span class="nowrap"><span
-                                        class="script-initial">M</span>oon</span></a></h3>
-                        <div class="slideshow" data-interval="4500">
-                            <a href="moon.html" class="slides" aria-label="Moon ansehen">
-                                <img class="slide active" src="Images/post_moon_1.webp"
-                                    alt="Ausschnitt des Vollmonds vor schwarzem Himmel">
-                                <img class="slide" src="Images/post_moon_2.webp" alt="Mond mit Lichtschleier"
-                                    loading="lazy">
-                                <img class="slide" src="Images/post_moon_3.webp" alt="Vollmond mit sichtbaren Kratern"
-                                    loading="lazy">
-                            </a>
-                            <div class="dots">
-                                <button type="button" class="dot active" aria-label="Bild 1 anzeigen"></button>
-                                <button type="button" class="dot" aria-label="Bild 2 anzeigen"></button>
-                                <button type="button" class="dot" aria-label="Bild 3 anzeigen"></button>
-                            </div>
-                        </div>
-                    </article>
-                    <article class="project">
-                        <h3 class="project-name"><a href="sunset.html"><span class="nowrap"><span
-                                        class="script-initial">S</span>unset</span></a></h3>
-                        <div class="slideshow" data-interval="5000">
-                            <a href="sunset.html" class="slides" aria-label="Sunset ansehen">
-                                <img class="slide active" src="Images/untergang1.webp"
-                                    alt="Abendhimmel mit Baumsilhouetten">
-                                <img class="slide" src="Images/untergang2.webp" alt="Gewitterwolken im Abendlicht"
-                                    loading="lazy">
-                                <img class="slide" src="Images/untergang3.webp" alt="Beleuchtete Wolke in der Dämmerung"
-                                    loading="lazy">
-                            </a>
-                            <div class="dots">
-                                <button type="button" class="dot active" aria-label="Bild 1 anzeigen"></button>
-                                <button type="button" class="dot" aria-label="Bild 2 anzeigen"></button>
-                                <button type="button" class="dot" aria-label="Bild 3 anzeigen"></button>
-                            </div>
-                        </div>
-                    </article>
-                    <article class="project">
-                        <h3 class="project-name"><a href="fcallmendingen.html"><span class="nowrap"><span
-                                        class="script-initial">F</span>C</span> <span class="nowrap"><span
-                                        class="script-initial">A</span>llmendingen</span></a></h3>
-                        <div class="slideshow" data-interval="5500">
-                            <a href="fcallmendingen.html" class="slides" aria-label="FC Allmendingen ansehen">
-                                <img class="slide active" src="Images/B-Cup-30.webp"
-                                    alt="Spieler in gelbem Trikot bei Abenddämmerung">
-                                <img class="slide" src="Images/Original_Post1.webp"
-                                    alt="Trikot mit der Nummer 10 von hinten" loading="lazy">
-                            </a>
-                            <div class="dots">
-                                <button type="button" class="dot active" aria-label="Bild 1 anzeigen"></button>
-                                <button type="button" class="dot" aria-label="Bild 2 anzeigen"></button>
-                            </div>
-                        </div>
-                    </article>
+        <section class="band band-projects" id="projekte">
+            <div class="band-inner">
+                <div class="section-head">
+                    <h2 class="heading-lg heading-script"><span class="nowrap"><span
+                                class="script-initial">P</span>rojekte</span></h2>
                 </div>
-                <button type="button" class="slider-arrow slider-prev" aria-label="Vorheriges Projekt" hidden>
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M15 5l-7 7 7 7" />
-                    </svg>
-                </button>
-                <button type="button" class="slider-arrow slider-next" aria-label="Nächstes Projekt" hidden>
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M9 5l7 7-7 7" />
-                    </svg>
-                </button>
+
+                <div class="projects-slider">
+                    <div class="projects-grid">
+                        <article class="project">
+                            <h3 class="project-name"><a href="moon.html"><span class="nowrap"><span
+                                            class="script-initial">M</span>oon</span></a></h3>
+                            <div class="slideshow" data-interval="4500">
+                                <a href="moon.html" class="slides" aria-label="Moon ansehen">
+                                    <img class="slide active" src="Images/post_moon_1.webp"
+                                        alt="Ausschnitt des Vollmonds vor schwarzem Himmel">
+                                    <img class="slide" src="Images/post_moon_2.webp" alt="Mond mit Lichtschleier"
+                                        loading="lazy">
+                                    <img class="slide" src="Images/post_moon_3.webp"
+                                        alt="Vollmond mit sichtbaren Kratern" loading="lazy">
+                                </a>
+                                <div class="dots">
+                                    <button type="button" class="dot active" aria-label="Bild 1 anzeigen"></button>
+                                    <button type="button" class="dot" aria-label="Bild 2 anzeigen"></button>
+                                    <button type="button" class="dot" aria-label="Bild 3 anzeigen"></button>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="project">
+                            <h3 class="project-name"><a href="sunset.html"><span class="nowrap"><span
+                                            class="script-initial">S</span>unset</span></a></h3>
+                            <div class="slideshow" data-interval="5000">
+                                <a href="sunset.html" class="slides" aria-label="Sunset ansehen">
+                                    <img class="slide active" src="Images/untergang1.webp"
+                                        alt="Abendhimmel mit Baumsilhouetten">
+                                    <img class="slide" src="Images/untergang2.webp" alt="Gewitterwolken im Abendlicht"
+                                        loading="lazy">
+                                    <img class="slide" src="Images/untergang3.webp"
+                                        alt="Beleuchtete Wolke in der Dämmerung" loading="lazy">
+                                </a>
+                                <div class="dots">
+                                    <button type="button" class="dot active" aria-label="Bild 1 anzeigen"></button>
+                                    <button type="button" class="dot" aria-label="Bild 2 anzeigen"></button>
+                                    <button type="button" class="dot" aria-label="Bild 3 anzeigen"></button>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="project">
+                            <h3 class="project-name"><a href="fcallmendingen.html"><span class="nowrap"><span
+                                            class="script-initial">F</span>C</span> <span class="nowrap"><span
+                                            class="script-initial">A</span>llmendingen</span></a></h3>
+                            <div class="slideshow" data-interval="5500">
+                                <a href="fcallmendingen.html" class="slides" aria-label="FC Allmendingen ansehen">
+                                    <img class="slide active" src="Images/B-Cup-30.webp"
+                                        alt="Spieler in gelbem Trikot bei Abenddämmerung">
+                                    <img class="slide" src="Images/Original_Post1.webp"
+                                        alt="Trikot mit der Nummer 10 von hinten" loading="lazy">
+                                </a>
+                                <div class="dots">
+                                    <button type="button" class="dot active" aria-label="Bild 1 anzeigen"></button>
+                                    <button type="button" class="dot" aria-label="Bild 2 anzeigen"></button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <button type="button" class="slider-arrow slider-prev" aria-label="Vorheriges Projekt" hidden>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M15 5l-7 7 7 7" />
+                        </svg>
+                    </button>
+                    <button type="button" class="slider-arrow slider-next" aria-label="Nächstes Projekt" hidden>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
             </div>
         </section>
 
         <!-- ÜBER MICH (Kurzfassung) -->
-        <section class="section" id="ueber-mich">
-            <div class="contact-layout home-about-layout">
-                <div class="contact-text home-about-text">
-                    <div class="section-head">
-                        <h2 class="heading-lg heading-script"><span class="nowrap"><span
-                                    class="script-initial">M</span>yself</span></h2>
+        <section class="band band-about" id="ueber-mich">
+            <div class="band-inner">
+                <div class="contact-layout home-about-layout">
+                    <div class="contact-text home-about-text">
+                        <div class="section-head">
+                            <h2 class="heading-lg heading-script"><span class="nowrap"><span
+                                        class="script-initial">M</span>yself</span></h2>
+                        </div>
+
+                        <p class="subtext">
+                            Ich bin Silvan Bader, 17 Jahre alt und wohne in Thun. Als lernender Mediamatiker im
+                            1. Lehrjahr fotografiere und filme ich Fussballspiele und andere Sportarten und halte
+                            Stimmungen sowie Details im Editing zuverlässig fest.
+                        </p>
+
+                        <div class="btn-group">
+                            <a href="myself.html" class="btn btn-primary">Mehr über mich</a>
+                        </div>
                     </div>
 
-                    <p class="subtext">
-                        Ich bin Silvan Bader, 17 Jahre alt und wohne in Thun. Als lernender Mediamatiker im
-                        1. Lehrjahr fotografiere und filme ich Fussballspiele und andere Sportarten und halte
-                        Stimmungen sowie Details im Editing zuverlässig fest.
-                    </p>
-
-                    <div class="btn-group">
-                        <a href="myself.html" class="btn btn-primary">Mehr über mich</a>
+                    <div class="contact-image">
+                        <img src="Images/Original_Post1.webp" alt="Trikot mit der Nummer 10 von hinten" width="900"
+                            height="900" loading="lazy">
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <div class="contact-image">
-                    <img src="Images/Original_Post1.webp" alt="Trikot mit der Nummer 10 von hinten" width="900"
-                        height="900" loading="lazy">
+        <!-- KONTAKT / ANFRAGE -->
+        <section class="band band-contact" id="anfrage">
+            <div class="band-inner">
+                <div class="contact-box">
+                    <h2 class="heading-lg heading-script"><span class="nowrap"><span
+                                class="script-initial">L</span>ass</span> uns loslegen</h2>
+                    <p class="subtext">
+                        Du hast ein Spiel, ein Projekt oder einfach eine Idee? Schreib mir, ich melde mich bei dir.
+                    </p>
+                    <div class="btn-group">
+                        <a href="mailto:silvanmedias@gmail.com?subject=Anfrage%20Silvan%20Medias"
+                            class="btn btn-primary shutter-btn">Anfrage senden</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -265,6 +354,10 @@
         <div class="footer-bottom">
             <div class="footer-bottom-inner">
                 <span class="footer-copy">&copy; 2026 Silvan Medias. Alle Rechte vorbehalten.</span>
+                <nav class="footer-legal" aria-label="Rechtliches">
+                    <a href="impressum.html">Impressum</a>
+                    <a href="datenschutz.html">Datenschutz</a>
+                </nav>
             </div>
         </div>
     </footer>

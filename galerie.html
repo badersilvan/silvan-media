@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galerie | Silvan Media</title>
+    <title>Galerie | Silvan Medias</title>
     <link rel="icon" href="favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
@@ -19,9 +19,10 @@
     <!-- HEADER -->
     <header class="header">
         <div class="nav-container">
-            <a href="index.html" class="logo-box">
-                <span class="logo-word"><span class="logo-script">S</span>ilvan</span>
-                <span class="logo-word"><span class="logo-script">M</span>edias</span>
+            <a href="index.html" class="logo-box logo-mark" aria-label="Silvan Medias - Startseite"
+                title="Silvan Medias">
+                <span class="logo-script" aria-hidden="true">S</span>
+                <span class="logo-script" aria-hidden="true">M</span>
             </a>
 
             <nav>
@@ -30,16 +31,38 @@
                     <li class="nav-dropdown">
                         <a href="projekte.html" class="nav-link">Projekte</a>
                         <ul class="dropdown-menu">
-                            <li><a href="moon.html" class="dropdown-link">Moon</a></li>
-                            <li><a href="sunset.html" class="dropdown-link">Sunset</a></li>
-                            <li><a href="fcallmendingen.html" class="dropdown-link" aria-label="FC Allmendingen"
-                                    title="FC Allmendingen">FCA</a></li>
+                            <li class="dd-head">
+                                <span class="dd-label">Projekte</span>
+                                <span class="dd-text">Ausgewählte Arbeiten</span>
+                                <a href="projekte.html" class="dd-all">Alle Projekte <svg viewBox="0 0 24 24"
+                                        aria-hidden="true">
+                                        <path d="M5 12h14M13 6l6 6-6 6" />
+                                    </svg></a>
+                            </li>
+                            <li><a href="moon.html" class="dropdown-link">
+                                    <span class="dd-thumb"><img class="dd-zoom" src="Images/post_moon_3.webp" alt=""
+                                            width="320" height="200" loading="lazy"></span>
+                                    <span class="dd-meta"><span class="dd-name">Moon</span><span
+                                            class="dd-sub">Mond</span></span>
+                                </a></li>
+                            <li><a href="sunset.html" class="dropdown-link">
+                                    <span class="dd-thumb"><img class="dd-zoom" src="Images/untergang2.webp" alt=""
+                                            width="320" height="200" loading="lazy"></span>
+                                    <span class="dd-meta"><span class="dd-name">Sunset</span><span
+                                            class="dd-sub">Abendhimmel</span></span>
+                                </a></li>
+                            <li><a href="fcallmendingen.html" class="dropdown-link">
+                                    <span class="dd-thumb"><img src="Images/B-Cup-30.webp" alt="" width="320"
+                                            height="200" loading="lazy"></span>
+                                    <span class="dd-meta"><span class="dd-name">FC Allmendingen</span><span
+                                            class="dd-sub">Fussball</span></span>
+                                </a></li>
                         </ul>
                     </li>
                     <li><a href="galerie.html" class="nav-link active">Galerie</a></li>
                     <li><a href="myself.html" class="nav-link">Myself</a></li>
                     <li class="nav-contact-item">
-                        <a href="index.html#kontakt" class="nav-link">Kontakt</a>
+                        <a href="index.html#anfrage" class="nav-link">Kontakt</a>
                         <div class="nav-contact-subwrap">
                             <a href="https://www.instagram.com/silvanmedias/" target="_blank" rel="noopener"
                                 class="nav-instagram-icon" aria-label="Instagram">
@@ -61,6 +84,7 @@
                 </svg>
             </button>
         </div>
+        <span class="header-progress" aria-hidden="true"></span>
     </header>
 
     <!-- GALERIE -->
@@ -146,7 +170,7 @@
                 <ul>
                     <li><a href="https://www.instagram.com/silvanmedias/" target="_blank" rel="noopener">Instagram</a>
                     </li>
-                    <li><a href="mailto:mediasilvan@gmail.com">E-Mail</a></li>
+                    <li><a href="mailto:silvanmedias@gmail.com">E-Mail</a></li>
                 </ul>
             </nav>
         </div>
@@ -154,6 +178,10 @@
         <div class="footer-bottom">
             <div class="footer-bottom-inner">
                 <span class="footer-copy">&copy; 2026 Silvan Medias. Alle Rechte vorbehalten.</span>
+                <nav class="footer-legal" aria-label="Rechtliches">
+                    <a href="impressum.html">Impressum</a>
+                    <a href="datenschutz.html">Datenschutz</a>
+                </nav>
             </div>
         </div>
     </footer>

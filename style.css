@@ -1,15 +1,15 @@
 /* ==========================================================================
    1. SCHRIFTARTEN & VARIABLEN
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Great+Vibes&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Great+Vibes&display=swap');
 
 :root {
-    --bg-dark-gray: #0e0e12;
-    --bg-card: rgba(22, 22, 28, 0.75);
-    --bg-card-hover: rgba(30, 30, 38, 0.9);
+    --bg-dark-gray: #14141a;
+    --bg-card: rgba(29, 29, 36, 0.78);
+    --bg-card-hover: rgba(37, 37, 45, 0.9);
 
-    --text-white: #ffffff;
-    --font-montserrat: 'Montserrat', sans-serif;
+    --text-white: #ebebef; /* weiches Weiss statt reinem Weiss: wirkt matter */
+    --font-montserrat: 'Plus Jakarta Sans', sans-serif; /* Hauptschrift (Variablenname stammt noch von Montserrat) */
     --font-script-logo: 'Great Vibes', cursive;
 
     --transition-fast: all 0.2s ease;
@@ -17,10 +17,12 @@
     --radius-btn: 50px;
 
     --hero-image: url('Images/ueber-mich-hero.webp');
-    --hero-h: max(600px, 100vh); /* Startbild füllt den ganzen Bildschirm, «Angebote» erscheint erst beim Scrollen */
-    --hero-h: max(600px, 100svh);
+    --hero-h: max(600px, 100vh);  /* Ersatz für ältere Browser */
+    --hero-h: max(600px, 100svh); /* Startbild füllt den ganzen Bildschirm, «Angebote» erscheint erst beim Scrollen */
     --container-width: 1350px;
     --page-pad: 2rem; /* seitlicher Rand der Seite */
+    --header-pad: 1.2rem; /* Abstand oben und unten in der Navigationsleiste */
+    --bg-band: #1c1c23; /* hellerer Hintergrund für abgesetzte Bereiche */
     --content-indent: 0px; /* gemeinsame linke Einrückung (nur Desktop, siehe unten) */
 }
 
@@ -76,19 +78,13 @@ main {
     overflow: hidden;
     /* Harte Kante am unteren Rand: das Bild hört einfach auf, der Abschnitt darunter beginnt direkt */
     background-image:
-        linear-gradient(rgba(14, 14, 18, 0.55), rgba(14, 14, 18, 0.55)),
-        linear-gradient(to right, rgba(14, 14, 18, 0.5) 0%, rgba(14, 14, 18, 0) 45%, rgba(14, 14, 18, 0.5) 100%),
+        linear-gradient(rgba(20, 20, 25, 0.4), rgba(20, 20, 25, 0.4)),
+        linear-gradient(to right, rgba(20, 20, 25, 0.5) 0%, rgba(20, 20, 25, 0) 45%, rgba(20, 20, 25, 0.5) 100%),
         var(--hero-image);
     background-repeat: no-repeat;
     background-size: 100% 100%, 100% 100%, cover;
     background-position: center, center, center 46%;
-}
-
-/* DESKTOP: Bildausschnitt weiter oben -> mehr von der Person sichtbar */
-@media (min-width: 901px) {
-    .hero-bg-container {
-        background-position: center, center, center 46%;
-    }
+    filter: saturate(0.82) contrast(0.92); /* Matt-Look: weniger Sättigung und Kontrast, Wert 1 = wie vorher */
 }
 
 /* ==========================================================================
@@ -100,8 +96,8 @@ main {
     left: 0;
     width: 100%;
     z-index: 1000;
-    padding: 1.2rem 0;
-    background-color: rgba(14, 14, 18, 0);
+    padding: var(--header-pad) 0;
+    background-color: rgba(20, 20, 25, 0);
     border-bottom: 1px solid transparent;
     transition: padding 0.3s ease, background-color 0.35s ease, border-color 0.35s ease;
 }
@@ -144,7 +140,7 @@ main {
 /* wenn das Bild vorbei ist (bzw. auf Seiten ohne grosses Bild ab dem ersten Scrollen): dunkel.
    Nur der Abstand nach unten ändert sich, das Logo bleibt an derselben Stelle. */
 .header.is-dark {
-    background-color: rgba(14, 14, 18, 0.92);
+    background-color: rgba(20, 20, 25, 0.92);
     border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
@@ -159,7 +155,7 @@ main {
 
 .logo-box {
     text-decoration: none;
-    color: #ffffff;
+    color: var(--text-white);
     display: flex;
     align-items: center;
     gap: 12px;
@@ -167,34 +163,37 @@ main {
     margin-left: var(--content-indent);
 }
 
-.logo-word {
-    font-family: var(--font-montserrat);
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    display: inline-flex;
-    align-items: baseline;
-}
-
 .logo-script {
     font-family: var(--font-script-logo);
     font-size: 2.3rem;
     font-weight: 400;
-    color: #ffffff;
+    color: var(--text-white);
     line-height: 0;
     margin-right: 2px;
     display: inline-block;
     transform: translateY(2px);
-    filter: drop-shadow(0px 0px 8px rgba(255, 255, 255, 0.45));
 }
 
-.logo-box:hover .logo-word {
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+.logo-mark {
+    gap: 0;
+    align-items: center;
+}
+
+.logo-mark .logo-script {
+    font-size: 2.5rem;
+    line-height: 1;
+    margin-right: 0;
+    transform: translateY(0.16em); /* etwas nach unten, damit nichts am oberen Rand abgeschnitten wird */
+}
+
+.logo-mark .logo-script + .logo-script {
+    margin-left: 0.1em; /* S und M berühren sich nicht mehr */
 }
 
 .header nav {
     display: flex;
-    align-items: center;
+    align-items: stretch;
+    align-self: stretch;
 }
 
 .nav-menu {
@@ -221,7 +220,7 @@ main {
     bottom: -2px;
     width: 100%;
     height: 2px;
-    background: #ffffff;
+    background: var(--text-white);
     transform: scaleX(0);
     transform-origin: left center;
     transition: transform 0.25s ease;
@@ -283,19 +282,6 @@ main {
 /* ==========================================================================
    4. TEXT, BUTTONS, KARTEN
    ========================================================================== */
-.badge-custom {
-    display: inline-flex;
-    align-items: center;
-    padding: 10px 24px;
-    background: radial-gradient(circle, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.85) 85%);
-    border: 2px solid #000000;
-    border-radius: var(--radius-btn);
-    color: var(--text-white);
-    font-size: 0.95rem;
-    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
-    margin-bottom: 1.5rem;
-}
-
 .heading-lg {
     font-size: clamp(2.8rem, 6vw, 5rem);
     font-weight: 700;
@@ -341,36 +327,20 @@ main {
 }
 
 .btn-primary {
-    background: #ffffff;
-    color: #0e0e12;
+    background: transparent;
+    color: var(--text-white);
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85); /* Rahmen, ohne die Buttongrösse zu ändern */
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+    transition: var(--transition-smooth), backdrop-filter 0.3s ease, -webkit-backdrop-filter 0.3s ease;
 }
 
 .btn-primary:hover {
     transform: translateY(-3px);
-    background: #e2e2e2;
-}
-
-.btn-secondary-centered {
-    background: radial-gradient(circle, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.85) 85%);
+    background: rgba(255, 255, 255, 0.12); /* etwas heller als der Hintergrund */
     color: var(--text-white);
-    border: 1.5px solid #000000;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 12px;
-    width: 100%;
-    padding: 10px 28px;
-    border-radius: var(--radius-btn);
-    font-size: 0.95rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: var(--transition-smooth);
-    cursor: pointer;
-}
-
-.btn-secondary-centered:hover {
-    transform: translateY(-3px);
-    background: radial-gradient(circle, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.95) 85%);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
 }
 
 .card {
@@ -387,15 +357,6 @@ main {
     transform: translateY(-6px);
     background: var(--bg-card-hover);
     border-color: rgba(255, 255, 255, 0.25);
-}
-
-.contact-icon-svg {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
 }
 
 .footer {
@@ -450,20 +411,30 @@ main {
     transition: var(--transition-fast);
 }
 
-.footer-col a:hover {
-    opacity: 1;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
 .footer-bottom {
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .footer-bottom-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1.5rem;
     padding-top: 1rem;
     padding-bottom: 1rem;
     font-size: 0.85rem;
+}
+
+.footer-legal {
+    display: flex;
+    gap: 1.4rem;
+}
+
+.footer-legal a {
+    color: var(--text-white);
+    text-decoration: none;
+    opacity: 0.6;
 }
 
 .footer-copy {
@@ -471,7 +442,7 @@ main {
 }
 
 #angebote {
-    scroll-margin-top: 110px;
+    scroll-margin-top: 60px;
 }
 
 /* ==========================================================================
@@ -479,9 +450,12 @@ main {
    ========================================================================== */
 .home-main {
     margin-top: 0;
+    max-width: none;
+    padding: 0;
 }
 
 .hero {
+    position: relative;
     height: var(--hero-h);
     display: flex;
     align-items: center;
@@ -491,26 +465,16 @@ main {
 }
 
 .hero-content {
-    max-width: 1000px;
+    width: 100%; /* volle Breite, damit das Laufband von Rand zu Rand läuft */
     margin: 0 auto;
     text-align: center;
-}
-
-/* Zeile über dem Titel: gleiche Schrift und Grösse wie der Text darunter, etwas dünner, ohne Punkte */
-.hero-kicker {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.2rem 1.8rem;
-    font-size: 1.1rem;
-    font-weight: 300;
-    opacity: 0.95;
+    text-shadow: 0 2px 22px rgba(0, 0, 0, 0.5); /* hält den Text auch auf dem helleren Bild gut lesbar */
 }
 
 .hero-subtext {
     max-width: 560px;
     margin: 0 auto;
-    opacity: 0.8;
+    opacity: 0.92;
 }
 
 .hero-content .heading-lg {
@@ -523,38 +487,322 @@ main {
     justify-content: center;
 }
 
-.section {
-    margin-top: 6rem;
+/* Grosser Titel: S und M in Schreibschrift, gleich gross wie die übrigen Buchstaben.
+   Auf Tablet und Desktop immer auf einer Zeile, die Schriftgrösse passt sich der Bildschirmbreite an. */
+.hero-content .heading-lg.hero-title {
+    position: relative;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    white-space: nowrap;
+    font-size: min(8rem, calc((100vw - 3rem) / 10.8));
 }
 
-/* Erster Abschnitt direkt unter der Kante des Startbilds */
-.hero + .section {
-    margin-top: 3.5rem;
+/* Abstände in em (passen sich immer der Titelgrösse an), hier feinjustieren: */
+.hero-title {
+    --gap-s: 0.05em;   /* Abstand zwischen S und «ilvan» */
+    --gap-m: 0.16em;   /* Abstand zwischen M und «edias» */
+    --lead-m: 0.06em;  /* Abstand vor dem M (Wortzwischenraum; negativ = näher an «Silvan») */
+}
+
+.hero-title .script-initial {
+    font-size: 1em;
+    transform: none;
+    margin: 0;
+}
+
+.hero-title .nowrap:first-child .script-initial {
+    margin-right: var(--gap-s);
+}
+
+.hero-title .nowrap:last-child .script-initial {
+    margin-left: var(--lead-m);
+    margin-right: var(--gap-m);
+}
+
+/* ==========================================================================
+   Startbild: Laufband, Sucher-Look, Titel wird beim Scrollen zum Logo
+   ========================================================================== */
+
+/* --- Laufband über dem Titel --- */
+.hero-marquee {
+    margin: 0 0 1.5rem;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 50s linear infinite;
+}
+
+.mq-group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 2.4rem;
+    padding-right: 2.4rem;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.mq-group i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); } /* acht gleiche Gruppen: die Hälfte ergibt eine nahtlose Schleife */
+}
+
+/* --- Kamera-Sucher: nur vier Eckmarken, sie verschwinden zusammen mit dem grünen Fokusfeld --- */
+.viewfinder {
+    position: absolute;
+    inset: 6rem 1.8rem 1.8rem;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.vf-corner {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 0 solid rgba(255, 255, 255, 0.75);
+    animation:
+        vf-corner-in 0.9s ease-out 0.15s backwards,
+        vf-corner-out 0.6s ease-in 5s forwards; /* Fokusfeld ist bei ca. 5 bis 5.6 s weg */
+}
+
+.vf-tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; --cx: 14px; --cy: 14px; }
+.vf-tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; --cx: -14px; --cy: 14px; }
+.vf-bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; --cx: 14px; --cy: -14px; }
+.vf-br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; --cx: -14px; --cy: -14px; }
+
+@keyframes vf-corner-in {
+    from { opacity: 0; transform: translate(var(--cx, 14px), var(--cy, 14px)); }
+}
+
+@keyframes vf-corner-out {
+    to { opacity: 0; }
+}
+
+/* Unscharf zu scharf (Laufband, Untertext, Buttons) */
+@keyframes vf-focus {
+    0%   { filter: blur(14px); opacity: 0; }
+    35%  { filter: blur(8px); opacity: 1; }
+    55%  { filter: blur(11px); }
+    80%  { filter: blur(3px); }
+    100% { filter: blur(0); opacity: 1; }
+}
+
+/* Autofokus-Feld um den Titel: erst weiss (sucht), dann grün (Fokus sitzt), dann weg */
+.hero-title::before,
+.hero-title::after {
+    content: "";
+    position: absolute;
+    inset: -0.06em -0.2em -0.04em;
+    background:
+        linear-gradient(var(--af), var(--af)) left top / 24px 2px no-repeat,
+        linear-gradient(var(--af), var(--af)) left top / 2px 24px no-repeat,
+        linear-gradient(var(--af), var(--af)) right top / 24px 2px no-repeat,
+        linear-gradient(var(--af), var(--af)) right top / 2px 24px no-repeat,
+        linear-gradient(var(--af), var(--af)) left bottom / 24px 2px no-repeat,
+        linear-gradient(var(--af), var(--af)) left bottom / 2px 24px no-repeat,
+        linear-gradient(var(--af), var(--af)) right bottom / 24px 2px no-repeat,
+        linear-gradient(var(--af), var(--af)) right bottom / 2px 24px no-repeat;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.hero-title::before {
+    --af: rgba(255, 255, 255, 0.95);
+    animation: af-search 5.6s ease-out both;
+}
+
+.hero-title::after {
+    --af: #4ade80;
+    animation: af-lock 5.6s ease-out both;
+}
+
+@keyframes af-search {
+    0%, 44% { opacity: 0; transform: scale(1.3); }
+    49% { opacity: 1; transform: scale(1); }
+    53% { opacity: 0.25; }
+    57% { opacity: 1; }
+    61%, 100% { opacity: 0; transform: scale(1); }
+}
+
+@keyframes af-lock {
+    0%, 60% { opacity: 0; transform: scale(1); }
+    61% { opacity: 1; transform: scale(1.04); }
+    64% { transform: scale(1); }
+    90% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* Beim Laden: Titel und Texte werden von unscharf zu scharf (Kamera stellt scharf) */
+.hero-content .hero-title {
+    animation: vf-title-focus 2.4s ease-in-out 0.25s backwards;
+}
+
+.hero-marquee { animation: vf-focus 1.4s ease-out 0.9s backwards; }
+.hero-subtext { animation: vf-focus 1.4s ease-out 1.5s backwards; }
+.hero-content .btn-group { animation: vf-focus 1.4s ease-out 1.8s backwards; }
+
+@keyframes vf-title-focus {
+    0%   { filter: blur(26px); opacity: 0; }
+    25%  { filter: blur(13px); opacity: 0.9; }
+    45%  { filter: blur(21px); opacity: 0.9; }
+    70%  { filter: blur(5px); opacity: 1; }
+    85%  { filter: blur(9px); }
+    100% { filter: blur(0); opacity: 1; }
+}
+
+/* --- Titel wird beim Scrollen zum SM-Logo (script.js setzt die Klassen und Werte) --- */
+.hero-title .script-initial {
+    color: var(--text-white);
+    transform-origin: 0 0;
+}
+
+.hero-title .t-rest {
+    opacity: var(--rest-o, 1);
+}
+
+.title-morph .logo-mark {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.title-morph.morph-done .logo-mark {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* nur während der Bewegung über der Leiste, sonst würden S und M vom Menü-Hintergrund verdeckt */
+.morphing .hero-title .script-initial {
+    position: relative;
+    z-index: 1001;
+}
+
+.title-morph.morph-done .hero-title .script-initial {
+    visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track,
+    .hero-content .hero-title,
+    .hero-title::before,
+    .hero-title::after,
+    .hero-marquee,
+    .hero-subtext,
+    .hero-content .btn-group,
+    .vf-corner { animation: none !important; }
+    .hero-title::before,
+    .hero-title::after { opacity: 0; }
+    .viewfinder { display: none; }
+}
+
+@media (max-width: 700px) {
+    .viewfinder { inset: 5rem 1rem 1.4rem; }
+    .vf-corner { width: 22px; height: 22px; }
+    .mq-group { font-size: 0.8rem; letter-spacing: 0.18em; gap: 1.8rem; padding-right: 1.8rem; }
+}
+
+/* Pfeil unten im Startbild: führt zu «Angebote» */
+.scroll-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 1.8rem;
+    transform: translateX(-50%);
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 50%;
+    color: var(--text-white);
+    transition: var(--transition-fast);
+}
+
+/* sobald man scrollt, blendet sich der Pfeil aus (script.js setzt die Klasse) */
+.scroll-hint.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.scroll-hint:hover {
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.scroll-hint svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: scroll-hint-bob 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-hint-bob {
+    0%, 100% { transform: translateY(-2px); }
+    50% { transform: translateY(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-hint svg { animation: none; }
+}
+
+@media (max-height: 640px) {
+    .scroll-hint { display: none; }
+}
+
+/* Startseite: drei klar getrennte Bereiche (Angebote, Projekte, Myself).
+   Jeder Bereich geht über die ganze Breite, der Inhalt bleibt in der gewohnten Spalte. */
+.band {
+    padding: 5rem 0 5.5rem;
+}
+
+.band-inner {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--page-pad);
+}
+
+/* Projekte: hellere Fläche mit feinen Linien oben und unten */
+.band-projects {
+    background: var(--bg-band);
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* der Footer schliesst direkt an den letzten Bereich an */
+.home-main + #kontakt {
+    margin-top: 0;
+}
+
+@media (max-width: 700px) {
+    .band {
+        padding: 3.5rem 0 4rem;
+    }
 }
 
 .section-head {
     text-align: left;
     margin: 0 0 3rem var(--content-indent);
-}
-
-/* kleine Beschriftung über Titeln: • 01 Angebote */
-.eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-bottom: 0.4rem;
-    font-size: 0.95rem;
-    font-weight: 500;
-    opacity: 0.8;
-}
-
-.eyebrow::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #ffffff;
-    flex-shrink: 0;
 }
 
 /* Anfangsbuchstabe in Schreibschrift wie das S/M im Logo */
@@ -566,7 +814,6 @@ main {
     margin: 0 0.12em 0 0.1em;
     display: inline-block;
     transform: translateY(0.05em);
-    text-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
 }
 
 /* Titel, die in zwei Zeilen umbrechen können: mehr Zeilenabstand, damit sich die Schwünge
@@ -607,6 +854,21 @@ main {
 
 .offer-card .heading-md {
     font-size: 1.6rem;
+}
+
+/* kleine Nummer über dem Kartentitel */
+.offer-num {
+    display: block;
+    margin-bottom: 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    opacity: 0.45;
+    transition: var(--transition-smooth);
+}
+
+.offer-card:hover .offer-num {
+    opacity: 0.9;
 }
 
 .offer-text {
@@ -654,50 +916,12 @@ main {
     object-fit: cover;
 }
 
-.contact-card {
-    width: 100%;
-    max-width: 380px;
-    padding: 1.8rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
 /* ==========================================================================
    6. UNTERSEITEN (Projekte, Detailseite)
    ========================================================================== */
 .detail-actions {
     text-align: left;
     margin: 4rem 0 0 var(--content-indent);
-}
-
-/* Projektkarte (Hochformat, für spätere Verwendung) */
-.project-card-custom {
-    text-decoration: none;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: center;
-    position: relative;
-    border-radius: 18px;
-    border: 2px solid #000000;
-    overflow: hidden;
-    width: 100%;
-    max-width: 240px;
-    aspect-ratio: 3 / 4;
-    margin: 0 auto;
-    background: linear-gradient(to bottom, rgba(14, 14, 18, 0.1) 0%, rgba(14, 14, 18, 0.85) 100%),
-                var(--hero-image) no-repeat center top / cover;
-    background-color: #0e0e12;
-    box-shadow: inset 0 0 25px #0e0e12;
-    transition: var(--transition-smooth);
-    padding: 1.2rem;
-}
-
-.project-card-custom:hover {
-    transform: translateY(-5px);
-    border-color: rgba(255, 255, 255, 0.35);
-    box-shadow: inset 0 0 15px #0e0e12, 0 10px 25px rgba(0, 0, 0, 0.6);
 }
 
 /* ==========================================================================
@@ -731,6 +955,30 @@ main {
     display: none;
 }
 
+/* Startseite: kleinere Projektbilder, das mittlere Projekt steht immer in der Mitte der Seite */
+.projects-slider .projects-grid {
+    --proj-gap: 2.5rem;
+    --proj-w: clamp(260px, 28vw, 400px);
+    margin: 0 calc(-1 * var(--proj-bleed));
+    /* Rand links und rechts so gross, dass jedes Projekt genau in die Mitte scrollen kann */
+    padding: 0.5rem calc((100% + 2 * var(--proj-bleed) - var(--proj-w)) / 2) 2rem;
+}
+
+.projects-slider .project {
+    scroll-snap-align: center;
+}
+
+.projects-slider .project-name {
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .projects-slider .projects-grid {
+        --proj-gap: 1.2rem;
+        --proj-w: calc(100vw - 6rem);
+    }
+}
+
 /* Pfeile links/rechts (Startseite): ein Klick springt ein Projekt weiter.
    Position (Mitte der Bilder) setzt script.js. Auf dem Handy ausgeblendet, dort wird gewischt. */
 .projects-slider {
@@ -750,7 +998,7 @@ main {
     padding: 0;
     border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 50%;
-    background: rgba(14, 14, 18, 0.6);
+    background: rgba(20, 20, 25, 0.6);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     color: var(--text-white);
@@ -773,7 +1021,7 @@ main {
 }
 
 .slider-arrow:hover {
-    background: rgba(14, 14, 18, 0.85);
+    background: rgba(20, 20, 25, 0.85);
     border-color: rgba(255, 255, 255, 0.6);
 }
 
@@ -881,7 +1129,7 @@ main {
 
 .dot.active {
     width: 28px;
-    background: #ffffff;
+    background: var(--text-white);
 }
 
 .dot:focus-visible,
@@ -907,57 +1155,89 @@ main {
    ========================================================================== */
 .nav-dropdown {
     position: relative;
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+}
+
+/* «Projekte» bleibt unterstrichen, solange das Menü offen ist */
+.nav-dropdown:hover > .nav-link::after,
+.nav-dropdown:focus-within > .nav-link::after {
+    transform: scaleX(1);
+}
+
+/* Beim Öffnen wird die Leiste dunkel und das Menü hängt als Fortsetzung direkt daran (nur Desktop) */
+@media (min-width: 901px) {
+    .header:has(.nav-dropdown:hover),
+    .header:has(.nav-dropdown:focus-within) {
+        background-color: rgba(20, 20, 25, 0.92);
+        border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
 }
 
 .dropdown-menu {
     position: absolute;
     top: 100%;
-    left: 50%;
-    min-width: 150px;
-    margin-top: 0.7rem;
-    padding: 0.5rem;
+    left: -1.4rem; /* Text der Einträge steht genau unter «Projekte» */
+    min-width: 0;
+    margin-top: var(--header-pad); /* beginnt genau am unteren Rand der Leiste */
+    padding: 0.5rem 1.4rem 1rem;
     list-style: none;
-    background: rgba(14, 14, 18, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 14px;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    /* gleiche Farbe wie die dunkle Leiste, damit beides wie eine Fläche wirkt */
+    background: rgba(20, 20, 25, 0.92);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 0;
+    border-radius: 0 0 14px 14px;
     opacity: 0;
     visibility: hidden;
-    transform: translateX(-50%) translateY(6px);
     transition: var(--transition-fast);
 }
 
-/* unsichtbare Brücke, damit das Menü beim Hinunterfahren mit der Maus nicht verschwindet */
+/* unsichtbare Brücke über dem Abstand zur Leiste, damit das Menü beim Hinunterfahren mit der Maus nicht verschwindet */
 .dropdown-menu::before {
     content: "";
     position: absolute;
-    top: -16px;
-    left: 0;
-    right: 0;
-    height: 16px;
+    top: calc(-1 * var(--header-pad) - 2px);
+    left: -1px;
+    right: -1px;
+    height: calc(var(--header-pad) + 2px);
 }
 
 .nav-dropdown:hover .dropdown-menu,
 .nav-dropdown:focus-within .dropdown-menu {
     opacity: 1;
     visibility: visible;
-    transform: translateX(-50%) translateY(0);
 }
 
+/* Einträge sehen aus wie die Navigation: gleiche Schrift, beim Darüberfahren derselbe Unterstrich */
 .dropdown-link {
-    display: block;
-    padding: 0.55rem 1rem;
+    position: relative;
+    display: inline-block;
+    padding: 0.45rem 0;
     color: var(--text-white);
     text-decoration: none;
+    font-size: 0.95rem;
     font-weight: 500;
-    border-radius: 10px;
     white-space: nowrap;
-    transition: var(--transition-fast);
 }
 
-.dropdown-link:hover {
-    background: rgba(255, 255, 255, 0.12);
+.dropdown-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0.2rem;
+    width: 100%;
+    height: 2px;
+    background: var(--text-white);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.25s ease;
+}
+
+.dropdown-link:hover::after {
+    transform: scaleX(1);
 }
 
 /* ==========================================================================
@@ -1091,7 +1371,7 @@ main {
     border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
+    color: var(--text-white);
     font-family: var(--font-montserrat);
     font-size: 1.9rem;
     line-height: 1;
@@ -1161,7 +1441,7 @@ body.lightbox-open {
         top: 0;
         left: 0;
         width: 100%;
-        background: #0e0e12;
+        background: #14141a;
         flex-direction: column;
         padding: 5rem 1.5rem 2rem 1.5rem;
         gap: 1.5rem;
@@ -1218,6 +1498,8 @@ body.lightbox-open {
     .nav-dropdown {
         display: flex;
         flex-direction: column;
+        align-items: stretch;
+        align-self: auto;
     }
 
     .dropdown-menu {
@@ -1227,6 +1509,7 @@ body.lightbox-open {
         padding: 0 0 0 1rem;
         background: none;
         border: none;
+        border-radius: 0;
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
         opacity: 1;
@@ -1243,8 +1526,8 @@ body.lightbox-open {
         opacity: 0.85;
     }
 
-    .dropdown-link:hover {
-        background: none;
+    .dropdown-link::after {
+        display: none;
     }
 }
 
@@ -1258,13 +1541,19 @@ body.lightbox-open {
         grid-column: 1 / -1;
     }
 
-    .hero-kicker {
-        font-size: 0.9rem;
-        gap: 0.1rem 1rem;
+    /* Handy: Titel in zwei Zeilen (Silvan / Medias), dafür gross und gut lesbar */
+    .hero-content .heading-lg.hero-title {
+        white-space: normal;
+        font-size: clamp(3.2rem, 16vw, 5.5rem);
+        line-height: 1.25;
     }
 
-    .hero-content .heading-lg {
-        font-size: clamp(2.4rem, 10.5vw, 4rem);
+    .hero-title .nowrap {
+        display: block;
+    }
+
+    .hero-title .nowrap:last-child .script-initial {
+        margin-left: 0;
     }
 
     .gallery-row {
@@ -1361,43 +1650,8 @@ body.lightbox-open {
 /* ==========================================================================
    ÜBER MICH
    ========================================================================== */
-/* Kopfbereich wie die Startseite: Bild mit Verlauf nach unten, Titel darüber */
-.about-hero {
-    position: relative;
-    min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    align-items: flex-end;
-    overflow: hidden;
-}
-
-.about-hero-bg {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image:
-        linear-gradient(to bottom, rgba(14, 14, 18, 0.02) 0%, rgba(14, 14, 18, 0.1) 55%, rgba(14, 14, 18, 0.9) 88%, #0e0e12 100%),
-        linear-gradient(to right, rgba(14, 14, 18, 0.7) 0%, rgba(14, 14, 18, 0.05) 55%, rgba(14, 14, 18, 0.4) 100%),
-        url('Images/ueber-mich-hero.webp');
-    background-repeat: no-repeat;
-    background-size: 100% 100%, 100% 100%, cover;
-    background-position: center, center, center 46%;
-}
-
-.about-hero-inner {
-    width: 100%;
-    max-width: var(--container-width);
-    margin: 0 auto;
-    padding: 120px 2rem 5rem; /* wie .hero auf der Startseite */
-}
-
-.about-hero-content {
-    max-width: 700px;
-    margin-left: var(--content-indent);
-}
-
 .about-page {
-    margin-top: 1rem;
+    margin-top: 4.5rem;
     padding-top: 0;
 }
 
@@ -1482,10 +1736,6 @@ body.lightbox-open {
         gap: 2.5rem;
     }
 
-    .about-hero-inner {
-        padding-bottom: 3.5rem;
-    }
-
     .about-boxes,
     .about-facts {
         margin-left: 0;
@@ -1539,5 +1789,488 @@ body.lightbox-open {
     .offer-text,
     .about-facts .subtext {
         font-size: 0.95rem;
+    }
+}
+
+/* ==========================================================================
+   Einblenden beim Scrollen (wird per script.js gesteuert)
+   ========================================================================== */
+/* Jedes Element ist nur sichtbar, solange es im Bildfenster liegt (script.js setzt die Klassen).
+   Es blendet leicht unscharf und mit etwas Bewegung ein bzw. aus: oben nach oben weg, unten von unten herein. */
+.rv {
+    opacity: 0;
+    filter: blur(4px);
+    translate: 0 24px;
+}
+
+.rv[data-rv="above"] {
+    translate: 0 -24px;
+}
+
+.rv.is-in {
+    opacity: 1;
+    filter: none;
+    translate: none;
+}
+
+/* ==========================================================================
+   Fokusrahmen: sichtbar, wenn man mit der Tastatur (Tab) durch die Seite geht.
+   Mit der Maus erscheint er nicht.
+   ========================================================================== */
+:where(a, button, [tabindex]):focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+.nav-link:focus-visible {
+    outline-offset: 6px;
+    border-radius: 4px;
+}
+
+/* bei Bildern liegt der Rahmen innen, sonst würde er vom Bildrand abgeschnitten */
+.gallery-link:focus-visible,
+.slides:focus-visible {
+    outline-offset: -6px;
+}
+
+/* ==========================================================================
+   Impressum und Datenschutz
+   ========================================================================== */
+.legal-page {
+    padding-top: 2rem;
+}
+
+.legal-body {
+    max-width: 760px;
+    margin-left: var(--content-indent);
+}
+
+.legal-body h2 {
+    margin: 2.4rem 0 0.7rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.legal-body h2:first-child {
+    margin-top: 0;
+}
+
+.legal-body p,
+.legal-body li {
+    font-size: 1rem;
+    line-height: 1.7;
+    opacity: 0.9;
+}
+
+.legal-body p + p {
+    margin-top: 0.8rem;
+}
+
+.legal-body ul {
+    margin: 0.6rem 0 0 1.2rem;
+}
+
+.legal-body li + li {
+    margin-top: 0.3rem;
+}
+
+.legal-body a {
+    color: var(--text-white);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.legal-stand {
+    margin-top: 3rem;
+    font-size: 0.9rem;
+    opacity: 0.55;
+}
+
+
+/* ==========================================================================
+   Angebote: Fokusrahmen auf den Karten (schnappt beim Darüberfahren grün ein)
+   ========================================================================== */
+.offer-card {
+    position: relative;
+}
+
+.offer-card::before {
+    content: "";
+    position: absolute;
+    inset: 1rem;
+    --af: rgba(255, 255, 255, 0.25);
+    background:
+        linear-gradient(var(--af), var(--af)) left top / 18px 2px no-repeat,
+        linear-gradient(var(--af), var(--af)) left top / 2px 18px no-repeat,
+        linear-gradient(var(--af), var(--af)) right top / 18px 2px no-repeat,
+        linear-gradient(var(--af), var(--af)) right top / 2px 18px no-repeat,
+        linear-gradient(var(--af), var(--af)) left bottom / 18px 2px no-repeat,
+        linear-gradient(var(--af), var(--af)) left bottom / 2px 18px no-repeat,
+        linear-gradient(var(--af), var(--af)) right bottom / 18px 2px no-repeat,
+        linear-gradient(var(--af), var(--af)) right bottom / 2px 18px no-repeat;
+    pointer-events: none;
+    transition: inset 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.offer-card:hover::before,
+.offer-card:focus-within::before {
+    --af: #4ade80;
+    inset: 1.4rem;
+}
+
+/* ==========================================================================
+   Kontakt: Abschnitt mit Sucherrahmen und Auslöser-Button
+   ========================================================================== */
+#anfrage {
+    scroll-margin-top: 60px;
+}
+
+.band-contact {
+    background: var(--bg-band);
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    text-align: center;
+}
+
+.contact-box {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 3.4rem 2rem;
+}
+
+.contact-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    --af: rgba(255, 255, 255, 0.35);
+    background:
+        linear-gradient(var(--af), var(--af)) left top / 28px 2px no-repeat,
+        linear-gradient(var(--af), var(--af)) left top / 2px 28px no-repeat,
+        linear-gradient(var(--af), var(--af)) right top / 28px 2px no-repeat,
+        linear-gradient(var(--af), var(--af)) right top / 2px 28px no-repeat,
+        linear-gradient(var(--af), var(--af)) left bottom / 28px 2px no-repeat,
+        linear-gradient(var(--af), var(--af)) left bottom / 2px 28px no-repeat,
+        linear-gradient(var(--af), var(--af)) right bottom / 28px 2px no-repeat,
+        linear-gradient(var(--af), var(--af)) right bottom / 2px 28px no-repeat;
+    pointer-events: none;
+}
+
+.contact-box .heading-lg {
+    margin-bottom: 1rem;
+    font-size: clamp(2.4rem, 7vw, 4.2rem);
+}
+
+.contact-box .subtext {
+    max-width: 520px;
+    margin: 0 auto 2rem;
+}
+
+.contact-box .btn-group {
+    justify-content: center;
+}
+
+/* Weissblitz beim Klick auf «Anfrage senden» (script.js) */
+.shutter-flash {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background: #ffffff;
+    opacity: 0;
+    pointer-events: none;
+    animation: shutter-flash 0.5s ease-out forwards;
+}
+
+@keyframes shutter-flash {
+    0%   { opacity: 0; }
+    12%  { opacity: 0.92; }
+    100% { opacity: 0; }
+}
+
+@media (max-width: 700px) {
+    .contact-box { padding: 2.6rem 1.2rem; }
+    .contact-box::before { inset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .offer-card::before { transition: none; }
+}
+
+
+/* ==========================================================================
+   Header: runder Instagram-Knopf, Fortschrittslinie
+   ========================================================================== */
+.nav-contact-item {
+    gap: 2rem;
+}
+
+.nav-instagram-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nav-instagram-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.nav-instagram-icon:hover {
+    transform: none;
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+/* dünne Linie am unteren Rand der Leiste: zeigt, wie weit man auf der Seite ist */
+.header-progress {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.7));
+    transform: scaleX(var(--p, 0));
+    transform-origin: left center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.header.is-scrolled .header-progress {
+    opacity: 1;
+}
+
+@media (max-width: 900px) {
+    .dd-head,
+    .dd-thumb,
+    .dd-num,
+    .dd-sub {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   Projekte-Menü (Desktop): breites Menü direkt unter der Leiste mit Vorschaubildern
+   ========================================================================== */
+@media (min-width: 901px) {
+    .nav-dropdown {
+        position: static; /* das Menü richtet sich nach der ganzen Leiste, nicht nach dem Wort «Projekte» */
+    }
+
+    .dropdown-menu {
+        left: 0;
+        right: 0;
+        width: 100%;
+        margin-top: 0;
+        padding:
+            2.1rem
+            max(2rem, calc((100% - var(--container-width)) / 2 + 2rem))
+            2.4rem
+            calc(max(2rem, calc((100% - var(--container-width)) / 2 + 2rem)) + var(--content-indent));
+        display: grid;
+        grid-template-columns: minmax(170px, 0.75fr) repeat(3, minmax(0, 1fr));
+        gap: 2rem;
+        align-items: start;
+        border: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 0;
+    }
+
+    /* Einträge erscheinen leicht versetzt */
+    .dropdown-menu > li {
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .nav-dropdown:hover .dropdown-menu > li,
+    .nav-dropdown:focus-within .dropdown-menu > li {
+        opacity: 1;
+        transform: none;
+    }
+
+    .nav-dropdown:hover .dropdown-menu > li:nth-child(2),
+    .nav-dropdown:focus-within .dropdown-menu > li:nth-child(2) { transition-delay: 0.04s; }
+    .nav-dropdown:hover .dropdown-menu > li:nth-child(3),
+    .nav-dropdown:focus-within .dropdown-menu > li:nth-child(3) { transition-delay: 0.08s; }
+    .nav-dropdown:hover .dropdown-menu > li:nth-child(4),
+    .nav-dropdown:focus-within .dropdown-menu > li:nth-child(4) { transition-delay: 0.12s; }
+
+    .dd-head {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+        padding-right: 1rem;
+    }
+
+    .dd-label {
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        opacity: 0.5;
+    }
+
+    .dd-text {
+        font-size: 1.35rem;
+        font-weight: 600;
+        line-height: 1.25;
+    }
+
+    .dd-all {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        align-self: flex-start;
+        margin-top: 0.5rem;
+        color: var(--text-white);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .dd-all svg {
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform 0.25s ease;
+    }
+
+    .dd-all:hover svg {
+        transform: translateX(4px);
+    }
+
+    .dropdown-link {
+        display: block;
+        padding: 0;
+        white-space: normal;
+        transition: opacity 0.25s ease;
+    }
+
+    .dropdown-link::after {
+        display: none;
+    }
+
+    /* der Eintrag unter der Maus bleibt hell, die anderen treten zurück */
+    .dropdown-menu:has(.dropdown-link:hover) .dropdown-link:not(:hover) {
+        opacity: 0.5;
+    }
+
+    .dd-thumb {
+        position: relative;
+        display: block;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: #0b0b0f;
+    }
+
+    .dd-thumb img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    /* Fokusrahmen wie bei den Angebote-Karten: schnappt grün ein */
+    .dd-thumb::after {
+        content: "";
+        position: absolute;
+        inset: 0.5rem;
+        --af: #4ade80;
+        background:
+        linear-gradient(var(--af), var(--af)) left top / 14px 2px no-repeat,
+        linear-gradient(var(--af), var(--af)) left top / 2px 14px no-repeat,
+        linear-gradient(var(--af), var(--af)) right top / 14px 2px no-repeat,
+        linear-gradient(var(--af), var(--af)) right top / 2px 14px no-repeat,
+        linear-gradient(var(--af), var(--af)) left bottom / 14px 2px no-repeat,
+        linear-gradient(var(--af), var(--af)) left bottom / 2px 14px no-repeat,
+        linear-gradient(var(--af), var(--af)) right bottom / 14px 2px no-repeat,
+        linear-gradient(var(--af), var(--af)) right bottom / 2px 14px no-repeat;
+        opacity: 0;
+        transition: inset 0.3s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.2s ease;
+        pointer-events: none;
+    }
+
+    .dropdown-link:hover .dd-thumb img,
+    .dropdown-link:focus-visible .dd-thumb img {
+        transform: scale(1.06);
+    }
+
+    .dropdown-link:hover .dd-thumb::after,
+    .dropdown-link:focus-visible .dd-thumb::after {
+        opacity: 1;
+        inset: 0.8rem;
+    }
+
+    .dd-meta {
+        display: flex;
+        align-items: baseline;
+        gap: 0.7rem;
+        margin-top: 0.8rem;
+    }
+
+    .dd-num {
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        opacity: 0.45;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .dd-name {
+        font-size: 1.02rem;
+        font-weight: 600;
+    }
+
+    .dd-sub {
+        margin-left: auto;
+        font-size: 0.8rem;
+        opacity: 0.5;
+    }
+
+    /* Moon und Sunset: Bilder haben einen weissen Rand, darum etwas hineingezoomt */
+    .dd-thumb img.dd-zoom {
+        transform: scale(1.14);
+    }
+
+    .dropdown-link:hover .dd-thumb img.dd-zoom,
+    .dropdown-link:focus-visible .dd-thumb img.dd-zoom {
+        transform: scale(1.2);
+    }
+}
+
+/* schmalere Fenster (Tablet): ohne Titelspalte, nur die drei Projekte */
+@media (min-width: 901px) and (max-width: 1100px) {
+    .dropdown-menu {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.4rem;
+    }
+
+    .dd-head {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dropdown-menu > li { transition: none; transform: none; }
+    .dd-thumb img { transition: none; }
+}
+
+/* Handy: Text und Buttons im Startbild nicht bis an den Rand */
+@media (max-width: 700px) {
+    .hero-subtext,
+    .hero .btn-group {
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
     }
 }
