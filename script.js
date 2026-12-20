@@ -39,6 +39,7 @@
         var interval = parseInt(show.getAttribute('data-interval'), 10) || 4500;
         var current = 0;
         var timer = null;
+        show.style.setProperty('--iv', interval + 'ms'); // Dauer der Füllung der aktiven Linie
 
         function showSlide(i) {
             current = (i + slides.length) % slides.length;
@@ -58,7 +59,14 @@
 
         dots.forEach(function (dot, n) {
             dot.addEventListener('click', function () {
-                showSlide(n);
+                if (n === current) {
+                    // gleiche Linie nochmals: Füllung von vorne beginnen
+                    dot.classList.remove('active');
+                    void dot.offsetWidth;
+                    dot.classList.add('active');
+                } else {
+                    showSlide(n);
+                }
                 start(); // Timer neu starten, damit das gewählte Bild genug Zeit hat
             });
         });
@@ -88,12 +96,13 @@
 
     function place() {
         var s = slider.getBoundingClientRect();
-        var shot = projects[0].querySelector('.slideshow').getBoundingClientRect();
+        var ref = grid.querySelector('.project.is-current') || projects[0];
+        var shot = ref.querySelector('.slideshow').getBoundingClientRect();
         var top = shot.top - s.top + shot.height / 2 - prev.offsetHeight / 2;
-        var vw = document.documentElement.clientWidth;
+        var g = grid.getBoundingClientRect();
         prev.style.top = next.style.top = top + 'px';
-        prev.style.left = (grid.getBoundingClientRect().left - s.left + 14) + 'px';
-        next.style.left = (vw - s.left - next.offsetWidth - 14) + 'px';
+        prev.style.left = (g.left - s.left + 14) + 'px';
+        next.style.left = (g.right - s.left - next.offsetWidth - 14) + 'px';
     }
 
     function state() {
@@ -142,6 +151,59 @@
     }
 
     window.addEventListener('scroll', update, { passive: true });
+    update();
+})();
+
+// Projektreihe (Startseite): das Projekt in der Mitte ist das aktuelle (hell, die Nachbarn gedämpft),
+// sein angezeigtes Bild erscheint unscharf als Hintergrund des Abschnitts.
+(function () {
+    var band = document.querySelector('.band-projects');
+    if (!band) return;
+    var grid = band.querySelector('.projects-grid');
+    var layers = band.querySelectorAll('.band-ambient i');
+    var projects = grid ? Array.prototype.slice.call(grid.querySelectorAll('.project')) : [];
+    if (!projects.length) return;
+
+    var active = 0;
+    var lastSrc = '';
+    var queued = false;
+
+    function update() {
+        queued = false;
+        var g = grid.getBoundingClientRect();
+        var mid = g.left + g.width / 2;
+        var best = projects[0];
+        var bestDist = Infinity;
+        projects.forEach(function (p) {
+            var r = p.getBoundingClientRect();
+            var d = Math.abs(r.left + r.width / 2 - mid);
+            if (d < bestDist) { bestDist = d; best = p; }
+        });
+        projects.forEach(function (p) { p.classList.toggle('is-current', p === best); });
+
+        if (layers.length < 2) return;
+        var img = best.querySelector('.slide.active');
+        var src = img ? (img.currentSrc || img.src) : '';
+        if (!src || src === lastSrc) return;
+        lastSrc = src;
+        var next = layers[1 - active];
+        next.style.backgroundImage = 'url("' + src + '")';
+        next.classList.add('on');
+        layers[active].classList.remove('on');
+        active = 1 - active;
+    }
+
+    function request() {
+        if (!queued) { queued = true; requestAnimationFrame(update); }
+    }
+
+    grid.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    window.addEventListener('load', request);
+    if ('MutationObserver' in window) {
+        // Bildwechsel in einem Projekt (Klassenwechsel «active»)
+        new MutationObserver(request).observe(grid, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    }
     update();
 })();
 
@@ -240,7 +302,7 @@
         '.hero-marquee', '.hero-subtext', '.hero .btn-group',
         'main .section-head', 'main .heading-lg:not(.hero-title)', 'main p', 'main .btn-group', 'main .detail-actions',
         '.legal-body > *', '.card', '.offer-card', '.projects-slider', '.project', '.contact-box', '.contact-image',
-        '.about-box', '.gallery-item', '.gallery-link', '.footer-col', '.footer-bottom'
+        '.about-box', '.about-spec', '.gallery-item', '.gallery-link', '.footer-col', '.footer-bottom'
     ].join(',');
 
     var all = Array.prototype.slice.call(document.querySelectorAll(selector));
@@ -321,83 +383,90 @@
     update();
 })();
 
-// Startbild: beim Scrollen fliegen das S und das M des Titels in die Leiste und werden zum Logo,
-// der Rest des Titels blendet aus.
+// Startbild: Sobald man etwas scrollt, fliegt der ganze Titel «Silvan Medias» von selbst nach oben in die Leiste
+// (dabei wird er kurz unscharf und ist oben wieder scharf). Scrollt man zurück nach oben, geht er genauso zurück.
+// Es ist eine Animation mit fester Dauer und hängt nicht davon ab, wie weit man scrollt.
 (function () {
     var title = document.querySelector('.hero-title');
-    var hero = document.querySelector('.hero');
     var logo = document.querySelector('.logo-mark');
-    if (!title || !hero || !logo) return;
+    if (!title || !logo || document.body.classList.contains('no-morph')) return;
+    var words = title.querySelectorAll('.nowrap');
+    var logoS = logo.querySelector('.logo-script');
+    if (words.length !== 2 || !logoS) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    var initials = Array.prototype.slice.call(title.querySelectorAll('.script-initial'));
-    var targets = Array.prototype.slice.call(logo.querySelectorAll('.logo-script'));
-    if (initials.length !== 2 || targets.length !== 2) return;
-
+    var DOWN = 70, UP = 25, DURATION = 750;
     var body = document.body;
-    var range = document.createRange();
-    var items = [];
-    var dist = 400;
-    var queued = false;
+    var fly = document.createElement('span');
+    fly.className = 'brand-fly';
+    fly.setAttribute('aria-hidden', 'true');
+    fly.innerHTML = '<b>Silvan</b><span class="brand-gap"></span><i>Medias</i>';
+    document.body.appendChild(fly);
+    var gapEl = fly.querySelector('.brand-gap');
 
-    // Rahmen der Buchstabenfläche (nicht der Box), damit die Grösse beider Seiten genau vergleichbar ist
-    function glyph(el) {
-        range.selectNodeContents(el);
-        return range.getBoundingClientRect();
+    var p = 0;          // 0 = Titel im Startbild, 1 = Name in der Leiste
+    var target = 0;
+    var last = 0;
+    var running = false;
+
+    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function narrow() { return window.matchMedia('(max-width: 700px)').matches; }
+
+    function render() {
+        var e = ease(p);
+        var small = narrow(); // auf dem Handy steht der Titel in zwei Zeilen: dort blendet er an Ort und Stelle über
+        var flying = p > 0 && p < 1 && !small;
+
+        title.style.visibility = (p > 0 && !small) || (small && p >= 1) ? 'hidden' : '';
+        title.style.opacity = small ? String(1 - e) : '';
+        title.style.filter = small && p > 0 ? 'blur(' + (e * 10).toFixed(1) + 'px)' : '';
+        logo.style.opacity = small ? String(e) : (p >= 1 ? '1' : '0');
+        logo.style.pointerEvents = p >= 1 || (small && e > 0.6) ? 'auto' : 'none';
+        fly.style.display = flying ? 'block' : 'none';
+        if (!flying) return;
+
+        var a = words[0].getBoundingClientRect();
+        var m = words[1].getBoundingClientRect();
+        var t = logoS.getBoundingClientRect();
+        var fs = lerp(parseFloat(getComputedStyle(title).fontSize), parseFloat(getComputedStyle(logoS).fontSize), e);
+        var gap = lerp(m.left - a.right, 0, e);
+        var left = lerp(a.left, t.left, e);
+        var cy = lerp(a.top + a.height / 2, t.top + t.height / 2, e);
+
+        fly.style.fontSize = fs + 'px';
+        gapEl.style.width = Math.max(0, gap) + 'px';
+        fly.style.transform = 'translate(' + left.toFixed(1) + 'px,' + cy.toFixed(1) + 'px) translateY(-50%)';
+        fly.style.filter = 'blur(' + (Math.sin(Math.PI * p) * 7).toFixed(1) + 'px)';
     }
 
-    function measure() {
-        initials.forEach(function (el) { el.style.transform = ''; });
-        var sy = window.pageYOffset || 0;
-        items = initials.map(function (el, i) {
-            var box = el.getBoundingClientRect();
-            var g = glyph(el);
-            var t = glyph(targets[i]);
-            return {
-                x: box.left,          // Lage der Box (Seitenkoordinaten, ohne Verschiebung)
-                y: box.top + sy,
-                rx: g.left - box.left, // Lage der Buchstabenfläche innerhalb der Box
-                ry: g.top - box.top,
-                tx: t.left,            // Ziel: Buchstabe im Logo (fest in der Leiste)
-                ty: t.top,
-                s: t.width / g.width   // Verkleinerung
-            };
-        });
-        dist = Math.max(220, window.innerHeight * 0.45);
+    function frame(now) {
+        var dt = Math.min(64, now - last);
+        last = now;
+        var step = dt / DURATION;
+        if (p < target) p = Math.min(target, p + step);
+        else if (p > target) p = Math.max(target, p - step);
+        render();
+        if (p !== target) requestAnimationFrame(frame); else running = false;
     }
 
-    function update() {
-        queued = false;
-        var sy = window.pageYOffset || document.documentElement.scrollTop || 0;
-        var p = Math.min(1, Math.max(0, sy / dist));
-        var e = p * p * (3 - 2 * p);
-
-        title.style.setProperty('--rest-o', String(Math.max(0, 1 - e * 2.4)));
-        body.classList.toggle('morphing', p > 0 && p < 1);
-        body.classList.toggle('morph-done', p >= 1);
-
-        items.forEach(function (it, i) {
-            if (p === 0) { initials[i].style.transform = ''; return; }
-            var s = 1 + e * (it.s - 1);
-            var ny = it.y - sy; // wo der Buchstabe ohne Animation gerade stünde
-            var tx = (1 - e) * (it.x + it.rx) + e * it.tx - it.x - s * it.rx;
-            var ty = (1 - e) * (ny + it.ry) + e * it.ty - ny - s * it.ry;
-            initials[i].style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
-        });
+    function go() {
+        if (running) return;
+        running = true;
+        last = performance.now();
+        requestAnimationFrame(frame);
     }
 
-    function request() {
-        if (!queued) { queued = true; requestAnimationFrame(update); }
+    function check(instant) {
+        var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+        if (y > DOWN) target = 1; else if (y < UP) target = 0;
+        if (instant) { p = target; render(); } else if (p !== target) go();
     }
-
-    function remeasure() { measure(); update(); }
 
     body.classList.add('title-morph');
-    window.addEventListener('scroll', request, { passive: true });
-    window.addEventListener('resize', remeasure);
-    window.addEventListener('load', remeasure);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
-    remeasure();
+    window.addEventListener('scroll', function () { check(false); }, { passive: true });
+    window.addEventListener('resize', function () { render(); });
+    check(true);
 })();
 
 // Kontakt: «Anfrage senden» löst mit einem kurzen Weissblitz aus, danach öffnet sich das Mailprogramm

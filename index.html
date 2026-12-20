@@ -3,42 +3,52 @@
 
 <head>
     <meta charset="UTF-8">
+    <script src="comingsoon.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Silvan Medias - Home</title>
+    <meta name="description" content="Sport- & Videografie, Editing und Webdesign von Silvan Bader aus Thun.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Silvan Medias">
+    <meta property="og:title" content="Silvan Medias">
+    <meta property="og:description" content="Sport- & Videografie, Editing und Webdesign von Silvan Bader aus Thun.">
+    <meta property="og:image" content="vorschaubild.png">
+    <meta property="og:locale" content="de_CH">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preload" as="image" href="Images/ueber-mich-hero.webp">
     <link rel="icon" href="favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <meta name="theme-color" content="#0e0e12">
-    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#1e1e25">
+    <link rel="stylesheet" href="style.css?v=20261220c">
 </head>
 
 <body>
 
     <!-- BILD HINTERGRUND -->
-    <div class="hero-bg-container"></div>
+    <div class="hero-bg-container hero-fade"></div>
 
     <!-- HEADER / NAVIGATION -->
     <header class="header">
         <div class="nav-container">
             <a href="index.html" class="logo-box logo-mark" aria-label="Silvan Medias - Startseite"
                 title="Silvan Medias">
-                <span class="logo-script" aria-hidden="true">S</span>
-                <span class="logo-script" aria-hidden="true">M</span>
+                <span class="logo-script" aria-hidden="true">S</span><span class="logo-rest"
+                    aria-hidden="true">ilvan</span><span class="logo-script" aria-hidden="true">M</span><span
+                    class="logo-rest logo-light" aria-hidden="true">edias</span>
             </a>
 
             <nav>
                 <ul class="nav-menu" id="navMenu">
                     <li><a href="index.html" class="nav-link active">Home</a></li>
                     <li class="nav-dropdown">
-                        <a href="projekte.html" class="nav-link">Projekte</a>
+                        <a href="#projekte" class="nav-link">Projekte</a>
                         <ul class="dropdown-menu">
                             <li class="dd-head">
                                 <span class="dd-label">Projekte</span>
                                 <span class="dd-text">Ausgewählte Arbeiten</span>
-                                <a href="projekte.html" class="dd-all">Alle Projekte <svg viewBox="0 0 24 24"
+                                <a href="#projekte" class="dd-all">Alle Projekte <svg viewBox="0 0 24 24"
                                         aria-hidden="true">
                                         <path d="M5 12h14M13 6l6 6-6 6" />
                                     </svg></a>
@@ -135,7 +145,7 @@
                 <p class="subtext hero-subtext">Professionelle Sportaufnahmen, Visuals, Editing und Webdesign.</p>
 
                 <div class="btn-group">
-                    <a href="projekte.html" class="btn btn-primary">Projekte entdecken</a>
+                    <a href="#projekte" class="btn btn-primary">Projekte entdecken</a>
                     <a href="#anfrage" class="btn btn-primary">Kontakt aufnehmen</a>
                 </div>
             </div>
@@ -153,6 +163,7 @@
                 <div class="section-head">
                     <h2 class="heading-lg heading-script"><span class="nowrap"><span
                                 class="script-initial">A</span>ngebote</span></h2>
+                    <p class="section-lead">Was ich für dich machen kann.</p>
                 </div>
 
                 <div class="offers-grid">
@@ -195,24 +206,26 @@
 
         <!-- PROJEKTE -->
         <section class="band band-projects" id="projekte">
+            <!-- unscharfer Hintergrund: zeigt das Bild des aktuellen Projekts (script.js) -->
+            <div class="band-ambient" aria-hidden="true"><i></i><i></i></div>
             <div class="band-inner">
                 <div class="section-head">
                     <h2 class="heading-lg heading-script"><span class="nowrap"><span
                                 class="script-initial">P</span>rojekte</span></h2>
+                    <p class="section-lead">Eine Auswahl meiner liebsten Arbeiten.</p>
                 </div>
 
                 <div class="projects-slider">
                     <div class="projects-grid">
                         <article class="project">
-                            <h3 class="project-name"><a href="moon.html"><span class="nowrap"><span
-                                            class="script-initial">M</span>oon</span></a></h3>
+                            <h3 class="project-name"><a href="moon.html"><span class="nowrap">Moon</span></a></h3>
                             <div class="slideshow" data-interval="4500">
                                 <a href="moon.html" class="slides" aria-label="Moon ansehen">
-                                    <img class="slide active" src="Images/post_moon_1.webp"
+                                    <img class="slide active slide-zoom" src="Images/post_moon_1.webp"
                                         alt="Ausschnitt des Vollmonds vor schwarzem Himmel">
-                                    <img class="slide" src="Images/post_moon_2.webp" alt="Mond mit Lichtschleier"
-                                        loading="lazy">
-                                    <img class="slide" src="Images/post_moon_3.webp"
+                                    <img class="slide slide-zoom" src="Images/post_moon_2.webp"
+                                        alt="Mond mit Lichtschleier" loading="lazy">
+                                    <img class="slide slide-zoom" src="Images/post_moon_3.webp"
                                         alt="Vollmond mit sichtbaren Kratern" loading="lazy">
                                 </a>
                                 <div class="dots">
@@ -223,15 +236,14 @@
                             </div>
                         </article>
                         <article class="project">
-                            <h3 class="project-name"><a href="sunset.html"><span class="nowrap"><span
-                                            class="script-initial">S</span>unset</span></a></h3>
+                            <h3 class="project-name"><a href="sunset.html"><span class="nowrap">Sunset</span></a></h3>
                             <div class="slideshow" data-interval="5000">
                                 <a href="sunset.html" class="slides" aria-label="Sunset ansehen">
-                                    <img class="slide active" src="Images/untergang1.webp"
+                                    <img class="slide active slide-zoom" src="Images/untergang1.webp"
                                         alt="Abendhimmel mit Baumsilhouetten">
-                                    <img class="slide" src="Images/untergang2.webp" alt="Gewitterwolken im Abendlicht"
-                                        loading="lazy">
-                                    <img class="slide" src="Images/untergang3.webp"
+                                    <img class="slide slide-zoom" src="Images/untergang2.webp"
+                                        alt="Gewitterwolken im Abendlicht" loading="lazy">
+                                    <img class="slide slide-zoom" src="Images/untergang3.webp"
                                         alt="Beleuchtete Wolke in der Dämmerung" loading="lazy">
                                 </a>
                                 <div class="dots">
@@ -242,9 +254,8 @@
                             </div>
                         </article>
                         <article class="project">
-                            <h3 class="project-name"><a href="fcallmendingen.html"><span class="nowrap"><span
-                                            class="script-initial">F</span>C</span> <span class="nowrap"><span
-                                            class="script-initial">A</span>llmendingen</span></a></h3>
+                            <h3 class="project-name"><a href="fcallmendingen.html"><span class="nowrap">FC</span> <span
+                                        class="nowrap">Allmendingen</span></a></h3>
                             <div class="slideshow" data-interval="5500">
                                 <a href="fcallmendingen.html" class="slides" aria-label="FC Allmendingen ansehen">
                                     <img class="slide active" src="Images/B-Cup-30.webp"
@@ -273,30 +284,45 @@
             </div>
         </section>
 
-        <!-- ÜBER MICH (Kurzfassung) -->
+        <!-- ÜBER MICH (Kurzfassung): Foto als Hintergrund, Text links -->
         <section class="band band-about" id="ueber-mich">
+            <div class="band-bg" role="img" aria-label="Trikot mit der Nummer 10 von hinten, Schwarzweiss"></div>
             <div class="band-inner">
-                <div class="contact-layout home-about-layout">
-                    <div class="contact-text home-about-text">
-                        <div class="section-head">
-                            <h2 class="heading-lg heading-script"><span class="nowrap"><span
-                                        class="script-initial">M</span>yself</span></h2>
-                        </div>
-
-                        <p class="subtext">
-                            Ich bin Silvan Bader, 17 Jahre alt und wohne in Thun. Als lernender Mediamatiker im
-                            1. Lehrjahr fotografiere und filme ich Fussballspiele und andere Sportarten und halte
-                            Stimmungen sowie Details im Editing zuverlässig fest.
-                        </p>
-
-                        <div class="btn-group">
-                            <a href="myself.html" class="btn btn-primary">Mehr über mich</a>
-                        </div>
+                <div class="about-home">
+                    <div class="section-head">
+                        <h2 class="heading-lg heading-script"><span class="nowrap"><span
+                                    class="script-initial">M</span>yself</span></h2>
+                        <p class="section-lead">Der Mensch hinter der Kamera.</p>
                     </div>
 
-                    <div class="contact-image">
-                        <img src="Images/Original_Post1.webp" alt="Trikot mit der Nummer 10 von hinten" width="900"
-                            height="900" loading="lazy">
+                    <p class="subtext">
+                        Ich bin Silvan Bader, 17 Jahre alt und wohne in Thun. Als lernender Mediamatiker im
+                        1. Lehrjahr fotografiere und filme ich Fussballspiele und andere Sportarten und halte
+                        Stimmungen sowie Details im Editing zuverlässig fest.
+                    </p>
+
+                    <dl class="about-specs">
+                        <div class="about-spec">
+                            <dt>Wohnort</dt>
+                            <dd>Thun</dd>
+                        </div>
+                        <div class="about-spec">
+                            <dt>Ausbildung</dt>
+                            <dd>Mediamatiker, 1.&nbsp;Lehrjahr</dd>
+                        </div>
+                        <div class="about-spec">
+                            <dt>Kamera</dt>
+                            <dd>Sony A6700</dd>
+                        </div>
+                        <div class="about-spec">
+                            <dt>Objektiv</dt>
+                            <dd>Tamron <span class="nowrap">18&ndash;300&nbsp;mm</span> <span
+                                    class="nowrap">f/3.5&ndash;6.3</span></dd>
+                        </div>
+                    </dl>
+
+                    <div class="btn-group">
+                        <a href="myself.html" class="btn btn-primary">Mehr über mich</a>
                     </div>
                 </div>
             </div>
@@ -362,7 +388,7 @@
         </div>
     </footer>
 
-    <script src="script.js" defer></script>
+    <script src="script.js?v=20261220c" defer></script>
 </body>
 
 </html>

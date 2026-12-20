@@ -3,15 +3,24 @@
 
 <head>
     <meta charset="UTF-8">
+    <script src="comingsoon.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FC Allmendingen | Silvan Medias</title>
+    <meta name="description" content="Projekt FC Allmendingen: Fussballaufnahmen von Silvan Medias.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Silvan Medias">
+    <meta property="og:title" content="FC Allmendingen | Silvan Medias">
+    <meta property="og:description" content="Projekt FC Allmendingen: Fussballaufnahmen von Silvan Medias.">
+    <meta property="og:image" content="vorschaubild.png">
+    <meta property="og:locale" content="de_CH">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <meta name="theme-color" content="#0e0e12">
-    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#1e1e25">
+    <link rel="stylesheet" href="style.css?v=20261220">
 </head>
 
 <body>
@@ -21,20 +30,21 @@
         <div class="nav-container">
             <a href="index.html" class="logo-box logo-mark" aria-label="Silvan Medias - Startseite"
                 title="Silvan Medias">
-                <span class="logo-script" aria-hidden="true">S</span>
-                <span class="logo-script" aria-hidden="true">M</span>
+                <span class="logo-script" aria-hidden="true">S</span><span class="logo-rest"
+                    aria-hidden="true">ilvan</span><span class="logo-script" aria-hidden="true">M</span><span
+                    class="logo-rest logo-light" aria-hidden="true">edias</span>
             </a>
 
             <nav>
                 <ul class="nav-menu" id="navMenu">
                     <li><a href="index.html" class="nav-link">Home</a></li>
                     <li class="nav-dropdown">
-                        <a href="projekte.html" class="nav-link active">Projekte</a>
+                        <a href="index.html#projekte" class="nav-link active">Projekte</a>
                         <ul class="dropdown-menu">
                             <li class="dd-head">
                                 <span class="dd-label">Projekte</span>
                                 <span class="dd-text">Ausgewählte Arbeiten</span>
-                                <a href="projekte.html" class="dd-all">Alle Projekte <svg viewBox="0 0 24 24"
+                                <a href="index.html#projekte" class="dd-all">Alle Projekte <svg viewBox="0 0 24 24"
                                         aria-hidden="true">
                                         <path d="M5 12h14M13 6l6 6-6 6" />
                                     </svg></a>
@@ -52,8 +62,8 @@
                                             class="dd-sub">Abendhimmel</span></span>
                                 </a></li>
                             <li><a href="fcallmendingen.html" class="dropdown-link" aria-current="page">
-                                    <span class="dd-thumb"><img src="Images/B-Cup-30.webp" alt="" width="320"
-                                            height="200" loading="lazy"></span>
+                                    <span class="dd-thumb"><img class="dd-face" src="Images/B-Cup-30.webp" alt=""
+                                            width="320" height="200" loading="lazy"></span>
                                     <span class="dd-meta"><span class="dd-name">FC Allmendingen</span><span
                                             class="dd-sub">Fussball</span></span>
                                 </a></li>
@@ -113,7 +123,7 @@
         </div>
 
         <div class="detail-actions">
-            <a href="projekte.html" class="btn btn-primary">Zurück zu den Projekten</a>
+            <a href="index.html#projekte" class="btn btn-primary">Zurück zu den Projekten</a>
         </div>
     </main>
 
@@ -166,7 +176,7 @@
         </div>
     </footer>
 
-    <script src="script.js" defer></script>
+    <script src="script.js?v=20261220" defer></script>
 </body>
 
 </html>

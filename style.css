@@ -1,7 +1,7 @@
 /* ==========================================================================
    1. SCHRIFTARTEN & VARIABLEN
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Great+Vibes&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 :root {
     --bg-dark-gray: #14141a;
@@ -10,7 +10,6 @@
 
     --text-white: #ebebef; /* weiches Weiss statt reinem Weiss: wirkt matter */
     --font-montserrat: 'Plus Jakarta Sans', sans-serif; /* Hauptschrift (Variablenname stammt noch von Montserrat) */
-    --font-script-logo: 'Great Vibes', cursive;
 
     --transition-fast: all 0.2s ease;
     --transition-smooth: all 0.35s ease;
@@ -164,9 +163,9 @@ main {
 }
 
 .logo-script {
-    font-family: var(--font-script-logo);
-    font-size: 2.3rem;
-    font-weight: 400;
+    font-family: var(--font-montserrat);
+    font-size: 2rem;
+    font-weight: 800;
     color: var(--text-white);
     line-height: 0;
     margin-right: 2px;
@@ -179,15 +178,23 @@ main {
     align-items: center;
 }
 
-.logo-mark .logo-script {
-    font-size: 2.5rem;
+.logo-mark .logo-script,
+.logo-rest {
+    font-family: var(--font-montserrat);
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
     line-height: 1;
-    margin-right: 0;
-    transform: translateY(0.16em); /* etwas nach unten, damit nichts am oberen Rand abgeschnitten wird */
+    margin: 0;
+    transform: none;
+    color: var(--text-white);
+    display: inline-block;
 }
 
-.logo-mark .logo-script + .logo-script {
-    margin-left: 0.1em; /* S und M berühren sich nicht mehr */
+/* «Silvan» extrafett, «Medias» dünn */
+.logo-mark .logo-script + .logo-rest + .logo-script,
+.logo-rest.logo-light {
+    font-weight: 300;
 }
 
 .header nav {
@@ -500,10 +507,14 @@ main {
 
 /* Abstände in em (passen sich immer der Titelgrösse an), hier feinjustieren: */
 .hero-title {
-    --gap-s: 0.05em;   /* Abstand zwischen S und «ilvan» */
-    --gap-m: 0.16em;   /* Abstand zwischen M und «edias» */
-    --lead-m: 0.06em;  /* Abstand vor dem M (Wortzwischenraum; negativ = näher an «Silvan») */
+    --gap-s: 0;   /* Abstand zwischen S und «ilvan» */
+    --gap-m: 0;   /* Abstand zwischen M und «edias» */
+    --lead-m: 0;  /* Abstand vor dem M */
 }
+
+/* «Silvan» extrafett, «Medias» dünn */
+.hero-title .nowrap:first-child { font-weight: 800; }
+.hero-title .nowrap:last-child { font-weight: 300; }
 
 .hero-title .script-initial {
     font-size: 1em;
@@ -578,7 +589,7 @@ main {
     border: 0 solid rgba(255, 255, 255, 0.75);
     animation:
         vf-corner-in 0.9s ease-out 0.15s backwards,
-        vf-corner-out 0.6s ease-in 5s forwards; /* Fokusfeld ist bei ca. 5 bis 5.6 s weg */
+        vf-corner-out 0.4s ease-in 3s forwards; /* Fokusfeld ist bei ca. 3 bis 3.4 s weg */
 }
 
 .vf-tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; --cx: 14px; --cy: 14px; }
@@ -624,12 +635,12 @@ main {
 
 .hero-title::before {
     --af: rgba(255, 255, 255, 0.95);
-    animation: af-search 5.6s ease-out both;
+    animation: af-search 3.4s ease-out both;
 }
 
 .hero-title::after {
     --af: #4ade80;
-    animation: af-lock 5.6s ease-out both;
+    animation: af-lock 3.4s ease-out both;
 }
 
 @keyframes af-search {
@@ -650,12 +661,12 @@ main {
 
 /* Beim Laden: Titel und Texte werden von unscharf zu scharf (Kamera stellt scharf) */
 .hero-content .hero-title {
-    animation: vf-title-focus 2.4s ease-in-out 0.25s backwards;
+    animation: vf-title-focus 1.5s ease-in-out 0.2s backwards;
 }
 
-.hero-marquee { animation: vf-focus 1.4s ease-out 0.9s backwards; }
-.hero-subtext { animation: vf-focus 1.4s ease-out 1.5s backwards; }
-.hero-content .btn-group { animation: vf-focus 1.4s ease-out 1.8s backwards; }
+.hero-marquee { animation: vf-focus 0.9s ease-out 0.5s backwards; }
+.hero-subtext { animation: vf-focus 0.9s ease-out 0.9s backwards; }
+.hero-content .btn-group { animation: vf-focus 0.9s ease-out 1.1s backwards; }
 
 @keyframes vf-title-focus {
     0%   { filter: blur(26px); opacity: 0; }
@@ -679,7 +690,6 @@ main {
 .title-morph .logo-mark {
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.2s ease;
 }
 
 .title-morph.morph-done .logo-mark {
@@ -805,21 +815,15 @@ main {
     margin: 0 0 3rem var(--content-indent);
 }
 
-/* Anfangsbuchstabe in Schreibschrift wie das S/M im Logo */
+/* Anfangsbuchstaben sind normale Buchstaben (Klasse bleibt, weil das Titel-Logo-Skript sie braucht) */
 .script-initial {
-    font-family: var(--font-script-logo);
-    font-weight: 400;
-    font-size: 1.4em;
-    line-height: 0;
-    margin: 0 0.12em 0 0.1em;
     display: inline-block;
-    transform: translateY(0.05em);
 }
 
 /* Titel, die in zwei Zeilen umbrechen können: mehr Zeilenabstand, damit sich die Schwünge
    der Schreibschrift-Buchstaben (z. B. V über F) nicht überschneiden */
 .title-wrap {
-    line-height: 1.4;
+    line-height: 1.15;
 }
 
 /* Wort mit Schreibschrift-Buchstabe nie auseinanderreissen (z. B. "F / otografie") */
@@ -835,7 +839,7 @@ main {
 
 /* Platz über Titeln mit Schreibschrift-Buchstabe, damit die Beschriftung darüber frei bleibt */
 .heading-script {
-    margin-top: 0.35em;
+    margin-top: 0;
 }
 
 .offers-grid {
@@ -955,27 +959,49 @@ main {
     display: none;
 }
 
-/* Startseite: kleinere Projektbilder, das mittlere Projekt steht immer in der Mitte der Seite */
+/* Startseite: grosse Projekte. Das aktuelle steht in der Mitte, links und rechts schaut der Anfang des
+   nächsten bzw. vorherigen hervor. Die Reihe endet am Rand des Inhaltsbereichs, nicht am Fensterrand. */
 .projects-slider .projects-grid {
-    --proj-gap: 2.5rem;
-    --proj-w: clamp(260px, 28vw, 400px);
-    margin: 0 calc(-1 * var(--proj-bleed));
+    --proj-gap: 2rem;
+    --proj-w: min(620px, 52vw); /* Breite des grossen Bildes */
+    margin: 0;
     /* Rand links und rechts so gross, dass jedes Projekt genau in die Mitte scrollen kann */
-    padding: 0.5rem calc((100% + 2 * var(--proj-bleed) - var(--proj-w)) / 2) 2rem;
+    padding: 0.5rem calc((100% - var(--proj-w)) / 2) 2.4rem;
 }
 
 .projects-slider .project {
     scroll-snap-align: center;
+    opacity: 0.5;
+    transform: scale(0.95);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.projects-slider .project.is-current {
+    opacity: 1;
+    transform: none;
+}
+
+.projects-slider .slideshow {
+    aspect-ratio: 16 / 10;
 }
 
 .projects-slider .project-name {
     text-align: center;
+    font-size: 1.15rem;
+}
+
+/* Ränder der Reihe blenden weich aus statt hart abzuschneiden */
+@media (min-width: 701px) {
+    .projects-slider .projects-grid {
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+    }
 }
 
 @media (max-width: 700px) {
     .projects-slider .projects-grid {
         --proj-gap: 1.2rem;
-        --proj-w: calc(100vw - 6rem);
+        --proj-w: calc(100vw - 5.5rem);
     }
 }
 
@@ -1068,8 +1094,8 @@ main {
     left: 0;
     right: 0;
     bottom: 0;
-    height: 25%;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
+    height: 22%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0));
     pointer-events: none;
 }
 
@@ -1093,43 +1119,63 @@ main {
     opacity: 1;
 }
 
+/* Bildwechsel-Anzeige: schmale Linien unten links, die aktive füllt sich, bis das nächste Bild kommt */
 .dots {
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 18px;
+    left: 1.5rem;
+    bottom: 1.4rem;
     z-index: 2;
     display: flex;
-    justify-content: center;
-    gap: 10px;
+    gap: 6px;
+    filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.5));
 }
 
 .dot {
     position: relative;
-    width: 10px;
-    height: 10px;
+    width: 34px;
+    height: 3px;
     padding: 0;
     border: none;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.45);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.35);
     cursor: pointer;
-    transition: var(--transition-smooth);
+    transition: background-color 0.25s ease;
 }
 
 /* grössere Klickfläche */
 .dot::before {
     content: "";
     position: absolute;
-    inset: -8px;
+    inset: -12px -3px;
+}
+
+.dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--text-white);
+    transform: scaleX(0);
+    transform-origin: left center;
 }
 
 .dot:hover {
-    background: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.6);
 }
 
-.dot.active {
-    width: 28px;
-    background: var(--text-white);
+.dot.active::after {
+    animation: dot-fill var(--iv, 4500ms) linear forwards;
+}
+
+@keyframes dot-fill {
+    to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dot.active::after {
+        animation: none;
+        transform: scaleX(1);
+    }
 }
 
 .dot:focus-visible,
@@ -1441,7 +1487,7 @@ body.lightbox-open {
         top: 0;
         left: 0;
         width: 100%;
-        background: #14141a;
+        background: #1e1e25;
         flex-direction: column;
         padding: 5rem 1.5rem 2rem 1.5rem;
         gap: 1.5rem;
@@ -1711,7 +1757,7 @@ body.lightbox-open {
 }
 
 .about-image img {
-    object-position: center 70%;
+    object-position: 78% center; /* Spieler steht rechts im Bild; Wert anpassen: 0% = links, 100% = rechts */
 }
 
 .about-facts {
@@ -1896,6 +1942,7 @@ body.lightbox-open {
 }
 
 .offer-card::before {
+    display: none;
     content: "";
     position: absolute;
     inset: 1rem;
@@ -1915,7 +1962,7 @@ body.lightbox-open {
 
 .offer-card:hover::before,
 .offer-card:focus-within::before {
-    --af: #4ade80;
+    --af: rgba(255, 255, 255, 0.6);
     inset: 1.4rem;
 }
 
@@ -1944,6 +1991,7 @@ body.lightbox-open {
     position: absolute;
     inset: 0;
     --af: rgba(255, 255, 255, 0.35);
+    transition: inset 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
     background:
         linear-gradient(var(--af), var(--af)) left top / 28px 2px no-repeat,
         linear-gradient(var(--af), var(--af)) left top / 2px 28px no-repeat,
@@ -2183,10 +2231,11 @@ body.lightbox-open {
 
     /* Fokusrahmen wie bei den Angebote-Karten: schnappt grün ein */
     .dd-thumb::after {
+        display: none;
         content: "";
         position: absolute;
         inset: 0.5rem;
-        --af: #4ade80;
+        --af: rgba(255, 255, 255, 0.85);
         background:
         linear-gradient(var(--af), var(--af)) left top / 14px 2px no-repeat,
         linear-gradient(var(--af), var(--af)) left top / 2px 14px no-repeat,
@@ -2274,3 +2323,394 @@ body.lightbox-open {
         padding-right: 1.2rem;
     }
 }
+
+
+/* ==========================================================================
+   Startseite, Abschnitt «Myself»: Foto über die ganze Breite als Hintergrund
+   ========================================================================== */
+.band-about {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 6.5rem 0 7rem;
+}
+
+/* Bild: hier austauschen, z.B. gegen das Portrait (Images/ueber-mich-portrait.webp) */
+.band-about .band-bg {
+    position: absolute;
+    inset: -90px; /* über den Rand hinaus, damit der Weichzeichner keine hellen Kanten zeigt */
+    z-index: -1;
+    background: url('Images/Original_Post1.webp') right 30% / cover no-repeat;
+    filter: blur(48px) saturate(1.1) brightness(0.72); /* wie der Hintergrund bei den Projekten */
+}
+
+/* dunkle Fläche links, damit der Text gut lesbar bleibt; rechts bleibt das Foto sichtbar */
+.band-about::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to right,
+        rgba(20, 20, 25, 0.94) 0%,
+        rgba(20, 20, 25, 0.78) 40%,
+        rgba(20, 20, 25, 0.3) 100%);
+    pointer-events: none;
+}
+
+.about-home {
+    margin-left: var(--content-indent);
+}
+
+.about-home .subtext {
+    max-width: 640px;
+}
+
+.about-home .section-head {
+    margin: 0 0 2rem 0;
+}
+
+/* Angaben als Kästchen, gleiches Aussehen wie auf der Myself-Seite (hier leicht durchscheinend über dem Foto) */
+.about-specs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 940px;
+    margin: 2.4rem 0 0;
+}
+
+.about-spec {
+    padding: 1.2rem 1.3rem;
+    background: rgba(29, 29, 36, 0.62);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+}
+
+.about-spec dt {
+    margin-bottom: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+
+.about-spec dd {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+    .band-about {
+        padding: 4.5rem 0 5rem;
+    }
+
+    .band-about::after {
+        background: rgba(20, 20, 25, 0.8);
+    }
+
+    .about-home {
+        margin-left: 0;
+    }
+}
+
+/* schmalere Fenster: Kästchen in zwei Spalten */
+@media (max-width: 1100px) {
+    .about-specs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 560px;
+    }
+}
+
+@media (max-width: 700px) {
+    .about-specs {
+        gap: 0.8rem;
+    }
+
+    .about-spec {
+        padding: 1rem;
+    }
+}
+
+
+/* Moon und Sunset: die Bilder haben einen weissen Rand eingebaut, darum etwas hineingezoomt */
+.slide.slide-zoom {
+    transform: scale(1.1);
+}
+
+/* ==========================================================================
+   Startseite, Abschnitt «Projekte»: unscharfer Hintergrund mit dem aktuellen Bild
+   ========================================================================== */
+.band-projects {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.band-ambient {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.band-ambient i {
+    position: absolute;
+    inset: -90px;
+    background-position: center;
+    background-size: cover;
+    filter: blur(48px) saturate(1.1);
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.band-ambient i.on {
+    opacity: 0.5;
+}
+
+/* dunkle Abdeckung, damit Überschrift und Bilder ruhig wirken */
+.band-ambient::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(22, 22, 29, 0.5);
+}
+
+/* Kontakt-Kasten: Ecken sind weiss und rasten grün ein, sobald man den Kasten berührt */
+.contact-box:hover::before,
+.contact-box:focus-within::before {
+    --af: #4ade80;
+    inset: 0.8rem;
+}
+
+/* Sprung zu #projekte: Titel sitzt unter der Leiste mit etwas Luft */
+#projekte { scroll-margin-top: 3.5rem; }
+
+/* Fliegender Name beim Wechsel zwischen Titel und Logo (script.js) */
+.brand-fly {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1500;
+    display: none;
+    white-space: nowrap;
+    font-family: var(--font-montserrat);
+    letter-spacing: -0.01em;
+    line-height: 1;
+    color: var(--text-white);
+    pointer-events: none;
+    will-change: transform, filter;
+}
+
+.brand-fly b { font-weight: 800; }
+.brand-fly i { font-style: normal; font-weight: 300; }
+.brand-gap { display: inline-block; height: 1px; }
+
+/* Kurzer Satz unter den Bereichstiteln */
+.section-lead {
+    margin: 0.9rem 0 0;
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    font-weight: 400;
+    color: rgba(235, 235, 239, 0.62);
+}
+
+.section-head:has(.section-lead) { margin-bottom: 2.6rem; }
+
+/* Übergänge: alle Bereiche liegen auf derselben Grundfarbe wie der Footer, die Bildbänder blenden oben und unten weich aus */
+.band-projects,
+.band-contact {
+    background: var(--bg-dark-gray);
+    border-top: 0;
+    border-bottom: 0;
+}
+
+.band-projects .band-ambient {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 240px, #000 calc(100% - 240px), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 240px, #000 calc(100% - 240px), transparent 100%);
+}
+
+.band-about .band-bg {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 90px, #000 330px, #000 calc(100% - 330px), transparent calc(100% - 90px));
+    mask-image: linear-gradient(to bottom, transparent 90px, #000 330px, #000 calc(100% - 330px), transparent calc(100% - 90px));
+}
+
+/* Neue Grundfarbe: ruhiges Grau für die ganze Seite (Body, Bänder, Footer).
+   Die Bildbänder sind nur noch ganz leichte, verschwommene Farbakzente; an den Schnittkanten geht alles in das Grau über. */
+:root {
+    --bg-dark-gray: #1e1e25;
+    --bg-band: #1e1e25;
+    --bg-card: rgba(42, 42, 51, 0.78);
+    --bg-card-hover: rgba(50, 50, 60, 0.9);
+}
+
+.header.is-dark { background-color: rgba(30, 30, 37, 0.92); }
+.nav-menu.open, .nav-links { background-color: #1e1e25; }
+
+.band-projects .band-ambient {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 300px, #000 calc(100% - 300px), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 300px, #000 calc(100% - 300px), transparent 100%);
+}
+
+.band-ambient i { filter: blur(70px) saturate(1.05); }
+.band-ambient i.on { opacity: 0.2; }
+.band-ambient::after { background: transparent; }
+
+.band-about .band-bg {
+    filter: blur(70px) saturate(1.05);
+    opacity: 0.22;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 90px, #000 400px, #000 calc(100% - 400px), transparent calc(100% - 90px));
+    mask-image: linear-gradient(to bottom, transparent 90px, #000 400px, #000 calc(100% - 400px), transparent calc(100% - 90px));
+}
+
+.band-about::after { display: none; }
+
+/* Weichere und frühere Übergänge zwischen Projekte und Myself: lange, abgestufte Verläufe statt einer einfachen Linie */
+.band-projects .band-ambient {
+    -webkit-mask-image: linear-gradient(to bottom,
+        rgba(0,0,0,0) 0, rgba(0,0,0,.1) 80px, rgba(0,0,0,.4) 160px, rgba(0,0,0,.8) 240px, #000 300px,
+        #000 calc(100% - 760px),
+        rgba(0,0,0,.88) calc(100% - 640px), rgba(0,0,0,.6) calc(100% - 500px), rgba(0,0,0,.3) calc(100% - 360px),
+        rgba(0,0,0,.1) calc(100% - 200px), rgba(0,0,0,.02) calc(100% - 80px), rgba(0,0,0,0) 100%);
+    mask-image: linear-gradient(to bottom,
+        rgba(0,0,0,0) 0, rgba(0,0,0,.1) 80px, rgba(0,0,0,.4) 160px, rgba(0,0,0,.8) 240px, #000 300px,
+        #000 calc(100% - 760px),
+        rgba(0,0,0,.88) calc(100% - 640px), rgba(0,0,0,.6) calc(100% - 500px), rgba(0,0,0,.3) calc(100% - 360px),
+        rgba(0,0,0,.1) calc(100% - 200px), rgba(0,0,0,.02) calc(100% - 80px), rgba(0,0,0,0) 100%);
+}
+
+.band-about .band-bg {
+    -webkit-mask-image: linear-gradient(to bottom,
+        rgba(0,0,0,0) 90px, rgba(0,0,0,.04) 190px, rgba(0,0,0,.15) 300px, rgba(0,0,0,.4) 430px, rgba(0,0,0,.75) 560px, #000 700px,
+        #000 calc(100% - 520px),
+        rgba(0,0,0,.7) calc(100% - 380px), rgba(0,0,0,.3) calc(100% - 240px), rgba(0,0,0,.06) calc(100% - 140px), rgba(0,0,0,0) calc(100% - 90px));
+    mask-image: linear-gradient(to bottom,
+        rgba(0,0,0,0) 90px, rgba(0,0,0,.04) 190px, rgba(0,0,0,.15) 300px, rgba(0,0,0,.4) 430px, rgba(0,0,0,.75) 560px, #000 700px,
+        #000 calc(100% - 520px),
+        rgba(0,0,0,.7) calc(100% - 380px), rgba(0,0,0,.3) calc(100% - 240px), rgba(0,0,0,.06) calc(100% - 140px), rgba(0,0,0,0) calc(100% - 90px));
+}
+
+/* Korrektur: Die Verläufe dürfen sich nicht überlappen (sonst bleibt unten eine harte Kante). Oben und unten gleich lang und weich. */
+.band-projects .band-ambient {
+    -webkit-mask-image: linear-gradient(to bottom,
+        rgba(0,0,0,0) 0, rgba(0,0,0,.05) 50px, rgba(0,0,0,.25) 110px, rgba(0,0,0,.6) 170px, #000 230px,
+        #000 calc(100% - 500px),
+        rgba(0,0,0,.92) calc(100% - 440px), rgba(0,0,0,.68) calc(100% - 350px), rgba(0,0,0,.4) calc(100% - 260px),
+        rgba(0,0,0,.16) calc(100% - 170px), rgba(0,0,0,.04) calc(100% - 80px), rgba(0,0,0,0) 100%);
+    mask-image: linear-gradient(to bottom,
+        rgba(0,0,0,0) 0, rgba(0,0,0,.05) 50px, rgba(0,0,0,.25) 110px, rgba(0,0,0,.6) 170px, #000 230px,
+        #000 calc(100% - 500px),
+        rgba(0,0,0,.92) calc(100% - 440px), rgba(0,0,0,.68) calc(100% - 350px), rgba(0,0,0,.4) calc(100% - 260px),
+        rgba(0,0,0,.16) calc(100% - 170px), rgba(0,0,0,.04) calc(100% - 80px), rgba(0,0,0,0) 100%);
+}
+
+.band-about .band-bg {
+    -webkit-mask-image: linear-gradient(to bottom,
+        rgba(0,0,0,0) 90px, rgba(0,0,0,.05) 150px, rgba(0,0,0,.25) 220px, rgba(0,0,0,.6) 300px, #000 390px,
+        #000 calc(100% - 500px),
+        rgba(0,0,0,.92) calc(100% - 440px), rgba(0,0,0,.68) calc(100% - 350px), rgba(0,0,0,.4) calc(100% - 260px),
+        rgba(0,0,0,.16) calc(100% - 170px), rgba(0,0,0,.04) calc(100% - 120px), rgba(0,0,0,0) calc(100% - 90px));
+    mask-image: linear-gradient(to bottom,
+        rgba(0,0,0,0) 90px, rgba(0,0,0,.05) 150px, rgba(0,0,0,.25) 220px, rgba(0,0,0,.6) 300px, #000 390px,
+        #000 calc(100% - 500px),
+        rgba(0,0,0,.92) calc(100% - 440px), rgba(0,0,0,.68) calc(100% - 350px), rgba(0,0,0,.4) calc(100% - 260px),
+        rgba(0,0,0,.16) calc(100% - 170px), rgba(0,0,0,.04) calc(100% - 120px), rgba(0,0,0,0) calc(100% - 90px));
+}
+
+/* ==========================================================================
+   Galerie: ruhige Bildwand, alle Bilder ungeschnitten und etwa gleich gross, ohne Hover-Effekt
+   ========================================================================== */
+.gallery-main { padding-top: 8.5rem; }
+
+.gallery-head { margin: 0 0 2.4rem var(--content-indent); padding-right: var(--page-pad); }
+.gallery-head .heading-lg { margin-bottom: 0; }
+
+.gallery-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0 0 0 var(--content-indent);
+}
+
+/* je Reihe: gleiche Höhe, die Breite folgt dem Seitenverhältnis (--r), nichts wird abgeschnitten */
+.gallery-row { display: flex; gap: 10px; }
+
+.gallery-link {
+    display: block;
+    flex: var(--r) 1 0%;
+    min-width: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #14141a;
+    cursor: zoom-in;
+}
+
+.gallery-link img { display: block; width: 100%; height: auto; transition: none; }
+.gallery-link:hover img { transform: none; filter: none; }
+
+@media (max-width: 760px) {
+    .gallery-main { padding-top: 6.5rem; }
+    .gallery-head { margin-left: 0; padding-left: var(--page-pad); }
+
+    /* Handy: zwei Spalten, jedes Bild in seinem eigenen Format */
+    .gallery-rows { display: block; columns: 2; column-gap: 8px; margin: 0 var(--page-pad); }
+    .gallery-row { display: contents; }
+    .gallery-link { flex: none; margin-bottom: 8px; break-inside: avoid; }
+}
+
+/* Galerie: ohne Titel, Bilder eckig und im Originalformat */
+.gallery-main { padding-top: 6.5rem; }
+.gallery-link { border-radius: 0; background: transparent; }
+
+/* Startseite: Das Titelbild blendet unten kurz ins Grau aus (kein harter Rand mehr) */
+.hero-bg-container.hero-fade {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 130px), rgba(0,0,0,.85) calc(100% - 105px), rgba(0,0,0,.6) calc(100% - 78px), rgba(0,0,0,.32) calc(100% - 50px), rgba(0,0,0,.1) calc(100% - 24px), rgba(0,0,0,0) 100%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 130px), rgba(0,0,0,.85) calc(100% - 105px), rgba(0,0,0,.6) calc(100% - 78px), rgba(0,0,0,.32) calc(100% - 50px), rgba(0,0,0,.1) calc(100% - 24px), rgba(0,0,0,0) 100%);
+}
+
+/* Überschrift und Satz stehen auf einer Zeile (auf dem Handy untereinander) */
+.section-head:has(.section-lead) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 1.8rem;
+    row-gap: 0.3rem;
+}
+
+.section-head:has(.section-lead) .heading-lg { margin-bottom: 0; }
+.section-head:has(.section-lead) .section-lead { margin: 0; }
+
+/* Projektnamen: klein und weiss im Bild unten links, über den Fortschrittslinien */
+.projects-slider .project { position: relative; }
+
+.projects-slider .project-name {
+    position: absolute;
+    left: 1.5rem;
+    bottom: 2.7rem;
+    z-index: 3;
+    margin: 0;
+    text-align: left;
+    font-size: clamp(1.1rem, 1.7vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55);
+}
+
+.projects-slider .project-name a { color: var(--text-white); }
+
+.projects-slider .slideshow::after {
+    height: 38%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0));
+}
+
+@media (max-width: 700px) {
+    .projects-slider .project-name { left: 1rem; bottom: 2.3rem; }
+}
+
+/* Coming-soon-Seite: Kopfzeile nur mit Logo und Instagram, Hinweiszeile klein */
+.page-comingsoon .cs-insta { margin-left: auto; }
+.page-comingsoon .cs-note { margin-top: 0.4rem; font-size: 0.95rem; opacity: 0.8; }
+.page-comingsoon .footer-col li span { color: rgba(235, 235, 239, 0.7); }
