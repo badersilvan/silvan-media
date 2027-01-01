@@ -5,7 +5,7 @@
 // Vorschau für dich: einmal ?vorschau an eine Adresse hängen (z. B. deineseite.ch/?vorschau),
 // danach siehst du in diesem Browser die ganze Seite. Mit ?vorschau=aus schaltest du es wieder ab.
 (function () {
-    var COMING_SOON = true;
+    var COMING_SOON = false;
     if (!COMING_SOON) return;
 
     try {
