@@ -3,26 +3,39 @@
 
 <head>
     <meta charset="UTF-8">
+    <script src="comingsoon.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projekte | Silvan Medias</title>
+    <meta name="description" content="Alle Projekte von Silvan Medias: Mond, Sonnenuntergang, Fussball und Europapark.">
+    <link rel="canonical" href="https://silvanmedias.ch/projekte.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://silvanmedias.ch/projekte.html">
+    <meta property="og:site_name" content="Silvan Medias">
+    <meta property="og:title" content="Projekte | Silvan Medias">
+    <meta property="og:description"
+        content="Alle Projekte von Silvan Medias: Mond, Sonnenuntergang, Fussball und Europapark.">
+    <meta property="og:image" content="https://silvanmedias.ch/vorschaubild.png">
+    <meta property="og:locale" content="de_CH">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <meta name="theme-color" content="#0e0e12">
-    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#1e1e25">
+    <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=20261227a">
 </head>
 
 <body>
 
-    <!-- HEADER -->
     <header class="header">
         <div class="nav-container">
             <a href="index.html" class="logo-box logo-mark" aria-label="Silvan Medias - Startseite"
                 title="Silvan Medias">
-                <span class="logo-script" aria-hidden="true">S</span>
-                <span class="logo-script" aria-hidden="true">M</span>
+                <span class="logo-script" aria-hidden="true">S</span><span class="logo-rest"
+                    aria-hidden="true">ilvan</span><span class="logo-script" aria-hidden="true">M</span><span
+                    class="logo-rest logo-light" aria-hidden="true">edias</span>
             </a>
 
             <nav>
@@ -40,29 +53,39 @@
                                     </svg></a>
                             </li>
                             <li><a href="moon.html" class="dropdown-link">
-                                    <span class="dd-thumb"><img class="dd-zoom" src="Images/post_moon_3.webp" alt=""
-                                            width="320" height="200" loading="lazy"></span>
+                                    <span class="dd-thumb"><img decoding="async" class="dd-zoom"
+                                            src="Images/post_moon_3.webp" alt="" width="320" height="200"
+                                            loading="lazy"></span>
                                     <span class="dd-meta"><span class="dd-name">Moon</span><span
                                             class="dd-sub">Mond</span></span>
                                 </a></li>
                             <li><a href="sunset.html" class="dropdown-link">
-                                    <span class="dd-thumb"><img class="dd-zoom" src="Images/untergang2.webp" alt=""
-                                            width="320" height="200" loading="lazy"></span>
+                                    <span class="dd-thumb"><img decoding="async" class="dd-zoom"
+                                            src="Images/untergang2.webp" alt="" width="320" height="200"
+                                            loading="lazy"></span>
                                     <span class="dd-meta"><span class="dd-name">Sunset</span><span
                                             class="dd-sub">Abendhimmel</span></span>
                                 </a></li>
                             <li><a href="fcallmendingen.html" class="dropdown-link">
-                                    <span class="dd-thumb"><img class="dd-face" src="Images/B-Cup-30.webp" alt=""
-                                            width="320" height="200" loading="lazy"></span>
+                                    <span class="dd-thumb"><img decoding="async" class="dd-face"
+                                            src="Images/Original_Post1.webp" alt="" width="320" height="200"
+                                            loading="lazy"></span>
                                     <span class="dd-meta"><span class="dd-name">FC Allmendingen</span><span
                                             class="dd-sub">Fussball</span></span>
                                 </a></li>
+                            <li><a href="europapark.html" class="dropdown-link">
+                                    <span class="dd-thumb"><img decoding="async" class="dd-zoom"
+                                            src="Images/voltron_1.webp" alt="" width="320" height="200"
+                                            loading="lazy"></span>
+                                    <span class="dd-meta"><span class="dd-name">Europapark</span><span
+                                            class="dd-sub">Nachtaufnahmen</span></span>
+                                </a></li>
                         </ul>
                     </li>
+                    <li><a href="angebote.html" target="_blank" rel="noopener" class="nav-link">Angebote</a></li>
                     <li><a href="galerie.html" class="nav-link">Galerie</a></li>
                     <li><a href="myself.html" class="nav-link">Myself</a></li>
                     <li class="nav-contact-item">
-                        <a href="index.html#anfrage" class="nav-link">Kontakt</a>
                         <div class="nav-contact-subwrap">
                             <a href="https://www.instagram.com/silvanmedias/" target="_blank" rel="noopener"
                                 class="nav-instagram-icon" aria-label="Instagram">
@@ -87,63 +110,58 @@
         <span class="header-progress" aria-hidden="true"></span>
     </header>
 
-    <!-- PROJEKTE -->
     <main class="projects-page">
         <div class="section-head">
-            <h1 class="heading-lg heading-script"><span class="nowrap"><span
-                        class="script-initial">P</span>rojekte</span></h1>
+            <h1 class="heading-lg heading-script"><span class="nowrap"><span class="t-bold"><span
+                            class="script-initial">P</span>roj</span><span class="t-thin">ekte</span></span></h1>
         </div>
 
-        <ul class="proj-list" id="projList">
-            <li>
-                <a class="proj-row" href="moon.html" data-i="0">
-                    <span class="proj-num">01</span>
-                    <span class="proj-title">Moon</span>
-                    <span class="proj-meta">Mond<small>3 Bilder</small></span>
-                    <span class="proj-arrow" aria-hidden="true">&rarr;</span>
-                    <span class="proj-thumb" aria-hidden="true"><img src="Images/post_moon_3.webp" alt=""
-                            loading="lazy"></span>
-                </a>
-            </li>
-            <li>
-                <a class="proj-row" href="sunset.html" data-i="1">
-                    <span class="proj-num">02</span>
-                    <span class="proj-title">Sunset</span>
-                    <span class="proj-meta">Abendhimmel<small>3 Bilder</small></span>
-                    <span class="proj-arrow" aria-hidden="true">&rarr;</span>
-                    <span class="proj-thumb" aria-hidden="true"><img src="Images/untergang2.webp" alt=""
-                            loading="lazy"></span>
-                </a>
-            </li>
-            <li>
-                <a class="proj-row" href="fcallmendingen.html" data-i="2">
-                    <span class="proj-num">03</span>
-                    <span class="proj-title">FC Allmendingen</span>
-                    <span class="proj-meta">Fussball<small>2 Bilder</small></span>
-                    <span class="proj-arrow" aria-hidden="true">&rarr;</span>
-                    <span class="proj-thumb" aria-hidden="true"><img src="Images/B-Cup-30.webp" alt=""
-                            loading="lazy"></span>
-                </a>
-            </li>
-        </ul>
-
-        <!-- Vorschau, die dem Mauszeiger folgt (nur Desktop) -->
-        <div class="proj-preview" id="projPreview" aria-hidden="true">
-            <img class="zoom" src="Images/post_moon_3.webp" alt="">
-            <img class="zoom" src="Images/untergang2.webp" alt="">
-            <img src="Images/B-Cup-30.webp" alt="">
+        <div class="plist">
+            <a href="moon.html" class="prow">
+                <span class="prow-num" aria-hidden="true">01</span>
+                <span class="prow-name">Moon</span>
+                <span class="prow-sub">Mond</span>
+                <span class="prow-img" aria-hidden="true"><img decoding="async" src="Images/post_moon_1.webp"
+                        alt="Mond mit Lichtschleier" style="--z: 1.1;" loading="lazy"></span>
+            </a>
+            <a href="sunset.html" class="prow">
+                <span class="prow-num" aria-hidden="true">02</span>
+                <span class="prow-name">Sunset</span>
+                <span class="prow-sub">Abendhimmel</span>
+                <span class="prow-img" aria-hidden="true"><img decoding="async" src="Images/untergang1.webp"
+                        alt="Abendhimmel mit Baumsilhouetten" style="--z: 1.1;" loading="lazy"></span>
+            </a>
+            <a href="fcallmendingen.html" class="prow">
+                <span class="prow-num" aria-hidden="true">03</span>
+                <span class="prow-name">FC Allmendingen</span>
+                <span class="prow-sub">Fussball</span>
+                <span class="prow-img" aria-hidden="true"><img decoding="async" src="Images/Original_Post1.webp"
+                        alt="Trikot mit der Nummer 10 von hinten" loading="lazy"></span>
+            </a>
+            <a href="europapark.html" class="prow">
+                <span class="prow-num" aria-hidden="true">04</span>
+                <span class="prow-name">Europapark</span>
+                <span class="prow-sub">Nachtaufnahmen</span>
+                <span class="prow-img" aria-hidden="true"><img decoding="async" src="Images/voltron_1.webp"
+                        alt="Beleuchteter Turm mit Voltron-Schriftzug bei Nacht" loading="lazy"></span>
+            </a>
+        </div>
+        <div class="plist-preview" aria-hidden="true">
+            <img decoding="async" src="Images/post_moon_1.webp" alt="Mond mit Lichtschleier" style="--z: 1.1;">
+            <img decoding="async" src="Images/untergang1.webp" alt="Abendhimmel mit Baumsilhouetten" style="--z: 1.1;">
+            <img decoding="async" src="Images/Original_Post1.webp" alt="Trikot mit der Nummer 10 von hinten">
+            <img decoding="async" src="Images/voltron_1.webp" alt="Beleuchteter Turm mit Voltron-Schriftzug bei Nacht">
         </div>
     </main>
 
-    <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-inner">
             <nav class="footer-col" aria-label="Angebote">
                 <h4 class="footer-title">Angebote</h4>
                 <ul>
-                    <li><a href="index.html#angebote">Sport- &amp; Videografie</a></li>
-                    <li><a href="index.html#angebote">Editing</a></li>
-                    <li><a href="index.html#angebote">Webdesign</a></li>
+                    <li><a href="Angebote/fotografie.html" target="_blank" rel="noopener">Sportfotografie</a></li>
+                    <li><a href="Angebote/editing.html" target="_blank" rel="noopener">Editing</a></li>
+                    <li><a href="Angebote/webdesign.html" target="_blank" rel="noopener">Webdesign</a></li>
                 </ul>
             </nav>
 
@@ -176,7 +194,7 @@
         </div>
     </footer>
 
-    <script src="script.js" defer></script>
+    <script src="script.js?v=20261227a" defer></script>
 </body>
 
 </html>

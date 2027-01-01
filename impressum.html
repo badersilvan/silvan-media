@@ -7,11 +7,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Impressum | Silvan Medias</title>
     <meta name="description" content="Impressum von Silvan Medias.">
+    <link rel="canonical" href="https://silvanmedias.ch/impressum.html">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://silvanmedias.ch/impressum.html">
     <meta property="og:site_name" content="Silvan Medias">
     <meta property="og:title" content="Impressum | Silvan Medias">
     <meta property="og:description" content="Impressum von Silvan Medias.">
-    <meta property="og:image" content="vorschaubild.png">
+    <meta property="og:image" content="https://silvanmedias.ch/vorschaubild.png">
     <meta property="og:locale" content="de_CH">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -20,12 +22,12 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
     <meta name="theme-color" content="#1e1e25">
-    <link rel="stylesheet" href="style.css?v=20261220">
+    <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=20261227a">
 </head>
 
 <body>
 
-    <!-- HEADER -->
     <header class="header">
         <div class="nav-container">
             <a href="index.html" class="logo-box logo-mark" aria-label="Silvan Medias - Startseite"
@@ -39,40 +41,50 @@
                 <ul class="nav-menu" id="navMenu">
                     <li><a href="index.html" class="nav-link">Home</a></li>
                     <li class="nav-dropdown">
-                        <a href="index.html#projekte" class="nav-link">Projekte</a>
+                        <a href="projekte.html" class="nav-link">Projekte</a>
                         <ul class="dropdown-menu">
                             <li class="dd-head">
                                 <span class="dd-label">Projekte</span>
                                 <span class="dd-text">Ausgewählte Arbeiten</span>
-                                <a href="index.html#projekte" class="dd-all">Alle Projekte <svg viewBox="0 0 24 24"
+                                <a href="projekte.html" class="dd-all">Alle Projekte <svg viewBox="0 0 24 24"
                                         aria-hidden="true">
                                         <path d="M5 12h14M13 6l6 6-6 6" />
                                     </svg></a>
                             </li>
                             <li><a href="moon.html" class="dropdown-link">
-                                    <span class="dd-thumb"><img class="dd-zoom" src="Images/post_moon_3.webp" alt=""
-                                            width="320" height="200" loading="lazy"></span>
+                                    <span class="dd-thumb"><img decoding="async" class="dd-zoom"
+                                            src="Images/post_moon_3.webp" alt="" width="320" height="200"
+                                            loading="lazy"></span>
                                     <span class="dd-meta"><span class="dd-name">Moon</span><span
                                             class="dd-sub">Mond</span></span>
                                 </a></li>
                             <li><a href="sunset.html" class="dropdown-link">
-                                    <span class="dd-thumb"><img class="dd-zoom" src="Images/untergang2.webp" alt=""
-                                            width="320" height="200" loading="lazy"></span>
+                                    <span class="dd-thumb"><img decoding="async" class="dd-zoom"
+                                            src="Images/untergang2.webp" alt="" width="320" height="200"
+                                            loading="lazy"></span>
                                     <span class="dd-meta"><span class="dd-name">Sunset</span><span
                                             class="dd-sub">Abendhimmel</span></span>
                                 </a></li>
                             <li><a href="fcallmendingen.html" class="dropdown-link">
-                                    <span class="dd-thumb"><img class="dd-face" src="Images/B-Cup-30.webp" alt=""
-                                            width="320" height="200" loading="lazy"></span>
+                                    <span class="dd-thumb"><img decoding="async" class="dd-face"
+                                            src="Images/Original_Post1.webp" alt="" width="320" height="200"
+                                            loading="lazy"></span>
                                     <span class="dd-meta"><span class="dd-name">FC Allmendingen</span><span
                                             class="dd-sub">Fussball</span></span>
                                 </a></li>
+                            <li><a href="europapark.html" class="dropdown-link">
+                                    <span class="dd-thumb"><img decoding="async" class="dd-zoom"
+                                            src="Images/voltron_1.webp" alt="" width="320" height="200"
+                                            loading="lazy"></span>
+                                    <span class="dd-meta"><span class="dd-name">Europapark</span><span
+                                            class="dd-sub">Nachtaufnahmen</span></span>
+                                </a></li>
                         </ul>
                     </li>
+                    <li><a href="angebote.html" target="_blank" rel="noopener" class="nav-link">Angebote</a></li>
                     <li><a href="galerie.html" class="nav-link">Galerie</a></li>
                     <li><a href="myself.html" class="nav-link">Myself</a></li>
                     <li class="nav-contact-item">
-                        <a href="index.html#anfrage" class="nav-link">Kontakt</a>
                         <div class="nav-contact-subwrap">
                             <a href="https://www.instagram.com/silvanmedias/" target="_blank" rel="noopener"
                                 class="nav-instagram-icon" aria-label="Instagram">
@@ -97,11 +109,10 @@
         <span class="header-progress" aria-hidden="true"></span>
     </header>
 
-    <!-- IMPRESSUM -->
     <main class="legal-page">
         <div class="section-head">
-            <h1 class="heading-lg heading-script"><span class="nowrap"><span
-                        class="script-initial">I</span>mpressum</span></h1>
+            <h1 class="heading-lg heading-script"><span class="nowrap"><span class="t-bold"><span
+                            class="script-initial">I</span>mpres</span><span class="t-thin">sum</span></span></h1>
         </div>
 
         <div class="legal-body">
@@ -112,23 +123,23 @@
             </p>
 
             <h2>Angebot</h2>
-            <p>Sport- und Videografie, Editing und Webdesign.</p>
+            <p>Sportfotografie, Editing und Webdesign.</p>
 
             <h2>Urheberrecht und Bildrechte</h2>
             <p>
-                Alle Fotos, Videos, Grafiken und Texte auf dieser Website sowie das Design der Seite sind
+                Alle Fotos, Grafiken und Texte auf dieser Website sowie das Design der Seite sind
                 urheberrechtlich geschützt (Schweizer Urheberrechtsgesetz, URG). Die Urheberrechte liegen,
                 soweit nicht anders gekennzeichnet, bei Silvan Bader / Silvan Medias.
                 &copy; 2026 Silvan Medias. Alle Rechte vorbehalten.
             </p>
             <p>Ohne vorherige schriftliche Zustimmung ist Folgendes nicht erlaubt:</p>
             <ul>
-                <li>Bilder und Videos herunterladen, kopieren, speichern oder weitergeben</li>
-                <li>Bilder und Videos veröffentlichen, auch in sozialen Medien, auf Vereins- oder Firmenseiten,
+                <li>Bilder herunterladen, kopieren, speichern oder weitergeben</li>
+                <li>Bilder veröffentlichen, auch in sozialen Medien, auf Vereins- oder Firmenseiten,
                     in Zeitungen oder in Drucksachen</li>
-                <li>Bilder und Videos bearbeiten, zuschneiden, mit Filtern oder Texten versehen oder in andere
+                <li>Bilder bearbeiten, zuschneiden, mit Filtern oder Texten versehen oder in andere
                     Werke einbauen</li>
-                <li>Bilder und Videos für das Training von KI-Systemen verwenden</li>
+                <li>Bilder für das Training von KI-Systemen verwenden</li>
                 <li>Das Logo, das Design oder die Texte der Seite übernehmen</li>
             </ul>
             <p>
@@ -159,15 +170,14 @@
         </div>
     </main>
 
-    <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-inner">
             <nav class="footer-col" aria-label="Angebote">
                 <h4 class="footer-title">Angebote</h4>
                 <ul>
-                    <li><a href="index.html#angebote">Sport- &amp; Videografie</a></li>
-                    <li><a href="index.html#angebote">Editing</a></li>
-                    <li><a href="index.html#angebote">Webdesign</a></li>
+                    <li><a href="Angebote/fotografie.html" target="_blank" rel="noopener">Sportfotografie</a></li>
+                    <li><a href="Angebote/editing.html" target="_blank" rel="noopener">Editing</a></li>
+                    <li><a href="Angebote/webdesign.html" target="_blank" rel="noopener">Webdesign</a></li>
                 </ul>
             </nav>
 
@@ -200,7 +210,7 @@
         </div>
     </footer>
 
-    <script src="script.js?v=20261220" defer></script>
+    <script src="script.js?v=20261227a" defer></script>
 </body>
 
 </html>

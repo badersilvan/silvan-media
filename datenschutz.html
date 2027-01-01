@@ -7,11 +7,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Datenschutz | Silvan Medias</title>
     <meta name="description" content="Datenschutzerklärung von Silvan Medias.">
+    <link rel="canonical" href="https://silvanmedias.ch/datenschutz.html">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://silvanmedias.ch/datenschutz.html">
     <meta property="og:site_name" content="Silvan Medias">
     <meta property="og:title" content="Datenschutz | Silvan Medias">
     <meta property="og:description" content="Datenschutzerklärung von Silvan Medias.">
-    <meta property="og:image" content="vorschaubild.png">
+    <meta property="og:image" content="https://silvanmedias.ch/vorschaubild.png">
     <meta property="og:locale" content="de_CH">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -20,12 +22,12 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
     <meta name="theme-color" content="#1e1e25">
-    <link rel="stylesheet" href="style.css?v=20261220">
+    <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=20261227a">
 </head>
 
 <body>
 
-    <!-- HEADER -->
     <header class="header">
         <div class="nav-container">
             <a href="index.html" class="logo-box logo-mark" aria-label="Silvan Medias - Startseite"
@@ -39,40 +41,50 @@
                 <ul class="nav-menu" id="navMenu">
                     <li><a href="index.html" class="nav-link">Home</a></li>
                     <li class="nav-dropdown">
-                        <a href="index.html#projekte" class="nav-link">Projekte</a>
+                        <a href="projekte.html" class="nav-link">Projekte</a>
                         <ul class="dropdown-menu">
                             <li class="dd-head">
                                 <span class="dd-label">Projekte</span>
                                 <span class="dd-text">Ausgewählte Arbeiten</span>
-                                <a href="index.html#projekte" class="dd-all">Alle Projekte <svg viewBox="0 0 24 24"
+                                <a href="projekte.html" class="dd-all">Alle Projekte <svg viewBox="0 0 24 24"
                                         aria-hidden="true">
                                         <path d="M5 12h14M13 6l6 6-6 6" />
                                     </svg></a>
                             </li>
                             <li><a href="moon.html" class="dropdown-link">
-                                    <span class="dd-thumb"><img class="dd-zoom" src="Images/post_moon_3.webp" alt=""
-                                            width="320" height="200" loading="lazy"></span>
+                                    <span class="dd-thumb"><img decoding="async" class="dd-zoom"
+                                            src="Images/post_moon_3.webp" alt="" width="320" height="200"
+                                            loading="lazy"></span>
                                     <span class="dd-meta"><span class="dd-name">Moon</span><span
                                             class="dd-sub">Mond</span></span>
                                 </a></li>
                             <li><a href="sunset.html" class="dropdown-link">
-                                    <span class="dd-thumb"><img class="dd-zoom" src="Images/untergang2.webp" alt=""
-                                            width="320" height="200" loading="lazy"></span>
+                                    <span class="dd-thumb"><img decoding="async" class="dd-zoom"
+                                            src="Images/untergang2.webp" alt="" width="320" height="200"
+                                            loading="lazy"></span>
                                     <span class="dd-meta"><span class="dd-name">Sunset</span><span
                                             class="dd-sub">Abendhimmel</span></span>
                                 </a></li>
                             <li><a href="fcallmendingen.html" class="dropdown-link">
-                                    <span class="dd-thumb"><img class="dd-face" src="Images/B-Cup-30.webp" alt=""
-                                            width="320" height="200" loading="lazy"></span>
+                                    <span class="dd-thumb"><img decoding="async" class="dd-face"
+                                            src="Images/Original_Post1.webp" alt="" width="320" height="200"
+                                            loading="lazy"></span>
                                     <span class="dd-meta"><span class="dd-name">FC Allmendingen</span><span
                                             class="dd-sub">Fussball</span></span>
                                 </a></li>
+                            <li><a href="europapark.html" class="dropdown-link">
+                                    <span class="dd-thumb"><img decoding="async" class="dd-zoom"
+                                            src="Images/voltron_1.webp" alt="" width="320" height="200"
+                                            loading="lazy"></span>
+                                    <span class="dd-meta"><span class="dd-name">Europapark</span><span
+                                            class="dd-sub">Nachtaufnahmen</span></span>
+                                </a></li>
                         </ul>
                     </li>
+                    <li><a href="angebote.html" target="_blank" rel="noopener" class="nav-link">Angebote</a></li>
                     <li><a href="galerie.html" class="nav-link">Galerie</a></li>
                     <li><a href="myself.html" class="nav-link">Myself</a></li>
                     <li class="nav-contact-item">
-                        <a href="index.html#anfrage" class="nav-link">Kontakt</a>
                         <div class="nav-contact-subwrap">
                             <a href="https://www.instagram.com/silvanmedias/" target="_blank" rel="noopener"
                                 class="nav-instagram-icon" aria-label="Instagram">
@@ -97,15 +109,13 @@
         <span class="header-progress" aria-hidden="true"></span>
     </header>
 
-    <!-- DATENSCHUTZ -->
     <main class="legal-page">
         <div class="section-head">
-            <h1 class="heading-lg heading-script"><span class="nowrap"><span
-                        class="script-initial">D</span>atenschutz</span></h1>
+            <h1 class="heading-lg heading-script"><span class="nowrap"><span class="t-bold"><span
+                            class="script-initial">D</span>aten</span><span class="t-thin">schutz</span></span></h1>
         </div>
 
         <div class="legal-body">
-            <!-- WICHTIG: Den Hosting-Anbieter in eckigen Klammern [ ] vor der Veröffentlichung ersetzen -->
             <h2>Verantwortlich für die Datenbearbeitung</h2>
             <p>
                 Silvan Bader (Silvan Medias)<br>
@@ -129,18 +139,14 @@
                 die aufgerufene Seite sowie Angaben zu Browser und Gerät.
             </p>
             <p>
-                Hosting-Anbieter: [Name und Land des Anbieters eintragen, zum Beispiel GitHub Pages, GitHub Inc.,
-                USA]. Dabei können Daten ins Ausland übermittelt werden.
+                Hosting-Anbieter: GitHub Pages (GitHub Inc., USA). Dabei können Daten ins Ausland übermittelt
+                werden.
             </p>
 
-            <h2>Schriften (Google Fonts)</h2>
+            <h2>Schriften</h2>
             <p>
-                Für die Darstellung verwendet die Website die Schrift «Plus Jakarta Sans»
-                von Google Fonts. Beim Laden der Seite holt dein Browser diese Schrift von Servern von Google
-                (Google Ireland Limited, Irland, bzw. Google LLC, USA). Dabei wird deine IP-Adresse an Google
-                übermittelt. Weitere Informationen:
-                <a href="https://policies.google.com/privacy" target="_blank"
-                    rel="noopener">policies.google.com/privacy</a>.
+                Die Schrift «Plus Jakarta Sans» liegt auf dieser Website selbst und wird vom gleichen Server
+                geladen wie die Seite. Es werden dafür keine Daten an Google oder andere Dritte übermittelt.
             </p>
 
             <h2>Kontaktaufnahme</h2>
@@ -160,7 +166,7 @@
 
             <h2>Fotos und abgebildete Personen</h2>
             <p>
-                Auf den Fotos und Videos dieser Website können Personen zu sehen sein. Wenn du dich (oder dein
+                Auf den Fotos dieser Website können Personen zu sehen sein. Wenn du dich (oder dein
                 Kind) erkennst und möchtest, dass ein Bild entfernt wird, schreib mir eine E-Mail. Ich entferne
                 es so schnell wie möglich. Hinweise zur Nutzung der Bilder findest du im
                 <a href="impressum.html">Impressum</a>.
@@ -184,15 +190,14 @@
         </div>
     </main>
 
-    <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-inner">
             <nav class="footer-col" aria-label="Angebote">
                 <h4 class="footer-title">Angebote</h4>
                 <ul>
-                    <li><a href="index.html#angebote">Sport- &amp; Videografie</a></li>
-                    <li><a href="index.html#angebote">Editing</a></li>
-                    <li><a href="index.html#angebote">Webdesign</a></li>
+                    <li><a href="Angebote/fotografie.html" target="_blank" rel="noopener">Sportfotografie</a></li>
+                    <li><a href="Angebote/editing.html" target="_blank" rel="noopener">Editing</a></li>
+                    <li><a href="Angebote/webdesign.html" target="_blank" rel="noopener">Webdesign</a></li>
                 </ul>
             </nav>
 
@@ -225,7 +230,7 @@
         </div>
     </footer>
 
-    <script src="script.js?v=20261220" defer></script>
+    <script src="script.js?v=20261227a" defer></script>
 </body>
 
 </html>
